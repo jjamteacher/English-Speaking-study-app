@@ -60,6 +60,16 @@
             </button>
           </div>
 
+          <!-- Accent Quick Switch (US / UK / Alternating) -->
+          <div class="inline-flex rounded-xl bg-slate-100 p-0.5 border border-slate-200" role="group" aria-label="영어 억양 선택">
+            <button type="button" data-accent="en-US" title="미국 영어"
+              class="accent-btn px-2 py-1 text-xs font-bold rounded-lg bg-white text-indigo-700 shadow-sm transition">🇺🇸 US</button>
+            <button type="button" data-accent="en-GB" title="영국 영어"
+              class="accent-btn px-2 py-1 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition">🇬🇧 UK</button>
+            <button type="button" data-accent="mix" title="미국·영국 번갈아 듣기"
+              class="accent-btn px-2 py-1 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition">🔀 교차</button>
+          </div>
+
           <!-- Voice Speed Toggle -->
           <div class="inline-flex rounded-xl bg-slate-100 p-0.5 border border-slate-200" role="group" aria-label="재생 속도">
             <button id="speed-075" type="button" data-speed="0.75"

@@ -5,6 +5,7 @@
  */
 
 const INTERACTIONS_URL = 'https://generativelanguage.googleapis.com/v1/interactions';
+const INTERACTIONS_BETA_URL = 'https://generativelanguage.googleapis.com/v1beta/interactions';
 const LIVE_WS_BASE =
   'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent';
 
@@ -146,6 +147,124 @@ export async function testGeminiConnection(apiKey, model = 'gemini-4-hydrogen') 
     allowFallback: true
   });
   return result;
+}
+
+function extractInteractionAudio(data) {
+  if (!data) return null;
+  if (data.output_audio?.data) {
+    return { data: data.output_audio.data, mimeType: data.output_audio.mime_type || 'audio/wav' };
+  }
+  if (Array.isArray(data.steps)) {
+    for (let i = data.steps.length - 1; i >= 0; i--) {
+      const step = data.steps[i];
+      if (step.type === 'model_output' && Array.isArray(step.content)) {
+        for (const item of step.content) {
+          if (item.type === 'audio' && item.data) {
+            return { data: item.data, mimeType: item.mime_type || 'audio/wav' };
+          }
+        }
+      }
+    }
+  }
+  if (Array.isArray(data.outputs)) {
+    const audio = data.outputs.find((o) => o.type === 'audio' && o.data);
+    if (audio) return { data: audio.data, mimeType: audio.mime_type || 'audio/wav' };
+  }
+  return null;
+}
+
+/**
+ * Synthesize natural English speech via Gemini 3.8 TTS (returns WAV Blob).
+ */
+export async function synthesizeGeminiSpeech({
+  apiKey,
+  text,
+  voice = 'Aoede',
+  accent = 'en-US'
+}) {
+  if (!apiKey || !apiKey.trim()) {
+    throw new Error('Gemini API 키가 필요합니다.');
+  }
+
+  const styleDesc =
+    accent === 'en-GB'
+      ? 'natural conversational British English (UK) accent, clear and warm pronunciation'
+      : 'natural conversational American English (US) accent, clear and warm pronunciation';
+
+  const makePayload = (ttsModel) => ({
+    model: ttsModel,
+    store: false,
+    input: [
+      {
+        type: 'user_input',
+        content: [
+          {
+            type: 'text',
+            text,
+            annotations: [
+              {
+                type: 'speech_metadata',
+                style: styleDesc
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    response_format: {
+      type: 'audio',
+      mime_type: 'audio/wav',
+      sample_rate: 24000
+    },
+    generation_config: {
+      speech_config: [
+        {
+          voice: voice || 'Aoede',
+          language: accent === 'en-GB' ? 'en-GB' : 'en-US'
+        }
+      ]
+    }
+  });
+
+  const modelsToTry = ['gemini-3.8-flash-lite-tts', 'gemini-3.8-flash-tts'];
+  let lastStatus = 0;
+  let lastData = null;
+
+  for (const ttsModel of modelsToTry) {
+    const res = await fetch(INTERACTIONS_BETA_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': apiKey.trim()
+      },
+      body: JSON.stringify(makePayload(ttsModel))
+    });
+
+    let data = null;
+    try {
+      data = await res.json();
+    } catch {
+      data = null;
+    }
+
+    if (res.ok) {
+      const audio = extractInteractionAudio(data);
+      if (!audio?.data) {
+        throw new Error('음성 데이터를 수신하지 못했습니다.');
+      }
+      const binary = atob(audio.data);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      return new Blob([bytes], { type: audio.mimeType || 'audio/wav' });
+    }
+
+    lastStatus = res.status;
+    lastData = data;
+    // Only try fallback model on transient 503 or 404
+    if (res.status !== 503 && res.status !== 404) break;
+  }
+
+  throw new Error(formatApiError(lastStatus, lastData));
 }
 
 export function getCorrectionRuleText(week) {

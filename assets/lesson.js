@@ -82,6 +82,7 @@ async function init() {
 
     renderHeader();
     applySpeedUI(currentSpeed);
+    applyAccentUI(settings.ttsAccent || 'en-US');
     applyStudyMode(settings.studyMode || 'full', false);
     renderExpressions();
     renderGrammar();
@@ -105,6 +106,7 @@ function onSettingsUpdated(settings) {
       ? 'w-2 h-2 rounded-full bg-emerald-500'
       : 'w-2 h-2 rounded-full bg-slate-400';
   }
+  applyAccentUI(settings.ttsAccent || 'en-US');
 }
 
 function showNotice(msg) {
@@ -150,6 +152,15 @@ function applySpeedUI(speed) {
   });
 }
 
+function applyAccentUI(accent) {
+  document.querySelectorAll('.accent-btn').forEach((btn) => {
+    const active = btn.dataset.accent === accent;
+    btn.className = active
+      ? 'accent-btn px-2 py-1 text-xs font-bold rounded-lg bg-white text-indigo-700 shadow-sm transition'
+      : 'accent-btn px-2 py-1 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition';
+  });
+}
+
 function applyStudyMode(mode, persist = true) {
   if (persist) saveSettings({ studyMode: mode });
   const isShort = mode === 'short';
@@ -189,6 +200,16 @@ function bindGlobalControls() {
       const sp = Number(btn.dataset.speed);
       applySpeedUI(sp);
       saveSettings({ ttsSpeed: sp });
+    });
+  });
+
+  document.querySelectorAll('.accent-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const acc = btn.dataset.accent;
+      applyAccentUI(acc);
+      saveSettings({ ttsAccent: acc });
+      const label = acc === 'en-GB' ? '🇬🇧 영국 영어(UK)' : acc === 'mix' ? '🔀 미국·영국 번갈아 듣기' : '🇺🇸 미국 영어(US)';
+      showToast(`예문 억양 변경: ${label}`);
     });
   });
 

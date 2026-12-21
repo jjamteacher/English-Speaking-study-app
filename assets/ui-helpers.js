@@ -1,5 +1,5 @@
 import { getSettings, saveSettings } from './storage.js';
-import { testGeminiConnection } from './gemini.js';
+import { testGeminiConnection, synthesizeGeminiSpeech } from './gemini.js';
 
 export function escapeHtml(str) {
   return String(str ?? '')
@@ -117,19 +117,57 @@ export async function copyToClipboard(text, successMsg = '복사 완료!') {
 }
 
 /* ========================================================================
- * Speech Synthesis (TTS) Helper
+ * Speech Synthesis (Hybrid: Gemini 3.8 TTS + Browser Web Speech API)
+ * Supports US / UK / Alternating (US ↔ UK) accents + in-memory WAV caching
  * ======================================================================== */
-let englishVoice = null;
+let availableVoices = [];
 let activePlayButton = null;
+let activeAudioEl = null;
+let speakSeqToken = 0;
+let mixToggleIndex = 0;
+const geminiAudioCache = new Map(); // key -> objectURL
 
 function loadVoices() {
   if (!('speechSynthesis' in window)) return;
-  const voices = window.speechSynthesis.getVoices();
-  englishVoice =
-    voices.find((v) => v.lang === 'en-US' && /Google|Samantha|Aaron|Alex|Natural/i.test(v.name)) ||
-    voices.find((v) => v.lang === 'en-US') ||
-    voices.find((v) => v.lang.startsWith('en')) ||
-    null;
+  availableVoices = window.speechSynthesis.getVoices() || [];
+  populateBrowserVoiceDropdown();
+}
+
+export function getEnglishBrowserVoices() {
+  if (!availableVoices.length && 'speechSynthesis' in window) {
+    availableVoices = window.speechSynthesis.getVoices() || [];
+  }
+  return availableVoices
+    .filter((v) => v.lang && v.lang.toLowerCase().startsWith('en'))
+    .sort((a, b) => {
+      const rank = (v) => {
+        if (/en-US/i.test(v.lang) && /Natural|Google/i.test(v.name)) return 0;
+        if (/en-GB/i.test(v.lang) && /Natural|Google/i.test(v.name)) return 1;
+        if (/en-US/i.test(v.lang)) return 2;
+        if (/en-GB/i.test(v.lang)) return 3;
+        return 4;
+      };
+      return rank(a) - rank(b) || a.name.localeCompare(b.name);
+    });
+}
+
+function pickBrowserVoice(accent, preferredVoiceName = '') {
+  const enVoices = getEnglishBrowserVoices();
+  if (!enVoices.length) return null;
+
+  // Use explicit browser voice if set (when not alternating US/UK)
+  if (preferredVoiceName && accent !== 'mix') {
+    const exact = enVoices.find((v) => v.name === preferredVoiceName);
+    if (exact) return exact;
+  }
+
+  const targetLang = accent === 'en-GB' ? 'en-GB' : 'en-US';
+  return (
+    enVoices.find((v) => v.lang.toLowerCase() === targetLang.toLowerCase() && /Natural|Google|Online|Samantha|Daniel|Martha|Aria|Guy|Sonia|Ryan/i.test(v.name)) ||
+    enVoices.find((v) => v.lang.toLowerCase() === targetLang.toLowerCase()) ||
+    enVoices.find((v) => v.lang.toLowerCase().startsWith('en-')) ||
+    enVoices[0]
+  );
 }
 
 if ('speechSynthesis' in window) {
@@ -140,41 +178,163 @@ if ('speechSynthesis' in window) {
 }
 
 export function stopSpeaking() {
+  speakSeqToken++;
+  if (activeAudioEl) {
+    try {
+      activeAudioEl.pause();
+      activeAudioEl.currentTime = 0;
+    } catch {}
+    activeAudioEl = null;
+  }
   if ('speechSynthesis' in window) {
     window.speechSynthesis.cancel();
   }
   if (activePlayButton) {
-    activePlayButton.classList.remove('is-playing');
+    activePlayButton.classList.remove('is-playing', 'opacity-70');
     activePlayButton = null;
   }
 }
 
-export function speakText(text, { speed = 1.0, btnEl = null, onEnd = null } = {}) {
+function resolveEffectiveAccent(configuredAccent) {
+  if (configuredAccent === 'mix') {
+    const picked = mixToggleIndex % 2 === 0 ? 'en-US' : 'en-GB';
+    mixToggleIndex++;
+    return picked;
+  }
+  return configuredAccent === 'en-GB' ? 'en-GB' : 'en-US';
+}
+
+function speakWithBrowser(text, { speed, accent, preferredVoiceName, btnEl, onEnd, token }) {
   if (!('speechSynthesis' in window)) {
     showToast('이 브라우저는 음성 재생(TTS)을 지원하지 않습니다.', true);
+    if (typeof onEnd === 'function') onEnd();
     return;
   }
-  stopSpeaking();
 
   const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = 'en-US';
+  utterance.lang = accent;
   utterance.rate = speed;
-  if (englishVoice) utterance.voice = englishVoice;
+  const voice = pickBrowserVoice(accent, preferredVoiceName);
+  if (voice) utterance.voice = voice;
+
+  if (btnEl) {
+    activePlayButton = btnEl;
+    btnEl.classList.remove('opacity-70');
+    btnEl.classList.add('is-playing');
+  }
+
+  const done = () => {
+    if (btnEl) btnEl.classList.remove('is-playing', 'opacity-70');
+    if (activePlayButton === btnEl) activePlayButton = null;
+    if (token === speakSeqToken && typeof onEnd === 'function') onEnd();
+  };
+
+  utterance.onend = done;
+  utterance.onerror = done;
+  window.speechSynthesis.speak(utterance);
+}
+
+export async function speakText(text, { speed = 1.0, btnEl = null, onEnd = null, overrideSettings = null } = {}) {
+  stopSpeaking();
+  const myToken = speakSeqToken;
+  const settings = overrideSettings ? { ...getSettings(), ...overrideSettings } : getSettings();
+  const effectiveAccent = resolveEffectiveAccent(settings.ttsAccent || 'en-US');
+
+  const shouldUseGemini =
+    Boolean(settings.apiKey) &&
+    (settings.ttsEngine === 'gemini' || settings.ttsEngine === 'auto');
+
+  if (!shouldUseGemini) {
+    speakWithBrowser(text, {
+      speed,
+      accent: effectiveAccent,
+      preferredVoiceName: settings.ttsAccent === 'mix' ? '' : settings.ttsVoiceName,
+      btnEl,
+      onEnd,
+      token: myToken
+    });
+    return;
+  }
+
+  // Gemini AI TTS with in-memory WAV cache & graceful browser fallback
+  const voice = settings.geminiTtsVoice || settings.liveVoice || 'Aoede';
+  const cacheKey = `${text}::${voice}::${effectiveAccent}`;
 
   if (btnEl) {
     activePlayButton = btnEl;
     btnEl.classList.add('is-playing');
   }
 
-  const done = () => {
-    if (btnEl) btnEl.classList.remove('is-playing');
-    if (activePlayButton === btnEl) activePlayButton = null;
-    if (typeof onEnd === 'function') onEnd();
-  };
+  try {
+    let audioUrl = geminiAudioCache.get(cacheKey);
+    if (!audioUrl) {
+      if (btnEl) btnEl.classList.add('opacity-70');
+      const wavBlob = await synthesizeGeminiSpeech({
+        apiKey: settings.apiKey,
+        text,
+        voice,
+        accent: effectiveAccent
+      });
+      if (myToken !== speakSeqToken) return; // User cancelled or clicked another button
+      audioUrl = URL.createObjectURL(wavBlob);
+      geminiAudioCache.set(cacheKey, audioUrl);
+      if (btnEl) btnEl.classList.remove('opacity-70');
+    }
 
-  utterance.onend = done;
-  utterance.onerror = done;
-  window.speechSynthesis.speak(utterance);
+    const audio = new Audio(audioUrl);
+    audio.playbackRate = speed;
+    activeAudioEl = audio;
+
+    const cleanup = () => {
+      if (activeAudioEl === audio) activeAudioEl = null;
+      if (btnEl) btnEl.classList.remove('is-playing', 'opacity-70');
+      if (activePlayButton === btnEl) activePlayButton = null;
+      if (myToken === speakSeqToken && typeof onEnd === 'function') onEnd();
+    };
+
+    audio.onended = cleanup;
+    audio.onerror = () => {
+      if (myToken !== speakSeqToken) return;
+      speakWithBrowser(text, {
+        speed,
+        accent: effectiveAccent,
+        preferredVoiceName: settings.ttsAccent === 'mix' ? '' : settings.ttsVoiceName,
+        btnEl,
+        onEnd,
+        token: myToken
+      });
+    };
+
+    await audio.play();
+  } catch (err) {
+    if (myToken !== speakSeqToken) return;
+    console.warn('Gemini TTS failed, falling back to browser TTS:', err);
+    showToast('Gemini 음성 일시 지연으로 브라우저 음성으로 재생합니다.');
+    speakWithBrowser(text, {
+      speed,
+      accent: effectiveAccent,
+      preferredVoiceName: settings.ttsAccent === 'mix' ? '' : settings.ttsVoiceName,
+      btnEl,
+      onEnd,
+      token: myToken
+    });
+  }
+}
+
+function populateBrowserVoiceDropdown() {
+  const select = document.getElementById('setting-browser-voice');
+  if (!select) return;
+  const savedVoice = getSettings().ttsVoiceName || '';
+  const voices = getEnglishBrowserVoices();
+  const options = ['<option value="">자동 추천 (선택한 미국/영국 억양 기준)</option>'];
+  for (const v of voices) {
+    const flag = /en-GB/i.test(v.lang) ? '🇬🇧' : /en-US/i.test(v.lang) ? '🇺🇸' : '🌐';
+    options.push(
+      `<option value="${escapeHtml(v.name)}">${flag} ${escapeHtml(v.name)} (${escapeHtml(v.lang)})</option>`
+    );
+  }
+  select.innerHTML = options.join('');
+  select.value = savedVoice;
 }
 
 /* ========================================================================
@@ -197,11 +357,10 @@ export function mountSettingsModal(onSaved = () => {}) {
         <button id="close-settings-btn" type="button" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 flex items-center justify-center text-lg">✕</button>
       </div>
 
-      <div class="p-6 space-y-4">
+      <div class="p-6 space-y-4 max-h-[72vh] overflow-y-auto">
         <div class="rounded-xl bg-indigo-50/70 border border-indigo-100 p-3.5 text-xs text-indigo-900 leading-relaxed">
           <strong>안전한 개인용(BYOK) 연동:</strong> Google AI Studio에서 발급한 Gemini API 키를 입력하면
-          웹페이지 안에서 <strong>Step 3 즉시 교정</strong>과 <strong>Step 4 실시간 Gemini Live 음성 대화</strong>가 바로 작동합니다.
-          키가 없어도 프롬프트 원클릭 복사 모드로 무료 학습이 가능합니다.
+          웹페이지 안에서 <strong>Step 3 즉시 교정</strong>, <strong>Step 4 실시간 Gemini Live</strong>, 그리고 <strong>원어민급 Gemini AI 예문 음성</strong>이 작동합니다.
         </div>
 
         <div>
@@ -226,14 +385,14 @@ export function mountSettingsModal(onSaved = () => {}) {
             <select id="setting-model"
               class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
               <option value="gemini-4-hydrogen">gemini-4-hydrogen (추천 · 균형)</option>
-              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (초고속 · 무료 티어 안정)</option>
+              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (초고속 · 무료 안정)</option>
               <option value="gemini-3.1-flash-lite">gemini-3.1-flash-lite (경량 백업)</option>
               <option value="gemini-4-neon">gemini-4-neon (고정밀 교정)</option>
             </select>
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1.5" for="setting-live-voice">Gemini Live 음성</label>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5" for="setting-live-voice">Step 4 실시간 Live 음성</label>
             <select id="setting-live-voice"
               class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
               <option value="Puck">Puck (친근한 남성 톤)</option>
@@ -242,6 +401,64 @@ export function mountSettingsModal(onSaved = () => {}) {
               <option value="Charon">Charon (깊고 안정된 톤)</option>
               <option value="Fenrir">Fenrir (활기찬 톤)</option>
             </select>
+          </div>
+        </div>
+
+        <!-- Example TTS Voice Settings -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xs font-extrabold text-slate-800">🔊 예문·표현 읽기 (TTS) 목소리 설정</h3>
+              <p class="text-[11px] text-slate-500">API 키가 있으면 고품질 Gemini AI 음성, 없으면 브라우저 무료 음성으로 재생됩니다.</p>
+            </div>
+            <button id="preview-tts-btn" type="button"
+              class="shrink-0 px-3 py-1.5 rounded-xl bg-white hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200 text-xs font-bold transition">
+              ▶ 미리듣기
+            </button>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1" for="setting-tts-engine">음성 엔진</label>
+              <select id="setting-tts-engine"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold bg-white">
+                <option value="auto">자동 (API 있으면 Gemini AI · 없으면 브라우저)</option>
+                <option value="gemini">항상 Gemini AI 원어민 음성 (고품질)</option>
+                <option value="browser">항상 브라우저 기본 음성 (무료 · 즉시)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1" for="setting-tts-accent">영어 억양 (미국/영국)</label>
+              <select id="setting-tts-accent"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold bg-white">
+                <option value="en-US">🇺🇸 미국 영어 (American)</option>
+                <option value="en-GB">🇬🇧 영국 영어 (British)</option>
+                <option value="mix">🔀 미국·영국 번갈아 듣기</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1" for="setting-gemini-tts-voice">Gemini AI 예문 목소리</label>
+              <select id="setting-gemini-tts-voice"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold bg-white">
+                <option value="Aoede">Aoede (부드러운 여성)</option>
+                <option value="Puck">Puck (친근한 남성)</option>
+                <option value="Kore">Kore (차분한 여성)</option>
+                <option value="Charon">Charon (깊고 안정된 남성)</option>
+                <option value="Fenrir">Fenrir (활기찬 남성)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1" for="setting-browser-voice">브라우저 기본 목소리</label>
+              <select id="setting-browser-voice"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold bg-white">
+                <option value="">자동 추천 (선택한 미국/영국 억양 기준)</option>
+              </select>
+            </div>
           </div>
         </div>
 
@@ -271,7 +488,27 @@ export function mountSettingsModal(onSaved = () => {}) {
   const keyInput = modal.querySelector('#setting-api-key');
   const modelSelect = modal.querySelector('#setting-model');
   const voiceSelect = modal.querySelector('#setting-live-voice');
+  const ttsEngineSelect = modal.querySelector('#setting-tts-engine');
+  const ttsAccentSelect = modal.querySelector('#setting-tts-accent');
+  const geminiTtsVoiceSelect = modal.querySelector('#setting-gemini-tts-voice');
+  const browserVoiceSelect = modal.querySelector('#setting-browser-voice');
   const testRes = modal.querySelector('#settings-test-result');
+
+  populateBrowserVoiceDropdown();
+
+  modal.querySelector('#preview-tts-btn').addEventListener('click', (e) => {
+    speakText("To be honest, I've never tried out that cafe, but it sounds totally worth it!", {
+      speed: getSettings().ttsSpeed || 1.0,
+      btnEl: e.currentTarget,
+      overrideSettings: {
+        apiKey: keyInput.value.trim(),
+        ttsEngine: ttsEngineSelect.value,
+        ttsAccent: ttsAccentSelect.value,
+        geminiTtsVoice: geminiTtsVoiceSelect.value,
+        ttsVoiceName: browserVoiceSelect.value
+      }
+    });
+  });
 
   const closeModal = () => modal.classList.add('hidden');
   modal.querySelector('#close-settings-btn').addEventListener('click', closeModal);
@@ -321,9 +558,13 @@ export function mountSettingsModal(onSaved = () => {}) {
     const updated = saveSettings({
       apiKey: keyInput.value.trim(),
       model: modelSelect.value,
-      liveVoice: voiceSelect.value
+      liveVoice: voiceSelect.value,
+      ttsEngine: ttsEngineSelect.value,
+      ttsAccent: ttsAccentSelect.value,
+      geminiTtsVoice: geminiTtsVoiceSelect.value,
+      ttsVoiceName: browserVoiceSelect.value
     });
-    showToast('AI 설정이 브라우저에 저장되었습니다.');
+    showToast('AI 및 목소리 설정이 브라우저에 저장되었습니다.');
     onSaved(updated);
     closeModal();
   });
@@ -333,9 +574,14 @@ export function openSettingsModal() {
   const modal = document.getElementById('ai-settings-modal');
   if (!modal) return;
   const s = getSettings();
+  populateBrowserVoiceDropdown();
   modal.querySelector('#setting-api-key').value = s.apiKey || '';
   modal.querySelector('#setting-model').value = s.model || 'gemini-4-hydrogen';
   modal.querySelector('#setting-live-voice').value = s.liveVoice || 'Puck';
+  modal.querySelector('#setting-tts-engine').value = s.ttsEngine || 'auto';
+  modal.querySelector('#setting-tts-accent').value = s.ttsAccent || 'en-US';
+  modal.querySelector('#setting-gemini-tts-voice').value = s.geminiTtsVoice || 'Aoede';
+  modal.querySelector('#setting-browser-voice').value = s.ttsVoiceName || '';
   modal.querySelector('#settings-test-result').classList.add('hidden');
   modal.classList.remove('hidden');
 }

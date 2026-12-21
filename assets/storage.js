@@ -11,6 +11,10 @@ export const DEFAULT_SETTINGS = {
   apiKey: '',
   model: 'gemini-4-hydrogen',
   liveVoice: 'Puck',
+  ttsEngine: 'auto', // 'auto' | 'gemini' | 'browser'
+  ttsAccent: 'en-US', // 'en-US' | 'en-GB' | 'mix'
+  ttsVoiceName: '', // '' = auto-select browser voice by accent
+  geminiTtsVoice: 'Aoede',
   ttsSpeed: 1.0,
   studyMode: 'full' // 'full' (60m) | 'short' (30m: Step 1 & 3)
 };

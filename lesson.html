@@ -138,6 +138,20 @@
     <!-- Lesson Intro Summary -->
     <section id="lesson-summary-box" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm text-sm text-slate-600 leading-relaxed"></section>
 
+    <!-- ==================== SRS 2-MIN WARMUP (Auto shown when due items exist) ==================== -->
+    <section id="srs-warmup-section" class="hidden">
+      <div class="bg-gradient-to-r from-amber-50 to-orange-50 rounded-2xl border border-amber-200 p-4 sm:p-5 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-700">🔥 Spaced Repetition · 2분 복습 워밍업</span>
+            <h2 class="text-base font-extrabold text-slate-900 mt-0.5">지난 세션에서 헷갈렸던 표현 빠르게 떠올리기</h2>
+          </div>
+          <span id="srs-warmup-counter" class="px-2.5 py-1 rounded-full bg-white border border-amber-200 text-xs font-extrabold text-amber-800">0 / 0</span>
+        </div>
+        <div id="srs-warmup-card"></div>
+      </div>
+    </section>
+
     <!-- ==================== STEP 1 ==================== -->
     <section id="step-1" class="scroll-mt-40 space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
@@ -188,13 +202,29 @@
 
     <!-- ==================== STEP 3 ==================== -->
     <section id="step-3" class="scroll-mt-40 space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Step 3 · 20분 · Interactive Speaking Drill</span>
-          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">반응형 영작 스피킹 드릴 (10문장)</h2>
-          <p class="text-sm text-slate-500 mt-0.5">
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Step 3 · 20분 · Anti-Translation Speaking Drill</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">반응형 스피킹 드릴 (10문장)</h2>
+          <p id="drill-level-desc" class="text-sm text-slate-500 mt-0.5">
             <strong>🎤 말하기</strong> 버튼으로 영어로 말하거나 타이핑하세요. 모든 답변은 브라우저에 자동 저장됩니다.
           </p>
+        </div>
+
+        <!-- 3-Level Anti-Translation Ladder Toggle -->
+        <div class="inline-flex rounded-xl bg-slate-200/70 p-1 border border-slate-200 self-start md:self-auto shrink-0" role="group" aria-label="탈번역 난이도 선택">
+          <button type="button" data-drill-lv="1"
+            class="drill-lv-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-white text-indigo-700 shadow-sm transition">
+            Lv.1 한국어
+          </button>
+          <button type="button" data-drill-lv="2"
+            class="drill-lv-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">
+            Lv.2 상황 키워드
+          </button>
+          <button type="button" data-drill-lv="3"
+            class="drill-lv-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">
+            Lv.3 오디오 즉답
+          </button>
         </div>
       </div>
 
@@ -255,20 +285,43 @@
         <div class="px-5 sm:px-6 pt-4 bg-slate-50/70 border-b border-slate-200 flex items-center gap-2 overflow-x-auto">
           <button type="button" data-ft-tab="live"
             class="ft-tab shrink-0 px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold bg-white text-indigo-700 border border-b-0 border-slate-200">
-            🎙️ 실시간 Gemini Live (웹 음성)
+            🎙️ 실시간 Gemini Live
+          </button>
+          <button type="button" data-ft-tab="monologue"
+            class="ft-tab shrink-0 px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold text-slate-500 hover:text-slate-800">
+            ⏱️ 60초 원테이크 (OPIc)
           </button>
           <button type="button" data-ft-tab="chat"
             class="ft-tab shrink-0 px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold text-slate-500 hover:text-slate-800">
-            💬 AI 턴제 대화 (음성/텍스트)
+            💬 AI 턴제 대화
           </button>
           <button type="button" data-ft-tab="copy"
             class="ft-tab shrink-0 px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold text-slate-500 hover:text-slate-800">
-            📋 Gemini 앱용 프롬프트 복사
+            📋 Gemini 앱용 복사
           </button>
         </div>
 
         <!-- Mode A: Gemini 4 Live Real-Time Voice -->
         <div id="ft-panel-live" class="p-5 sm:p-6 space-y-4">
+          <!-- Role-Play Mode Selector -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold text-slate-600">대화 모드 선택:</span>
+            <div class="inline-flex flex-wrap gap-1.5" role="group" aria-label="Live 대화 역할">
+              <button type="button" data-live-role="friend"
+                class="live-role-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-sm transition">
+                ☕ 친한 친구 수다
+              </button>
+              <button type="button" data-live-role="opic"
+                class="live-role-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-indigo-50 text-slate-700 transition">
+                🎯 OPIc 면접관
+              </button>
+              <button type="button" data-live-role="complication"
+                class="live-role-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-indigo-50 text-slate-700 transition">
+                ⚡ 실전 돌발 상황
+              </button>
+            </div>
+          </div>
+
           <div class="rounded-2xl bg-gradient-to-br from-slate-900 to-indigo-950 text-white p-5 space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div class="flex items-center gap-3">
@@ -312,14 +365,28 @@
             </div>
           </div>
 
+          <!-- Emergency Cheat Sheet for Speaking Freezes -->
+          <details class="rounded-xl bg-amber-50/70 border border-amber-200 px-3.5 py-2.5 text-xs">
+            <summary class="cursor-pointer font-bold text-amber-900 select-none">
+              🆘 말문 막혔을 때 치트시트 (시간 벌기 필러 &amp; 오늘 표현 빠른 보기)
+            </summary>
+            <div id="live-cheatsheet" class="mt-2.5 space-y-2 text-slate-700"></div>
+          </details>
+
           <!-- Live Transcript Feed -->
           <div class="space-y-2">
-            <div class="flex items-center justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="text-xs font-bold text-slate-600">실시간 대화 자막 (Transcript)</span>
-              <button id="live-nudge-btn" type="button" disabled
-                class="text-xs font-bold text-indigo-600 disabled:text-slate-400 hover:underline">
-                💡 다음 꼬리물기 질문 요청
-              </button>
+              <div class="flex items-center gap-3">
+                <button id="live-nudge-btn" type="button" disabled
+                  class="text-xs font-bold text-indigo-600 disabled:text-slate-400 hover:underline">
+                  💡 다음 꼬리물기 질문 요청
+                </button>
+                <button id="live-report-btn" type="button"
+                  class="px-3 py-1 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold shadow-sm transition">
+                  📊 Live 세션 코칭 리포트
+                </button>
+              </div>
             </div>
             <div id="live-transcript-box"
               class="h-60 overflow-y-auto rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-2.5 text-sm">
@@ -327,6 +394,100 @@
                 실시간 대화를 시작하면 나와 Gemini 코치의 대화가 여기에 실시간 자막으로 기록됩니다.
               </p>
             </div>
+          </div>
+
+          <!-- Live Post-Session Coaching Report -->
+          <div id="live-report-box" class="hidden rounded-2xl bg-violet-50/60 border border-violet-200 overflow-hidden">
+            <div class="px-4 py-2.5 bg-violet-100/80 border-b border-violet-200 flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-violet-900">📊 Gemini Live 세션 코칭 리포트</span>
+              <button id="live-report-close-btn" type="button" class="text-xs font-bold text-violet-700 hover:underline">닫기</button>
+            </div>
+            <div id="live-report-content" class="p-4 text-sm text-slate-800 leading-relaxed ai-prose"></div>
+          </div>
+        </div>
+
+        <!-- Mode A2: 60-Second One-Take OPIc Monologue -->
+        <div id="ft-panel-monologue" class="hidden p-5 sm:p-6 space-y-4">
+          <div class="rounded-2xl bg-indigo-50/70 border border-indigo-200 p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-indigo-700 uppercase tracking-wider">⏱️ OPIc IH 직결 · 혼자 60초 완주하기</span>
+              <button id="mono-speak-q-btn" type="button"
+                class="self-start sm:self-auto px-3 py-1.5 rounded-xl bg-white hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200 text-xs font-bold transition">
+                🔊 질문 오디오 듣기
+              </button>
+            </div>
+            <select id="mono-question-select"
+              class="w-full rounded-xl border border-indigo-200 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"></select>
+            <p id="mono-question-display"
+              class="rounded-xl bg-white/90 border border-indigo-100 px-3.5 py-2.5 text-sm sm:text-base font-extrabold text-indigo-950 leading-snug"></p>
+
+            <!-- Collapsible IH 3-Step Scaffolding -->
+            <details open class="rounded-xl bg-white border border-indigo-100 p-3 text-xs text-slate-700">
+              <summary class="cursor-pointer font-extrabold text-indigo-800 select-none">🧭 IH 3단 스토리텔링 가이드 (접어서 실전 테스트 가능)</summary>
+              <div class="grid sm:grid-cols-3 gap-2 mt-2.5">
+                <div class="rounded-lg bg-slate-50 p-2.5 border border-slate-200/70">
+                  <span class="font-extrabold text-indigo-600 block">① 도입 (10초)</span>
+                  오늘의 목표 문법으로 경험/결론 꺼내기
+                </div>
+                <div class="rounded-lg bg-slate-50 p-2.5 border border-slate-200/70">
+                  <span class="font-extrabold text-sky-600 block">② 에피소드 (35초)</span>
+                  언제·누구와·무슨 일이 있었는지 과거형 3~4문장
+                </div>
+                <div class="rounded-lg bg-slate-50 p-2.5 border border-slate-200/70">
+                  <span class="font-extrabold text-emerald-600 block">③ 마무리 (15초)</span>
+                  필러로 정리 + 느낀 점/추천 한 마디
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <!-- 60s Countdown & Live Metrics -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-900 text-white p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-4">
+                <div>
+                  <span class="text-[11px] text-slate-400 block">남은 시간</span>
+                  <span id="mono-timer" class="text-2xl font-extrabold tabular-nums text-emerald-400">01:00</span>
+                </div>
+                <div class="h-8 w-px bg-slate-700"></div>
+                <div>
+                  <span class="text-[11px] text-slate-400 block">발화량</span>
+                  <span id="mono-word-count" class="text-base font-extrabold tabular-nums">0 words</span>
+                </div>
+                <div>
+                  <span class="text-[11px] text-slate-400 block">속도 (WPM)</span>
+                  <span id="mono-wpm" class="text-base font-extrabold tabular-nums text-indigo-300">-</span>
+                </div>
+              </div>
+
+              <button id="mono-record-btn" type="button"
+                class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-extrabold shadow-md transition">
+                🎙️ 60초 원테이크 시작
+              </button>
+            </div>
+            <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+              <div id="mono-progress-bar" class="h-full bg-emerald-400 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <textarea id="mono-transcript" rows="5"
+            placeholder="60초 원테이크 시작 버튼을 눌러 혼자 멈추지 않고 말해 보세요! (직접 수정/보완도 가능합니다)"
+            class="w-full rounded-2xl border border-slate-300 bg-slate-50/50 focus:bg-white px-4 py-3 text-sm sm:text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500"></textarea>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs text-slate-500">목표 발화량: <strong>60~100 words 이상</strong> (45~60초 연속 발화 시 IH 안정권)</span>
+            <button id="mono-grade-btn" type="button"
+              class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-extrabold shadow-sm transition">
+              🤖 OPIc IH 루브릭 AI 채점받기
+            </button>
+          </div>
+
+          <!-- Monologue AI Rubric Report -->
+          <div id="mono-feedback-box" class="hidden rounded-2xl bg-white border border-indigo-200 shadow-sm overflow-hidden">
+            <div class="px-4 py-2.5 bg-indigo-50 border-b border-indigo-100 flex items-center justify-between">
+              <span class="text-xs font-extrabold text-indigo-900">🏆 OPIc 60초 원테이크 채점 리포트</span>
+            </div>
+            <div id="mono-feedback-content" class="p-5 text-sm text-slate-800 leading-relaxed ai-prose space-y-3"></div>
           </div>
         </div>
 

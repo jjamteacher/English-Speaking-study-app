@@ -3,13 +3,20 @@ import {
   getAllProgress,
   exportAllDataAsJSON,
   importProgressFromJSON,
-  buildLessonMarkdownLog
+  buildLessonMarkdownLog,
+  recordSrsResult,
+  getDueSrsItems,
+  getAllSrsItems,
+  getSentenceBank,
+  addSentenceToBank,
+  removeSentenceFromBank
 } from './storage.js';
 import {
   escapeHtml,
   showToast,
   copyToClipboard,
   speakText,
+  stopSpeaking,
   mountSettingsModal,
   openSettingsModal
 } from './ui-helpers.js';
@@ -19,6 +26,7 @@ let lessonIndex = [];
 let loadedLessons = new Map();
 let quizItems = [];
 let quizState = { index: 0, score: 0, revealed: false, finished: false };
+let isBankRadioPlaying = false;
 
 async function init() {
   mountSettingsModal(updateAiStatusPill);
@@ -52,8 +60,10 @@ async function init() {
     renderStatsAndContinue();
     renderRoadmap();
     populateQuizWeeks();
+    renderBank();
     renderLogs();
     bindQuizControls();
+    bindBankControls();
     bindLogControls();
   } catch (err) {
     console.error(err);
@@ -90,9 +100,10 @@ function bindTabs() {
           ? 'dash-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 text-white shadow-sm transition'
           : 'dash-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-600 hover:text-indigo-700 border border-slate-200 transition';
       });
-      ['roadmap', 'quiz', 'logs'].forEach((id) => {
+      ['roadmap', 'quiz', 'bank', 'logs'].forEach((id) => {
         document.getElementById(`tab-${id}`).classList.toggle('hidden', id !== target);
       });
+      if (target === 'bank') renderBank();
       if (target === 'logs') renderLogs();
     });
   });
@@ -276,22 +287,33 @@ function bindQuizControls() {
 
 function startQuiz() {
   const weekVal = document.getElementById('quiz-week-select').value;
-  const pool = [];
-  for (const [id, lesson] of loadedLessons.entries()) {
-    if (weekVal !== 'all' && String(lesson.week) !== weekVal) continue;
-    for (const expr of lesson.expressions || []) {
-      pool.push({
-        ...expr,
-        lessonLabel: `${lesson.week}주차 ${lesson.day}일차`
-      });
+  let pool = [];
+
+  if (weekVal === 'srs') {
+    const due = getDueSrsItems(10);
+    const fallbackAll = Object.values(getAllSrsItems()).sort((a, b) => (b.misses || 0) - (a.misses || 0));
+    pool = (due.length ? due : fallbackAll).map((s) => ({
+      ...s,
+      badge: `SRS · 오답 ${s.misses || 0}회`
+    }));
+  } else {
+    for (const [id, lesson] of loadedLessons.entries()) {
+      if (weekVal !== 'all' && String(lesson.week) !== weekVal) continue;
+      for (const expr of lesson.expressions || []) {
+        pool.push({
+          ...expr,
+          lessonId: lesson.id,
+          lessonLabel: `${lesson.week}주차 ${lesson.day}일차`
+        });
+      }
+    }
+    // Fisher-Yates shuffle
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
     }
   }
 
-  // Fisher-Yates shuffle & pick up to 5
-  for (let i = pool.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [pool[i], pool[j]] = [pool[j], pool[i]];
-  }
   quizItems = pool.slice(0, 5);
   quizState = { index: 0, score: 0, revealed: false, finished: false };
   renderQuizStage();
@@ -401,6 +423,16 @@ function renderQuizStage() {
 }
 
 function nextQuizCard(correct) {
+  const item = quizItems[quizState.index];
+  if (item) {
+    const { intervalDays } = recordSrsResult(item, correct);
+    if (!correct) {
+      showToast(`📌 "${item.expression}" SRS 취약 복습에 등록! 다음 학습 워밍업에 다시 출제됩니다.`);
+    } else if (intervalDays >= 3) {
+      showToast(`✅ 기억 성공! 다음 SRS 복습은 ${intervalDays}일 뒤입니다.`);
+    }
+  }
+
   if (correct) quizState.score++;
   if (quizState.index + 1 >= quizItems.length) {
     quizState.finished = true;
@@ -409,6 +441,139 @@ function nextQuizCard(correct) {
     quizState.revealed = false;
   }
   renderQuizStage();
+}
+
+/* ========================================================================
+ * My IH Sentence Bank & Radio Continuous Playback
+ * ======================================================================== */
+function stopBankRadio() {
+  isBankRadioPlaying = false;
+  stopSpeaking();
+  const btn = document.getElementById('bank-play-all-btn');
+  if (btn) {
+    btn.textContent = '▶ 전체 라디오 연속 재생';
+    btn.className = 'shrink-0 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-extrabold shadow-sm transition';
+  }
+}
+
+function renderBank() {
+  const listEl = document.getElementById('bank-list');
+  const bank = getSentenceBank();
+
+  if (!bank.length) {
+    listEl.innerHTML = `
+      <div class="rounded-2xl border border-dashed border-slate-300 p-8 text-center space-y-2">
+        <p class="text-sm font-bold text-slate-700">아직 저장된 IH 문장이 없습니다.</p>
+        <p class="text-xs text-slate-500">일별 학습 페이지의 AI 교정 카드나 60초 모놀로그에서 <strong>⭐ 저장</strong>을 누르거나 위 입력창에서 직접 추가해 보세요!</p>
+      </div>
+    `;
+    return;
+  }
+
+  listEl.innerHTML = bank
+    .map(
+      (item, idx) => `
+      <article class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="min-w-0 space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-800">#${idx + 1}</span>
+            ${item.sourceLabel ? `<span class="text-[11px] font-semibold text-slate-500">${escapeHtml(item.sourceLabel)}</span>` : ''}
+          </div>
+          <p class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed">"${escapeHtml(item.text)}"</p>
+          ${item.meaningKo ? `<p class="text-xs text-slate-500">${escapeHtml(item.meaningKo)}</p>` : ''}
+        </div>
+        <div class="flex items-center gap-2 self-start sm:self-center shrink-0">
+          <button id="bank-play-${item.id}" type="button" data-speak="${escapeHtml(item.text)}"
+            class="bank-speak-btn px-3 py-1.5 rounded-xl bg-white hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200 text-xs font-bold transition">
+            ▶ 듣기
+          </button>
+          <button type="button" data-del-id="${item.id}"
+            class="bank-del-btn px-2.5 py-1.5 rounded-xl bg-white hover:bg-rose-50 text-slate-400 hover:text-rose-600 border border-slate-200 text-xs font-bold transition">
+            삭제
+          </button>
+        </div>
+      </article>
+    `
+    )
+    .join('');
+
+  const speed = getSettings().ttsSpeed || 1.0;
+  listEl.querySelectorAll('.bank-speak-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (isBankRadioPlaying) stopBankRadio();
+      speakText(btn.dataset.speak, { speed, btnEl: btn });
+    });
+  });
+
+  listEl.querySelectorAll('.bank-del-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (isBankRadioPlaying) stopBankRadio();
+      removeSentenceFromBank(btn.dataset.delId);
+      renderBank();
+      showToast('문장 뱅크에서 삭제되었습니다.');
+    });
+  });
+}
+
+function bindBankControls() {
+  document.getElementById('bank-add-btn').addEventListener('click', () => {
+    const enInput = document.getElementById('bank-new-en');
+    const koInput = document.getElementById('bank-new-ko');
+    const text = enInput.value.trim();
+    if (!text) {
+      showToast('저장할 영어 문장을 입력해 주세요.', true);
+      enInput.focus();
+      return;
+    }
+    const res = addSentenceToBank({
+      text,
+      meaningKo: koInput.value.trim(),
+      sourceLabel: '직접 추가'
+    });
+    if (res.added) {
+      enInput.value = '';
+      koInput.value = '';
+      renderBank();
+      showToast('⭐ 내 IH 문장 뱅크에 추가되었습니다!');
+    } else if (res.duplicate) {
+      showToast('이미 저장된 문장입니다.');
+    }
+  });
+
+  document.getElementById('bank-play-all-btn').addEventListener('click', (e) => {
+    if (isBankRadioPlaying) {
+      stopBankRadio();
+      return;
+    }
+    const bank = getSentenceBank();
+    if (!bank.length) {
+      showToast('재생할 저장 문장이 없습니다.', true);
+      return;
+    }
+    isBankRadioPlaying = true;
+    const btn = e.currentTarget;
+    btn.textContent = '■ 라디오 재생 정지';
+    btn.className = 'shrink-0 px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-extrabold shadow-sm transition';
+
+    const speed = getSettings().ttsSpeed || 1.0;
+    let idx = 0;
+    function playNext() {
+      if (!isBankRadioPlaying || idx >= bank.length) {
+        stopBankRadio();
+        return;
+      }
+      const item = bank[idx++];
+      const itemBtn = document.getElementById(`bank-play-${item.id}`);
+      speakText(item.text, {
+        speed,
+        btnEl: itemBtn,
+        onEnd: () => {
+          if (isBankRadioPlaying) setTimeout(playNext, 700);
+        }
+      });
+    }
+    playNext();
+  });
 }
 
 /* ========================================================================

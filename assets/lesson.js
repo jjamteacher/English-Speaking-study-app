@@ -3,12 +3,17 @@ import {
   saveSettings,
   getLessonProgress,
   saveLessonProgress,
-  buildLessonMarkdownLog
+  buildLessonMarkdownLog,
+  getDueSrsItems,
+  recordSrsResult,
+  addSentenceToBank
 } from './storage.js';
 import {
   callGemini,
   gradeSingleDrill,
   gradeAllDrills,
+  gradeMonologue,
+  generateLiveCoachingReport,
   buildFreeTalkSystemPrompt,
   generateWrapupNotes,
   getCorrectionRuleText,
@@ -33,6 +38,18 @@ let repeat3x = false;
 let blindMode = false;
 let isPlayingAll = false;
 let grammarExpanded = true;
+let drillLevel = 1; // 1: Korean Guide | 2: Situation Cues | 3: Audio Q&A
+let liveRoleMode = 'friend'; // 'friend' | 'opic' | 'complication'
+
+// SRS warmup state
+let warmupItems = [];
+let warmupIdx = 0;
+let warmupRevealed = false;
+
+// Monologue state
+let monoTimerInterval = null;
+let monoRemaining = 60;
+let monoRecording = false;
 
 // STT state
 let recognition = null;
@@ -60,6 +77,7 @@ async function init() {
 
   const settings = getSettings();
   currentSpeed = settings.ttsSpeed || 1.0;
+  drillLevel = settings.drillLevel || 1;
   onSettingsUpdated(settings);
 
   const params = new URLSearchParams(window.location.search);
@@ -84,6 +102,8 @@ async function init() {
     applySpeedUI(currentSpeed);
     applyAccentUI(settings.ttsAccent || 'en-US');
     applyStudyMode(settings.studyMode || 'full', false);
+    applyDrillLevelUI(drillLevel);
+    initSrsWarmup();
     renderExpressions();
     renderGrammar();
     renderDrills();
@@ -210,6 +230,15 @@ function bindGlobalControls() {
       saveSettings({ ttsAccent: acc });
       const label = acc === 'en-GB' ? '🇬🇧 영국 영어(UK)' : acc === 'mix' ? '🔀 미국·영국 번갈아 듣기' : '🇺🇸 미국 영어(US)';
       showToast(`예문 억양 변경: ${label}`);
+    });
+  });
+
+  document.querySelectorAll('.drill-lv-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      drillLevel = Number(btn.dataset.drillLv);
+      saveSettings({ drillLevel });
+      applyDrillLevelUI(drillLevel);
+      renderDrills();
     });
   });
 
@@ -378,6 +407,10 @@ function renderExpressions() {
               </h3>
             </div>
             <div class="flex items-center gap-2 self-start sm:self-center shrink-0">
+              <button type="button" data-srs-id="${item.id}" title="취약 표현 복습(SRS)에 등록"
+                class="expr-srs-btn inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition">
+                📌 복습
+              </button>
               <label class="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 cursor-pointer select-none px-2 py-1 rounded-lg hover:bg-slate-100">
                 <input type="checkbox" class="expr-master-cb rounded text-emerald-600" data-id="${item.id}" ${mastered ? 'checked' : ''} />
                 익힘
@@ -410,6 +443,24 @@ function renderExpressions() {
 
   container.querySelectorAll('.expr-speak-btn').forEach((btn) => {
     btn.addEventListener('click', () => speakWithOptionalRepeat(btn.dataset.speak, btn));
+  });
+
+  container.querySelectorAll('.expr-srs-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = Number(btn.dataset.srsId);
+      const expr = lesson.expressions.find((e) => e.id === id);
+      if (!expr) return;
+      recordSrsResult(
+        {
+          ...expr,
+          lessonId: lesson.id,
+          lessonLabel: `${lesson.week}주차 ${lesson.day}일차`
+        },
+        false
+      );
+      showToast(`📌 "${expr.expression}"을(를) 취약 표현 복습(SRS)에 등록했습니다!`);
+      initSrsWarmup();
+    });
   });
 
   container.querySelectorAll('.expr-master-cb').forEach((cb) => {
@@ -518,8 +569,137 @@ function renderGrammar() {
 }
 
 /* ========================================================================
- * STEP 3: 10-Sentence Speaking Drills + STT + Gemini Instant Grading
+ * SRS 2-Minute Warmup Banner (Due / Tricky Expressions)
  * ======================================================================== */
+function initSrsWarmup() {
+  warmupItems = getDueSrsItems(3);
+  warmupIdx = 0;
+  warmupRevealed = false;
+  const section = document.getElementById('srs-warmup-section');
+  if (!warmupItems.length) {
+    section.classList.add('hidden');
+    return;
+  }
+  section.classList.remove('hidden');
+  renderSrsWarmupCard();
+}
+
+function renderSrsWarmupCard() {
+  const section = document.getElementById('srs-warmup-section');
+  const counter = document.getElementById('srs-warmup-counter');
+  const card = document.getElementById('srs-warmup-card');
+
+  if (warmupIdx >= warmupItems.length) {
+    counter.textContent = '완료!';
+    card.innerHTML = `
+      <div class="rounded-xl bg-white border border-emerald-200 p-4 flex flex-wrap items-center justify-between gap-2">
+        <span class="text-sm font-bold text-emerald-800">🎉 오늘의 2분 SRS 복습 완료! 이제 Step 1을 시작해 보세요.</span>
+        <button id="srs-dismiss-btn" type="button" class="text-xs font-bold text-slate-500 hover:text-slate-800">접기 ✕</button>
+      </div>
+    `;
+    card.querySelector('#srs-dismiss-btn').addEventListener('click', () => section.classList.add('hidden'));
+    return;
+  }
+
+  const item = warmupItems[warmupIdx];
+  counter.textContent = `${warmupIdx + 1} / ${warmupItems.length}`;
+  card.innerHTML = `
+    <div class="rounded-xl bg-white border border-amber-200/80 p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="text-[11px] font-bold text-amber-700">${escapeHtml(item.lessonLabel || '누적 복습')} · 오답 ${item.misses || 0}회</span>
+        <span class="text-[11px] text-slate-400">한국어 뜻만 보고 영어로 먼저 말해 보세요!</span>
+      </div>
+      <p class="text-base font-extrabold text-slate-900">${escapeHtml(item.meaning)}</p>
+      ${item.exampleKo ? `<p class="text-xs text-slate-500">예문 뜻: "${escapeHtml(item.exampleKo)}"</p>` : ''}
+
+      ${
+        warmupRevealed
+          ? `
+            <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <p class="text-base font-extrabold text-emerald-950">${escapeHtml(item.expression)}</p>
+                ${item.example ? `<p class="text-xs text-emerald-900 mt-0.5">"${escapeHtml(item.example)}"</p>` : ''}
+              </div>
+              <button id="srs-speak-btn" type="button"
+                class="self-start sm:self-center shrink-0 px-3 py-1.5 rounded-lg bg-white border border-emerald-300 text-emerald-800 text-xs font-bold hover:bg-emerald-600 hover:text-white transition">
+                ▶ 듣기
+              </button>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="srs-miss-btn" type="button"
+                class="py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-extrabold transition">
+                😅 아직 헷갈려요 (내일 다시)
+              </button>
+              <button id="srs-hit-btn" type="button"
+                class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition">
+                ✅ 바로 떠올랐어요!
+              </button>
+            </div>
+          `
+          : `
+            <button id="srs-reveal-btn" type="button"
+              class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-extrabold transition">
+              👀 정답 표현 확인하기
+            </button>
+          `
+      }
+    </div>
+  `;
+
+  if (!warmupRevealed) {
+    card.querySelector('#srs-reveal-btn').addEventListener('click', () => {
+      warmupRevealed = true;
+      renderSrsWarmupCard();
+    });
+  } else {
+    card.querySelector('#srs-speak-btn').addEventListener('click', (e) => {
+      speakText(item.example || item.speakExpr || item.expression, { speed: currentSpeed, btnEl: e.currentTarget });
+    });
+    card.querySelector('#srs-miss-btn').addEventListener('click', () => {
+      recordSrsResult(item, false);
+      warmupIdx++;
+      warmupRevealed = false;
+      renderSrsWarmupCard();
+    });
+    card.querySelector('#srs-hit-btn').addEventListener('click', () => {
+      const { intervalDays } = recordSrsResult(item, true);
+      showToast(`좋아요! 다음 복습은 ${intervalDays}일 뒤로 예약되었습니다.`);
+      warmupIdx++;
+      warmupRevealed = false;
+      renderSrsWarmupCard();
+    });
+  }
+}
+
+/* ========================================================================
+ * STEP 3: 3-Level Anti-Translation Speaking Drills + STT + Gemini Grading
+ * ======================================================================== */
+function applyDrillLevelUI(lv) {
+  document.querySelectorAll('.drill-lv-btn').forEach((btn) => {
+    const active = Number(btn.dataset.drillLv) === lv;
+    btn.className = active
+      ? 'drill-lv-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-white text-indigo-700 shadow-sm transition'
+      : 'drill-lv-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+  });
+  const desc = document.getElementById('drill-level-desc');
+  if (lv === 1) {
+    desc.innerHTML = '<strong>Lv.1 한국어 가이드:</strong> 한국어 문장을 보고 오늘의 문법 패턴으로 정확히 말해 보세요. (1~4주차 추천)';
+  } else if (lv === 2) {
+    desc.innerHTML = '<strong>Lv.2 탈(脫)번역 상황 키워드:</strong> 한국어 문장 없이 <strong>영어 키워드 칩</strong>만 보고 내 경험으로 문장을 직접 조립하세요! (5~8주차 추천)';
+  } else {
+    desc.innerHTML = '<strong>Lv.3 영어 오디오 즉답:</strong> 텍스트를 보지 않고 <strong>원어민 음성만 듣고</strong> 바로 영어로 따라 말하거나 내 버전으로 대답하세요! (9~12주차 실전)';
+  }
+}
+
+function extractCueChips(drill) {
+  if (Array.isArray(drill.cues) && drill.cues.length) return drill.cues;
+  const raw = String(drill.hint || '')
+    .split(/[,+/]|또는/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  return raw.length ? raw : [lesson.grammarTitle];
+}
+
 function updateDrillProgressBar() {
   const count = (progress.completedDrills || []).length;
   const total = lesson.drills.length;
@@ -537,15 +717,52 @@ function renderDrills() {
       const done = completedSet.has(drill.id);
       const savedAnswer = progress.drillAnswers?.[drill.id] || '';
       const savedFeedback = progress.drillFeedback?.[drill.id] || '';
+      const cues = extractCueChips(drill);
+
+      let promptBlock = '';
+      if (drillLevel === 1) {
+        promptBlock = `<h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">"${escapeHtml(drill.prompt)}"</h3>`;
+      } else if (drillLevel === 2) {
+        promptBlock = `
+          <div class="space-y-2 mt-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-indigo-100 text-indigo-800">상황: ${escapeHtml(lesson.topic)}</span>
+              ${cues.map((c) => `<span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-slate-900 text-white">${escapeHtml(c)}</span>`).join('')}
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" data-toggle="peek-ko-${drill.id}"
+                class="toggle-box-btn text-[11px] font-bold text-slate-500 hover:text-indigo-600 underline">
+                👀 한국어 상황 살짝 보기
+              </button>
+              <span id="peek-ko-${drill.id}" class="hidden text-xs font-semibold text-slate-600">"${escapeHtml(drill.prompt)}"</span>
+            </div>
+          </div>
+        `;
+      } else {
+        const audioCue = drill.audioQuestion || drill.modelAnswer;
+        promptBlock = `
+          <div class="mt-1.5 flex flex-wrap items-center gap-2">
+            <button type="button" data-speak="${escapeHtml(audioCue)}"
+              class="drill-speak-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+              🔊 원어민 음성 듣고 즉답하기
+            </button>
+            <button type="button" data-toggle="peek-ko-${drill.id}"
+              class="toggle-box-btn text-xs font-bold text-slate-500 hover:text-indigo-600 underline">
+              👀 한국어 뜻 확인
+            </button>
+            <span id="peek-ko-${drill.id}" class="hidden text-xs font-semibold text-slate-600 block w-full mt-1">"${escapeHtml(drill.prompt)}"</span>
+          </div>
+        `;
+      }
 
       return `
         <article id="drill-card-${drill.id}" class="rounded-2xl border ${
           done ? 'border-indigo-300 bg-indigo-50/20' : 'border-slate-200 bg-white'
         } p-5 shadow-sm transition-all">
           <div class="flex items-start justify-between gap-3">
-            <div class="space-y-1">
+            <div class="space-y-1 flex-1 min-w-0">
               <span class="text-xs font-extrabold text-indigo-600">문장 ${drill.id} / ${lesson.drills.length}</span>
-              <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">"${escapeHtml(drill.prompt)}"</h3>
+              ${promptBlock}
             </div>
             <label class="shrink-0 inline-flex items-center gap-1.5 cursor-pointer select-none px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-600">
               <input type="checkbox" class="drill-check w-4 h-4 rounded text-indigo-600 cursor-pointer" data-id="${drill.id}" ${done ? 'checked' : ''} />
@@ -555,7 +772,7 @@ function renderDrills() {
 
           <div class="mt-3.5">
             <textarea id="answer-${drill.id}" data-id="${drill.id}" rows="2"
-              placeholder="마이크 버튼을 눌러 영어로 말하거나, 여기에 직접 적어보세요..."
+              placeholder="${drillLevel === 2 ? '한국어로 번역하지 말고, 위 영어 키워드들로 내 실제 경험 문장을 바로 말해 보세요...' : '마이크 버튼을 눌러 영어로 말하거나, 여기에 직접 적어보세요...'}"
               class="drill-textarea w-full rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white px-4 py-3 text-sm sm:text-base text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition resize-y">${escapeHtml(savedAnswer)}</textarea>
           </div>
 
@@ -593,15 +810,21 @@ function renderDrills() {
                 <p class="text-sm sm:text-base font-bold text-emerald-950">${escapeHtml(drill.modelAnswer)}</p>
                 ${drill.altAnswer ? `<p class="text-xs sm:text-sm text-emerald-800/80 mt-1">다른 표현: ${escapeHtml(drill.altAnswer)}</p>` : ''}
               </div>
-              <button type="button" data-speak="${escapeHtml(drill.modelAnswer)}"
-                class="drill-speak-btn self-start sm:self-center shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-600 text-emerald-800 hover:text-white border border-emerald-300 text-xs font-bold transition">
-                ▶ 듣기
-              </button>
+              <div class="flex items-center gap-1.5 self-start sm:self-center shrink-0">
+                <button type="button" data-speak="${escapeHtml(drill.modelAnswer)}"
+                  class="drill-speak-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-600 text-emerald-800 hover:text-white border border-emerald-300 text-xs font-bold transition">
+                  ▶ 듣기
+                </button>
+                <button type="button" data-save-bank="${escapeHtml(drill.modelAnswer)}" data-save-ko="${escapeHtml(drill.prompt)}"
+                  class="save-bank-btn inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white hover:bg-amber-50 text-amber-700 border border-amber-300 text-xs font-bold transition">
+                  ⭐ 저장
+                </button>
+              </div>
             </div>
           </div>
 
           <div id="ai-feedback-${drill.id}" class="${savedFeedback ? '' : 'hidden'} mt-3 rounded-xl bg-violet-50/70 border border-violet-200 p-4 text-sm text-slate-800 leading-relaxed ai-prose">
-            ${savedFeedback ? renderDrillFeedbackHTML(savedFeedback) : ''}
+            ${savedFeedback ? renderDrillFeedbackHTML(savedFeedback, drill.prompt) : ''}
           </div>
         </article>
       `;
@@ -713,7 +936,7 @@ function extractFeedbackAudioSentences(mdText) {
   return { corrected, upgraded };
 }
 
-function renderDrillFeedbackHTML(mdText) {
+function renderDrillFeedbackHTML(mdText, meaningKo = '') {
   const bodyHtml = renderSimpleMarkdown(mdText);
   const { corrected, upgraded } = extractFeedbackAudioSentences(mdText);
   if (!corrected && !upgraded) return bodyHtml;
@@ -736,10 +959,20 @@ function renderDrillFeedbackHTML(mdText) {
     `);
   }
 
+  const bestToSave = upgraded || corrected;
+  if (bestToSave) {
+    buttons.push(`
+      <button type="button" data-save-bank="${escapeHtml(bestToSave)}" data-save-ko="${escapeHtml(meaningKo)}"
+        class="save-bank-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition">
+        ⭐ 내 IH 문장 저장
+      </button>
+    `);
+  }
+
   return `
     ${bodyHtml}
     <div class="mt-3 pt-3 border-t border-violet-200/80 flex flex-wrap items-center gap-2">
-      <span class="text-[11px] font-bold text-violet-700 mr-1">원어민 발음으로 따라 말하기:</span>
+      <span class="text-[11px] font-bold text-violet-700 mr-1">음성 듣기 &amp; 저장:</span>
       ${buttons.join('')}
     </div>
   `;
@@ -749,6 +982,21 @@ function bindFeedbackAudioButtons(rootEl) {
   rootEl.querySelectorAll('.fb-speak-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       speakWithOptionalRepeat(btn.dataset.speak, btn);
+    });
+  });
+  rootEl.querySelectorAll('.save-bank-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const res = addSentenceToBank({
+        text: btn.dataset.saveBank,
+        meaningKo: btn.dataset.saveKo || '',
+        sourceLessonId: lesson.id,
+        sourceLabel: `${lesson.week}주차 ${lesson.day}일차`
+      });
+      if (res.added) {
+        showToast('⭐ 내 IH 문장 뱅크에 저장되었습니다! (대시보드 라디오에서 연속 듣기 가능)');
+      } else if (res.duplicate) {
+        showToast('이미 내 IH 문장 뱅크에 저장된 문장입니다.');
+      }
     });
   });
 }
@@ -920,7 +1168,7 @@ async function handleAiGradeSingle(drillId, btn) {
       drill,
       userAnswer
     });
-    fbBox.innerHTML = renderDrillFeedbackHTML(res.text);
+    fbBox.innerHTML = renderDrillFeedbackHTML(res.text, drill.prompt);
     bindFeedbackAudioButtons(fbBox);
     progress = saveLessonProgress(lesson.id, (cur) => ({
       ...cur,
@@ -1043,7 +1291,7 @@ function renderFreeTalk() {
           ? 'ft-tab shrink-0 px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold bg-white text-indigo-700 border border-b-0 border-slate-200'
           : 'ft-tab shrink-0 px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold text-slate-500 hover:text-slate-800';
       });
-      ['live', 'chat', 'copy'].forEach((id) => {
+      ['live', 'monologue', 'chat', 'copy'].forEach((id) => {
         document.getElementById(`ft-panel-${id}`).classList.toggle('hidden', id !== target);
       });
     });
@@ -1056,6 +1304,9 @@ function renderFreeTalk() {
 
   // Bind Mode A (Gemini 4 Live)
   bindGeminiLiveControls();
+
+  // Bind Mode A2 (60-Second OPIc Monologue)
+  bindMonologueControls();
 
   // Bind Mode B (Turn-based Chat)
   renderChatHistory();
@@ -1130,11 +1381,55 @@ function bindGeminiLiveControls() {
   const connectBtn = document.getElementById('live-connect-btn');
   const muteBtn = document.getElementById('live-mute-btn');
   const nudgeBtn = document.getElementById('live-nudge-btn');
+  const reportBtn = document.getElementById('live-report-btn');
+  const reportBox = document.getElementById('live-report-box');
+  const reportContent = document.getElementById('live-report-content');
   const statusBadge = document.getElementById('live-status-badge');
   const statusDesc = document.getElementById('live-status-desc');
   const indicator = document.getElementById('live-indicator');
   const micBar = document.getElementById('live-mic-bar');
   const transcriptBox = document.getElementById('live-transcript-box');
+
+  // Populate emergency cheat sheet
+  const cheatEl = document.getElementById('live-cheatsheet');
+  if (cheatEl) {
+    cheatEl.innerHTML = `
+      <div class="flex flex-wrap gap-1.5">
+        ${lesson.expressions
+          .map(
+            (e) =>
+              `<span class="px-2 py-1 rounded-lg bg-white border border-amber-200 font-semibold"><strong>${escapeHtml(e.expression)}</strong> (${escapeHtml(e.meaning.split(',')[0])})</span>`
+          )
+          .join('')}
+      </div>
+      <p class="text-[11px] text-amber-800">
+        시간 벌기 긴급 필러: <strong>"Let me think for a second..."</strong> · <strong>"How should I put this..."</strong> · <strong>"To be honest..."</strong>
+      </p>
+    `;
+  }
+
+  // Restore saved Live Coaching Report if any
+  if (progress.liveReport && reportBox && reportContent) {
+    reportContent.innerHTML = renderSimpleMarkdown(progress.liveReport);
+    reportBox.classList.remove('hidden');
+  }
+
+  document.getElementById('live-report-close-btn')?.addEventListener('click', () => {
+    reportBox.classList.add('hidden');
+  });
+
+  // Role-play selector pills
+  document.querySelectorAll('.live-role-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      liveRoleMode = btn.dataset.liveRole;
+      document.querySelectorAll('.live-role-btn').forEach((b) => {
+        const active = b.dataset.liveRole === liveRoleMode;
+        b.className = active
+          ? 'live-role-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-sm transition'
+          : 'live-role-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-indigo-50 text-slate-700 transition';
+      });
+    });
+  });
 
   let muted = false;
 
@@ -1244,7 +1539,7 @@ function bindGeminiLiveControls() {
     liveSession = new GeminiLiveSession({
       apiKey: settings.apiKey,
       voiceName: settings.liveVoice || 'Puck',
-      systemInstruction: buildFreeTalkSystemPrompt(lesson),
+      systemInstruction: buildFreeTalkSystemPrompt(lesson, liveRoleMode),
       onStateChange: (state) => {
         updateLiveUI(state);
         if (state === 'connected' && !liveTimerInterval) {
@@ -1302,8 +1597,249 @@ function bindGeminiLiveControls() {
     showToast('코치에게 다음 꼬리물기 질문을 요청했습니다.');
   });
 
+  reportBtn?.addEventListener('click', async () => {
+    const settings = getSettings();
+    if (!settings.apiKey) {
+      showToast('코칭 리포트를 생성하려면 ⚙️ AI 설정에서 API 키를 입력해 주세요.', true);
+      openSettingsModal();
+      return;
+    }
+    const mergedLog = liveTranscriptLog.length ? liveTranscriptLog : progress.freeTalkHistory || [];
+    if (!mergedLog.length) {
+      showToast('분석할 대화 자막이 아직 없습니다. 먼저 실시간 대화를 진행해 주세요.', true);
+      return;
+    }
+    reportBtn.disabled = true;
+    reportBtn.textContent = '⏳ 리포트 분석 중...';
+    reportBox.classList.remove('hidden');
+    reportContent.innerHTML = `<p class="text-xs font-semibold text-violet-700 animate-pulse">방금 나눈 대화 자막을 분석해 IH 코칭 리포트를 생성 중입니다...</p>`;
+
+    try {
+      const res = await generateLiveCoachingReport({
+        apiKey: settings.apiKey,
+        model: settings.model,
+        lesson,
+        transcriptLog: mergedLog,
+        usedExprIds: progress.freeTalkUsedExprs || []
+      });
+      reportContent.innerHTML = renderSimpleMarkdown(res.text);
+      progress = saveLessonProgress(lesson.id, (cur) => ({ ...cur, liveReport: res.text }));
+      showToast('📊 Live 세션 코칭 리포트가 완성되었습니다!');
+    } catch (err) {
+      reportContent.innerHTML = `<p class="text-xs font-bold text-rose-700">✕ ${escapeHtml(err.message)}</p>`;
+    } finally {
+      reportBtn.disabled = false;
+      reportBtn.textContent = '📊 Live 세션 코칭 리포트';
+    }
+  });
+
   window.addEventListener('beforeunload', () => {
     if (liveSession) liveSession.disconnect();
+  });
+}
+
+/* ---------- Mode A2: 60-Second One-Take OPIc Monologue ---------- */
+function bindMonologueControls() {
+  const qSelect = document.getElementById('mono-question-select');
+  const speakQBtn = document.getElementById('mono-speak-q-btn');
+  const recordBtn = document.getElementById('mono-record-btn');
+  const timerEl = document.getElementById('mono-timer');
+  const wordCountEl = document.getElementById('mono-word-count');
+  const wpmEl = document.getElementById('mono-wpm');
+  const progBar = document.getElementById('mono-progress-bar');
+  const textarea = document.getElementById('mono-transcript');
+  const gradeBtn = document.getElementById('mono-grade-btn');
+  const fbBox = document.getElementById('mono-feedback-box');
+  const fbContent = document.getElementById('mono-feedback-content');
+
+  const questions = [lesson.freeTalk.starterQuestion, ...(lesson.freeTalk.followUpQuestions || [])].filter(Boolean);
+  qSelect.innerHTML = questions
+    .map((q, idx) => `<option value="${escapeHtml(q)}">Q${idx + 1}. ${escapeHtml(q)}</option>`)
+    .join('');
+
+  if (progress.monologue?.question && questions.includes(progress.monologue.question)) {
+    qSelect.value = progress.monologue.question;
+  }
+  const qDisplay = document.getElementById('mono-question-display');
+  const syncQuestionDisplay = () => {
+    if (qDisplay) qDisplay.textContent = `"${qSelect.value}"`;
+  };
+  syncQuestionDisplay();
+  qSelect.addEventListener('change', syncQuestionDisplay);
+  if (progress.monologue?.transcript) {
+    textarea.value = progress.monologue.transcript;
+  }
+
+  const updateMetrics = () => {
+    const words = textarea.value.trim() ? textarea.value.trim().split(/\s+/).length : 0;
+    const elapsed = Math.max(1, 60 - monoRemaining);
+    wordCountEl.textContent = `${words} words`;
+    wpmEl.textContent = words > 0 ? `${Math.round((words / elapsed) * 60)} WPM` : '-';
+    return { words, elapsed };
+  };
+
+  const renderMonologueFeedback = (rawText) => {
+    const scriptMatch = rawText.match(/<<<SCRIPT>>>([\s\S]*?)<<<END_SCRIPT>>>/i);
+    const cleanScript = scriptMatch ? scriptMatch[1].trim() : '';
+    const displayMd = rawText.replace(/<<<SCRIPT>>>[\s\S]*?<<<END_SCRIPT>>>/i, '').trim();
+
+    fbContent.innerHTML = `
+      <div>${renderSimpleMarkdown(displayMd)}</div>
+      ${
+        cleanScript
+          ? `
+            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 space-y-3 mt-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-extrabold text-emerald-800">✨ 내 스토리 기반 IH 완성 스크립트</span>
+                <div class="flex items-center gap-2">
+                  <button type="button" data-speak="${escapeHtml(cleanScript)}"
+                    class="fb-speak-btn px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-600 text-emerald-800 hover:text-white border border-emerald-300 text-xs font-bold transition">
+                    🔊 스크립트 통째로 듣기
+                  </button>
+                  <button type="button" data-save-bank="${escapeHtml(cleanScript)}" data-save-ko="60초 OPIc 모놀로그 IH 스크립트"
+                    class="save-bank-btn px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition">
+                    ⭐ 문장 뱅크 저장
+                  </button>
+                </div>
+              </div>
+              <p class="text-sm sm:text-base font-semibold text-emerald-950 leading-relaxed">${escapeHtml(cleanScript)}</p>
+            </div>
+          `
+          : ''
+      }
+    `;
+    bindFeedbackAudioButtons(fbContent);
+    fbBox.classList.remove('hidden');
+  };
+
+  if (progress.monologue?.feedback) {
+    renderMonologueFeedback(progress.monologue.feedback);
+  }
+  updateMetrics();
+
+  speakQBtn.addEventListener('click', () => {
+    speakText(qSelect.value, { speed: currentSpeed, btnEl: speakQBtn });
+  });
+
+  textarea.addEventListener('input', () => {
+    const { words, elapsed } = updateMetrics();
+    detectTargetExpressionsInSpeech(textarea.value);
+    progress = saveLessonProgress(lesson.id, (cur) => ({
+      ...cur,
+      monologue: {
+        ...(cur.monologue || {}),
+        question: qSelect.value,
+        transcript: textarea.value,
+        wordCount: words,
+        durationSec: elapsed
+      }
+    }));
+  });
+
+  const stopMonologueRecording = () => {
+    clearInterval(monoTimerInterval);
+    monoTimerInterval = null;
+    monoRecording = false;
+    if (recordingTarget === 'monologue' && sttStopCurrent) {
+      sttStopCurrent();
+    }
+    recordBtn.textContent = '🎙️ 60초 원테이크 다시 시작';
+    recordBtn.className =
+      'px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-extrabold shadow-md transition';
+  };
+
+  recordBtn.addEventListener('click', () => {
+    if (monoRecording) {
+      stopMonologueRecording();
+      showToast('60초 원테이크 녹음이 종료되었습니다. 아래 AI 채점 버튼을 눌러보세요!');
+      return;
+    }
+
+    monoRecording = true;
+    monoRemaining = 60;
+    timerEl.textContent = '01:00';
+    progBar.style.width = '0%';
+    recordBtn.textContent = '⏹ 녹음 종료';
+    recordBtn.className =
+      'px-5 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white text-sm font-extrabold shadow-md transition';
+
+    toggleSpeechRecognition('monologue', textarea, recordBtn, null, null, () => {
+      const { words, elapsed } = updateMetrics();
+      detectTargetExpressionsInSpeech(textarea.value);
+      progress = saveLessonProgress(lesson.id, (cur) => ({
+        ...cur,
+        monologue: {
+          ...(cur.monologue || {}),
+          question: qSelect.value,
+          transcript: textarea.value,
+          wordCount: words,
+          durationSec: elapsed
+        }
+      }));
+    });
+
+    monoTimerInterval = setInterval(() => {
+      monoRemaining--;
+      const m = String(Math.floor(monoRemaining / 60)).padStart(2, '0');
+      const s = String(monoRemaining % 60).padStart(2, '0');
+      timerEl.textContent = `${m}:${s}`;
+      progBar.style.width = `${Math.round(((60 - monoRemaining) / 60) * 100)}%`;
+      updateMetrics();
+      if (monoRemaining <= 0) {
+        stopMonologueRecording();
+        showToast('⏰ 60초 완주 성공! 이제 OPIc IH 루브릭 AI 채점을 받아보세요!');
+      }
+    }, 1000);
+  });
+
+  gradeBtn.addEventListener('click', async () => {
+    const settings = getSettings();
+    if (!settings.apiKey) {
+      showToast('OPIc 채점을 받으려면 ⚙️ AI 설정에서 API 키를 입력해 주세요.', true);
+      openSettingsModal();
+      return;
+    }
+    const transcript = textarea.value.trim();
+    if (!transcript) {
+      showToast('먼저 60초 원테이크로 말하거나 답변을 입력해 주세요.', true);
+      return;
+    }
+    if (monoRecording) stopMonologueRecording();
+
+    const { words, elapsed } = updateMetrics();
+    gradeBtn.disabled = true;
+    gradeBtn.textContent = '⏳ OPIc 채점관 분석 중...';
+    fbBox.classList.remove('hidden');
+    fbContent.innerHTML = `<p class="text-sm font-semibold text-indigo-700 animate-pulse">OPIc IH 루브릭(발화량·연결성·시제 통제력)으로 채점하고 IH 완성 스크립트를 작성 중입니다...</p>`;
+
+    try {
+      const res = await gradeMonologue({
+        apiKey: settings.apiKey,
+        model: settings.model,
+        lesson,
+        question: qSelect.value,
+        transcript,
+        durationSec: elapsed,
+        wordCount: words
+      });
+      renderMonologueFeedback(res.text);
+      progress = saveLessonProgress(lesson.id, (cur) => ({
+        ...cur,
+        monologue: {
+          ...(cur.monologue || {}),
+          question: qSelect.value,
+          transcript,
+          wordCount: words,
+          durationSec: elapsed,
+          feedback: res.text
+        }
+      }));
+    } catch (err) {
+      fbContent.innerHTML = `<p class="text-sm font-bold text-rose-700">✕ ${escapeHtml(err.message)}</p>`;
+    } finally {
+      gradeBtn.disabled = false;
+      gradeBtn.textContent = '🤖 OPIc IH 루브릭 AI 채점받기';
+    }
   });
 }
 

@@ -322,26 +322,113 @@ export async function gradeAllDrills({ apiKey, model, lesson, answers }) {
   return callGemini({ apiKey, model, systemInstruction, input, store: false, temperature: 0.4 });
 }
 
-export function buildFreeTalkSystemPrompt(lesson) {
+export function buildFreeTalkSystemPrompt(lesson, roleMode = 'friend') {
   const exprList = lesson.expressions.map((e) => `- ${e.expression}: ${e.meaning}`).join('\n');
   const styleNote =
     lesson.week <= 4
       ? 'Keep corrections light and encouraging (balanced mode): only gently recast major grammar errors related to today’s target grammar so conversation flows naturally.'
       : 'Use progressive correction mode: keep conversation natural, and briefly suggest sharper tense agreement, prepositions, or natural collocations when helpful.';
 
+  const roleInstructions = {
+    friend:
+      'Persona: Warm, friendly native English friend chatting casually over coffee. Keep each reply to 2–3 natural sentences and always ask one engaging follow-up question.',
+    opic:
+      'Persona: Friendly OPIc examiner conducting a realistic IH-level speaking interview. Ask open-ended storytelling prompts that encourage the learner to speak for 4–6 sentences at a time, then ask sharp follow-up questions.',
+    complication:
+      'Persona: Role-play partner introducing a realistic everyday complication/surprise (e.g., reservation mixed up, sold-out item, sudden weather change, friend running late) related to today’s topic. Encourage the learner to react, explain, and suggest alternatives naturally.'
+  };
+
   return [
-    `You are a friendly, natural native English speaking partner & OPIc IH coach for a Korean learner (currently IM1, aiming for IH).`,
+    `You are a native English speaking partner & OPIc IH coach for a Korean learner (currently IM1, aiming for IH).`,
+    roleInstructions[roleMode] || roleInstructions.friend,
     `Today's lesson: Week ${lesson.week} Day ${lesson.day} — Grammar focus: ${lesson.grammarTitle}.`,
     `Everyday topic (NO IT/work talk): ${lesson.topic}.`,
     `Scenario: ${lesson.freeTalk.scenario}`,
     `Today's 5 target expressions (encourage the learner to use them naturally):`,
     exprList,
     `Rules:`,
-    `1. Speak warm, natural everyday English (2–4 sentences per turn) and ALWAYS end with one engaging follow-up question (꼬리물기 질문) to keep the conversation going.`,
+    `1. Speak warm, natural everyday English and ALWAYS end with one engaging follow-up question (꼬리물기 질문) to keep the conversation going.`,
     `2. ${styleNote}`,
     `3. If the learner uses one of today's 5 expressions or today's target grammar well, briefly praise them naturally.`,
     `4. Keep your pace clear and conversational for an IM1-to-IH learner.`
   ].join('\n');
+}
+
+export async function gradeMonologue({
+  apiKey,
+  model,
+  lesson,
+  question,
+  transcript,
+  durationSec,
+  wordCount
+}) {
+  const exprList = lesson.expressions.map((e) => `${e.expression} (${e.meaning})`).join(', ');
+  const systemInstruction = [
+    '당신은 ACTFL OPIc 전문 채점관이자 한국인 성인 학습자(목표 IH)의 스피킹 코치입니다.',
+    getCorrectionRuleText(lesson.week),
+    '학습자의 60초 원테이크 답변을 OPIc 루브릭으로 평가하고, 한국어 마크다운으로 간결하고 명확하게 리포트를 작성하세요.',
+    '반드시 아래 4개 섹션을 포함하세요:',
+    '### 1. 예상 OPIc 등급 & 한 줄 총평',
+    '- (IM1 / IM2 / IM3 / IH 중 하나를 굵게 표시하고, 다음 단계로 가기 위해 딱 1가지 보완할 점을 제시)',
+    '### 2. 발화량 & 문단 연결성',
+    '- (단어 수, 문장 호흡, 필러·접속사 활용 평가)',
+    '### 3. 시제 통제력 & 표현 활용',
+    '- (오늘의 목표 문법 ↔ 단순과거 전환 성공 여부, 오늘 표현 활용 체크, 핵심 수정 포인트 2개)',
+    '### 4. 내 스토리 기반 IH 완성 스크립트',
+    '- 학습자가 실제로 말한 내용을 그대로 살려 5~7문장의 자연스러운 IH급 영어 문단 1편으로 리라이팅하세요.',
+    '- 반드시 영어 스크립트 앞뒤를 정확히 <<<SCRIPT>>> 와 <<<END_SCRIPT>>> 태그로 감싸서 출력하세요 (태그 안에는 영어 문장만 작성).'
+  ].join('\n');
+
+  const input = [
+    `[레슨] ${lesson.week}주차 ${lesson.day}일 차 | 문법: ${lesson.grammarTitle} | 주제: ${lesson.topic}`,
+    `[오늘의 표현 5개] ${exprList}`,
+    `[OPIc 질문] ${question}`,
+    `[발화 지표] 녹음 시간: ${durationSec}초 | 총 단어 수: ${wordCount} words`,
+    `[학습자 원테이크 답변]\n${transcript}`
+  ].join('\n\n');
+
+  return callGemini({ apiKey, model, systemInstruction, input, store: false, temperature: 0.4 });
+}
+
+export async function generateLiveCoachingReport({
+  apiKey,
+  model,
+  lesson,
+  transcriptLog,
+  usedExprIds = []
+}) {
+  const usedSet = new Set(usedExprIds);
+  const exprStatus = lesson.expressions
+    .map((e) => `- ${e.expression} (${usedSet.has(e.id) ? '사용 감지됨' : '미사용'})`)
+    .join('\n');
+
+  const systemInstruction = [
+    '당신은 방금 끝난 실시간 영어 스피킹 세션(Gemini Live)의 전문 코치입니다.',
+    getCorrectionRuleText(lesson.week),
+    '대화 자막 전체를 분석하여 한국어 마크다운으로 깔끔한 코칭 리포트를 작성하세요.',
+    '반드시 아래 4개 항목을 포함하세요:',
+    '### 1. 세션 종합 평가',
+    '- 대화 흐름, 발화량, 오늘 표현 5개 활용도 평가 (격려 포함)',
+    '### 2. 대화 중 발견된 반복 습관 Top 2',
+    '- 시제·문법·어순 등 고치면 바로 레벨이 오르는 핵심 포인트 2가지',
+    '### 3. 원어민 IH 업그레이드 턴 2개',
+    '- 학습자가 실제로 한 말을 인용하고, 더 자연스러운 IH급 영어 문장 2개를 각각 큰따옴표("...") 안에 제시하세요.',
+    '### 4. 다음 세션 원포인트 미션',
+    '- 내일 대화에서 딱 하나만 의식하면 좋은 실행 팁 1문장'
+  ].join('\n');
+
+  const dialogue = (transcriptLog || [])
+    .map((m) => `${m.role === 'user' ? 'Learner' : 'Coach'}: ${m.text}`)
+    .join('\n');
+
+  const input = [
+    `[레슨] ${lesson.week}주차 ${lesson.day}일 차 | 문법: ${lesson.grammarTitle} | 주제: ${lesson.topic}`,
+    `[오늘의 표현 5개 현황]\n${exprStatus}`,
+    `[실시간 대화 자막]\n${dialogue}`
+  ].join('\n\n');
+
+  return callGemini({ apiKey, model, systemInstruction, input, store: false, temperature: 0.4 });
 }
 
 export async function generateWrapupNotes({ apiKey, model, lesson, drillAnswers, freeTalkHistory }) {

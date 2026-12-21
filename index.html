@@ -90,7 +90,11 @@
       </button>
       <button type="button" data-tab="quiz"
         class="dash-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-600 hover:text-indigo-700 border border-slate-200 transition">
-        🎲 주간 랜덤 복습 퀴즈 (15→5)
+        🎲 복습 퀴즈 &amp; SRS
+      </button>
+      <button type="button" data-tab="bank"
+        class="dash-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-600 hover:text-indigo-700 border border-slate-200 transition">
+        🎧 내 IH 문장 라디오
       </button>
       <button type="button" data-tab="logs"
         class="dash-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-600 hover:text-indigo-700 border border-slate-200 transition">
@@ -130,6 +134,7 @@
             <select id="quiz-week-select"
               class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700">
               <option value="all">전체 누적 표현</option>
+              <option value="srs">🔥 취약·복습 예정 표현 집중 (SRS)</option>
             </select>
             <button id="start-quiz-btn" type="button"
               class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm transition">
@@ -142,7 +147,40 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 3: STUDY LOGS & MISTAKE ARCHIVE ==================== -->
+    <!-- ==================== TAB 3: MY IH SENTENCE BANK & RADIO ==================== -->
+    <section id="tab-bank" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Personal Audio Playlist</span>
+            <h2 class="text-xl font-bold text-slate-900 mt-0.5">🎧 내 IH 문장 뱅크 &amp; 라디오</h2>
+            <p class="text-sm text-slate-500 mt-0.5">
+              학습 중 ⭐ 저장한 IH 업그레이드 문장과 모놀로그 스크립트를 산책·이동 중 라디오처럼 연속 재생해 입에 붙이세요.
+            </p>
+          </div>
+          <button id="bank-play-all-btn" type="button"
+            class="shrink-0 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-extrabold shadow-sm transition">
+            ▶ 전체 라디오 연속 재생
+          </button>
+        </div>
+
+        <!-- Quick Manual Add Form -->
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 grid sm:grid-cols-12 gap-2.5">
+          <input id="bank-new-en" type="text" placeholder="직접 추가할 영어 IH 문장 입력..."
+            class="sm:col-span-6 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+          <input id="bank-new-ko" type="text" placeholder="한국어 뜻 (선택)"
+            class="sm:col-span-4 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+          <button id="bank-add-btn" type="button"
+            class="sm:col-span-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs sm:text-sm font-bold transition">
+            + 추가
+          </button>
+        </div>
+
+        <div id="bank-list" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: STUDY LOGS & MISTAKE ARCHIVE ==================== -->
     <section id="tab-logs" class="hidden space-y-5">
       <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">

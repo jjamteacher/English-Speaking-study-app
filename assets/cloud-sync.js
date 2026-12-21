@@ -1,13 +1,27 @@
 /**
- * PC <-> Mobile Cloud Sync via Private GitHub Gist (BYOK)
- * - Stores user's GitHub Personal Access Token strictly in browser localStorage (never in repo)
- * - Automatically discovers or creates a Secret Gist named `english-speaking-study-sync.json`
+ * PC <-> Mobile Cloud Sync Adapter (Currently: Private GitHub Gist BYOK)
+ * Clean adapter interface: later migrating to Firebase/Supabase only requires replacing this file!
+ * - Auto-Pull on page load (merges newer remote data from phone/PC)
+ * - Debounced Auto-Push whenever local study data changes (`esp:data-changed`)
+ * - 1-Click Two-Way Sync button in the top header
  */
 import { getSettings, saveSettings, exportAllDataAsJSON, mergeSyncPayload } from './storage.js';
 
 const GIST_FILENAME = 'english-speaking-study-sync.json';
 const GIST_DESCRIPTION = 'English Speaking Studio — Personal Study Sync (Private)';
 const GITHUB_API = 'https://api.github.com';
+
+let autoPushTimer = null;
+let isSyncing = false;
+let syncStateListeners = [];
+
+function notifySyncState(state, detail = '') {
+  for (const fn of syncStateListeners) {
+    try {
+      fn(state, detail);
+    } catch {}
+  }
+}
 
 function authHeaders(token) {
   return {
@@ -96,7 +110,7 @@ export async function pullCloudSync({ token = '', gistId = '' } = {}) {
     activeGistId = await discoverExistingSyncGist(activeToken);
   }
   if (!activeGistId) {
-    throw new Error('클라우드에 저장된 학습 동기화 Gist가 아직 없습니다. 먼저 [☁️ 클라우드 업로드]를 실행해 주세요.');
+    throw new Error('클라우드에 저장된 학습 동기화 Gist가 아직 없습니다. 먼저 [☁️ 업로드]를 실행해 주세요.');
   }
 
   const res = await fetch(`${GITHUB_API}/gists/${activeGistId}`, {
@@ -131,13 +145,150 @@ export async function pullCloudSync({ token = '', gistId = '' } = {}) {
   return { gistId: activeGistId, syncedAt: now };
 }
 
+/**
+ * Two-way sync: Pull & smart-merge remote data first, then Push merged state back.
+ */
+export async function syncTwoWay(onDataMerged = () => {}) {
+  if (isSyncing) return null;
+  const s = getSettings();
+  if (!s.githubToken) return null;
+
+  isSyncing = true;
+  notifySyncState('syncing', '동기화 중...');
+  try {
+    try {
+      await pullCloudSync();
+      onDataMerged();
+    } catch (pullErr) {
+      // If first-ever sync (no gist exists yet), continue straight to push
+      if (!/아직 없습니다/.test(pullErr.message)) {
+        throw pullErr;
+      }
+    }
+    const res = await pushCloudSync();
+    notifySyncState('synced', res.syncedAt);
+    return res;
+  } catch (err) {
+    notifySyncState('error', err.message);
+    throw err;
+  } finally {
+    isSyncing = false;
+  }
+}
+
 export async function tryAutoCloudSync() {
   const s = getSettings();
-  if (!s.autoCloudSync || !s.githubToken) return null;
+  if (!s.autoCloudSync || !s.githubToken || isSyncing) return null;
+  isSyncing = true;
+  notifySyncState('syncing', '자동 저장 중...');
   try {
-    return await pushCloudSync();
+    const res = await pushCloudSync();
+    notifySyncState('synced', res.syncedAt);
+    return res;
   } catch (err) {
     console.warn('Auto cloud sync skipped:', err.message);
+    notifySyncState('error', err.message);
     return null;
+  } finally {
+    isSyncing = false;
   }
+}
+
+export function scheduleAutoPush(delayMs = 2800) {
+  const s = getSettings();
+  if (!s.autoCloudSync || !s.githubToken) return;
+  if (autoPushTimer) clearTimeout(autoPushTimer);
+  notifySyncState('pending', '저장 대기 중...');
+  autoPushTimer = setTimeout(() => {
+    autoPushTimer = null;
+    tryAutoCloudSync();
+  }, delayMs);
+}
+
+/**
+ * Initialize automatic cloud sync on page load:
+ * 1. Binds the optional header sync button (hidden for guests without a token)
+ * 2. Auto-pulls latest remote progress from GitHub Gist if autoCloudSync is on
+ * 3. Listens for local data changes and schedules debounced Auto-Push
+ */
+export function initAutoCloudSync({ buttonEl = null, onDataMerged = () => {}, onToast = () => {} } = {}) {
+  const refreshButton = (state = 'idle', detail = '') => {
+    if (!buttonEl) return;
+    const s = getSettings();
+    if (!s.githubToken) {
+      buttonEl.classList.add('hidden');
+      return;
+    }
+    buttonEl.classList.remove('hidden');
+
+    if (state === 'syncing') {
+      buttonEl.disabled = true;
+      buttonEl.textContent = '☁️ 동기화 중...';
+      buttonEl.className =
+        'inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-bold transition';
+    } else if (state === 'pending') {
+      buttonEl.disabled = false;
+      buttonEl.textContent = '☁️ 저장 대기...';
+      buttonEl.className =
+        'inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold transition';
+    } else if (state === 'error') {
+      buttonEl.disabled = false;
+      buttonEl.textContent = '☁️ 동기화 재시도';
+      buttonEl.title = detail || '동기화 오류';
+      buttonEl.className =
+        'inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition';
+    } else {
+      buttonEl.disabled = false;
+      buttonEl.textContent = '☁️ 동기화됨';
+      buttonEl.title = s.lastSyncedAt ? `마지막 동기화: ${new Date(s.lastSyncedAt).toLocaleString('ko-KR')}` : '클릭해 양방향 동기화';
+      buttonEl.className =
+        'inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition';
+    }
+  };
+
+  syncStateListeners.push(refreshButton);
+  refreshButton('idle');
+
+  if (buttonEl) {
+    buttonEl.addEventListener('click', async () => {
+      try {
+        await syncTwoWay(onDataMerged);
+        onToast('☁️ PC·모바일 양방향 동기화가 완료되었습니다!');
+      } catch (err) {
+        onToast(err.message, true);
+      }
+    });
+  }
+
+  // Listen to local study mutations for debounced Auto-Push
+  window.addEventListener('esp:data-changed', () => {
+    scheduleAutoPush(2800);
+  });
+
+  // Auto-Pull on initial page load if token & autoCloudSync are enabled
+  const s = getSettings();
+  if (s.githubToken && s.autoCloudSync) {
+    (async () => {
+      if (isSyncing) return;
+      isSyncing = true;
+      refreshButton('syncing');
+      try {
+        await pullCloudSync();
+        onDataMerged();
+        refreshButton('synced');
+      } catch (err) {
+        // Silently ignore if first-time user hasn't uploaded yet
+        if (/아직 없습니다/.test(err.message)) {
+          refreshButton('idle');
+        } else {
+          console.warn('Auto-pull skipped:', err.message);
+          refreshButton('error', err.message);
+        }
+      } finally {
+        isSyncing = false;
+      }
+    })();
+  }
+
+  return { refreshButton };
 }

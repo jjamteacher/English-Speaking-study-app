@@ -23,6 +23,7 @@ import {
   mountSettingsModal,
   openSettingsModal
 } from './ui-helpers.js';
+import { initAutoCloudSync } from './cloud-sync.js';
 
 let curriculum = null;
 let lessonIndex = [];
@@ -32,10 +33,28 @@ let quizState = { index: 0, score: 0, revealed: false, finished: false };
 let isBankRadioPlaying = false;
 
 async function init() {
-  mountSettingsModal(updateAiStatusPill);
+  let syncController = null;
+  mountSettingsModal((s) => {
+    updateAiStatusPill(s);
+    syncController?.refreshButton();
+  });
   document.getElementById('open-settings-btn').addEventListener('click', openSettingsModal);
   updateAiStatusPill(getSettings());
   bindTabs();
+
+  syncController = initAutoCloudSync({
+    buttonEl: document.getElementById('header-sync-btn'),
+    onDataMerged: () => {
+      if (!curriculum) return;
+      renderStatsAndContinue();
+      renderWeeklyRhythm();
+      renderRoadmap();
+      renderBank();
+      renderGrowthTimeCapsule();
+      renderLogs();
+    },
+    onToast: showToast
+  });
 
   try {
     const [currRes, idxRes] = await Promise.all([

@@ -10,7 +10,7 @@ import {
   recordStudyActivity,
   recordMonologueSnapshot
 } from './storage.js';
-import { tryAutoCloudSync } from './cloud-sync.js';
+import { tryAutoCloudSync, initAutoCloudSync } from './cloud-sync.js';
 import {
   callGemini,
   gradeSingleDrill,
@@ -74,9 +74,29 @@ let liveCurrentAiEl = null;
 let liveTranscriptLog = []; // { role: 'user'|'model', text }
 let chatInteractionId = null;
 
+let syncController = null;
+
 async function init() {
-  mountSettingsModal(onSettingsUpdated);
+  mountSettingsModal((s) => {
+    onSettingsUpdated(s);
+    syncController?.refreshButton();
+  });
   document.getElementById('open-settings-btn').addEventListener('click', openSettingsModal);
+
+  syncController = initAutoCloudSync({
+    buttonEl: document.getElementById('header-sync-btn'),
+    onDataMerged: () => {
+      if (!lesson) return;
+      progress = getLessonProgress(lesson.id);
+      initSrsWarmup();
+      renderExpressions();
+      renderDrills();
+      renderMissionChecklist();
+      renderChatHistory();
+      renderWrapupNotes();
+    },
+    onToast: showToast
+  });
 
   const settings = getSettings();
   currentSpeed = settings.ttsSpeed || 1.0;

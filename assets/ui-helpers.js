@@ -488,7 +488,7 @@ export function mountSettingsModal(onSaved = () => {}) {
           <div class="flex flex-wrap items-center justify-between gap-2">
             <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer">
               <input id="setting-auto-sync" type="checkbox" class="rounded text-indigo-600" />
-              세션 완료/채점 시 자동 백업
+              접속 시 자동 불러오기 · 변경 시 자동 저장
             </label>
             <div class="flex items-center gap-1.5">
               <button id="cloud-push-btn" type="button"

@@ -24,9 +24,15 @@ export const DEFAULT_SETTINGS = {
   drillLevel: 1, // 1: Korean Guide | 2: Situation Cues | 3: Audio Q&A
   githubToken: '',
   syncGistId: '',
-  autoCloudSync: false,
+  autoCloudSync: true,
   lastSyncedAt: ''
 };
+
+function notifyDataChanged() {
+  if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
+    window.dispatchEvent(new CustomEvent('esp:data-changed'));
+  }
+}
 
 export function localTodayISO() {
   const d = new Date();
@@ -111,6 +117,7 @@ export function saveLessonProgress(lessonId, updater) {
   next.updatedAt = new Date().toISOString();
   all[lessonId] = next;
   localStorage.setItem(STORAGE_KEYS.PROGRESS, JSON.stringify(all));
+  notifyDataChanged();
   return next;
 }
 
@@ -139,6 +146,7 @@ export function recordStudyActivity(mode = 'short', dateStr = localTodayISO()) {
     updatedAt: new Date().toISOString()
   };
   localStorage.setItem(STORAGE_KEYS.ACTIVITY, JSON.stringify(all));
+  notifyDataChanged();
   return all;
 }
 
@@ -247,6 +255,7 @@ export function recordMonologueSnapshot({
   };
   const next = [...list, entry].slice(-50);
   localStorage.setItem(STORAGE_KEYS.MONO_HISTORY, JSON.stringify(next));
+  notifyDataChanged();
   return entry;
 }
 
@@ -305,6 +314,7 @@ export function recordSrsResult(item, isCorrect) {
   };
 
   localStorage.setItem(STORAGE_KEYS.SRS, JSON.stringify(all));
+  notifyDataChanged();
   return { item: all[key], intervalDays };
 }
 
@@ -350,12 +360,14 @@ export function addSentenceToBank({ text, meaningKo = '', sourceLessonId = '', s
   };
   const next = [entry, ...list];
   localStorage.setItem(STORAGE_KEYS.BANK, JSON.stringify(next));
+  notifyDataChanged();
   return { added: true, entry, list: next };
 }
 
 export function removeSentenceFromBank(id) {
   const next = getSentenceBank().filter((item) => item.id !== id);
   localStorage.setItem(STORAGE_KEYS.BANK, JSON.stringify(next));
+  notifyDataChanged();
   return next;
 }
 

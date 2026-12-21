@@ -225,9 +225,10 @@ export function mountSettingsModal(onSaved = () => {}) {
             <label class="block text-xs font-bold text-slate-700 mb-1.5" for="setting-model">교정/채팅 모델</label>
             <select id="setting-model"
               class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
-              <option value="gemini-4-hydrogen">gemini-4-hydrogen (추천 · 빠름)</option>
+              <option value="gemini-4-hydrogen">gemini-4-hydrogen (추천 · 균형)</option>
+              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (초고속 · 무료 티어 안정)</option>
+              <option value="gemini-3.1-flash-lite">gemini-3.1-flash-lite (경량 백업)</option>
               <option value="gemini-4-neon">gemini-4-neon (고정밀 교정)</option>
-              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (초경량 · 최저비용)</option>
             </select>
           </div>
 
@@ -303,9 +304,13 @@ export function mountSettingsModal(onSaved = () => {}) {
     testRes.textContent = 'Gemini API 연결 확인 중...';
     testRes.classList.remove('hidden');
     try {
-      await testGeminiConnection(key, model);
+      const res = await testGeminiConnection(key, model);
       testRes.className = 'rounded-xl px-3.5 py-2.5 text-xs font-semibold bg-emerald-50 border border-emerald-200 text-emerald-800';
-      testRes.textContent = `✓ 연결 성공! (${model} 정상 응답)`;
+      if (res.model && res.model !== model) {
+        testRes.textContent = `✓ API 키 정상! (${model} 일시 혼잡으로 ${res.model} 자동 대체 응답 성공)`;
+      } else {
+        testRes.textContent = `✓ 연결 성공! (${model} 정상 응답)`;
+      }
     } catch (err) {
       testRes.className = 'rounded-xl px-3.5 py-2.5 text-xs font-semibold bg-rose-50 border border-rose-200 text-rose-800';
       testRes.textContent = `✕ ${err.message}`;

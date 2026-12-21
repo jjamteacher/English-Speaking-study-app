@@ -47,31 +47,15 @@ function formatApiError(status, errBody) {
   if (status === 429) {
     return 'API 호출 한도(429)에 도달했습니다. 잠시 후 다시 시도하거나 설정에서 모델을 gemini-3.5-flash-lite로 변경해 보세요.';
   }
+  if (status === 503) {
+    return '선택한 모델에 일시적으로 트래픽이 몰려 있습니다(503). 잠시 후 다시 시도하거나 ⚙️ AI 설정에서 모델을 gemini-3.5-flash-lite로 변경해 보세요.';
+  }
   return `Gemini API 오류 (${status}): ${msg || '알 수 없는 오류가 발생했습니다.'}`;
 }
 
-export async function callGemini({
-  apiKey,
-  model = 'gemini-4-hydrogen',
-  systemInstruction = '',
-  input,
-  previousInteractionId = null,
-  store = false,
-  temperature = 0.7
-}) {
-  if (!apiKey || !apiKey.trim()) {
-    throw new Error('Gemini API 키가 설정되지 않았습니다. 상단 ⚙️ AI 설정에서 키를 입력해 주세요.');
-  }
+const FALLBACK_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];
 
-  const payload = {
-    model,
-    input,
-    store,
-    generation_config: { temperature }
-  };
-  if (systemInstruction) payload.system_instruction = systemInstruction;
-  if (previousInteractionId) payload.previous_interaction_id = previousInteractionId;
-
+async function sendInteractionRequest(apiKey, payload) {
   const res = await fetch(INTERACTIONS_URL, {
     method: 'POST',
     headers: {
@@ -87,14 +71,67 @@ export async function callGemini({
   } catch {
     data = null;
   }
+  return { ok: res.ok, status: res.status, data };
+}
 
-  if (!res.ok) {
-    throw new Error(formatApiError(res.status, data));
+export async function callGemini({
+  apiKey,
+  model = 'gemini-4-hydrogen',
+  systemInstruction = '',
+  input,
+  previousInteractionId = null,
+  store = false,
+  temperature = 0.7,
+  allowFallback = true
+}) {
+  if (!apiKey || !apiKey.trim()) {
+    throw new Error('Gemini API 키가 설정되지 않았습니다. 상단 ⚙️ AI 설정에서 키를 입력해 주세요.');
   }
 
-  const text = extractInteractionText(data);
+  const buildPayload = (targetModel) => {
+    const payload = {
+      model: targetModel,
+      input,
+      store,
+      generation_config: { temperature }
+    };
+    if (systemInstruction) payload.system_instruction = systemInstruction;
+    if (previousInteractionId && targetModel === model) {
+      payload.previous_interaction_id = previousInteractionId;
+    }
+    return payload;
+  };
+
+  let attempt = await sendInteractionRequest(apiKey, buildPayload(model));
+  let usedModel = model;
+
+  // Retry once on transient 503 spike
+  if (!attempt.ok && attempt.status === 503) {
+    await new Promise((r) => setTimeout(r, 900));
+    attempt = await sendInteractionRequest(apiKey, buildPayload(model));
+  }
+
+  // Optional automatic fallback to lighter model if primary model is still 503 overloaded
+  if (!attempt.ok && attempt.status === 503 && allowFallback) {
+    for (const fb of FALLBACK_MODELS) {
+      if (fb === model) continue;
+      const fbAttempt = await sendInteractionRequest(apiKey, buildPayload(fb));
+      if (fbAttempt.ok) {
+        attempt = fbAttempt;
+        usedModel = fb;
+        break;
+      }
+    }
+  }
+
+  if (!attempt.ok) {
+    throw new Error(formatApiError(attempt.status, attempt.data));
+  }
+
+  const text = extractInteractionText(attempt.data);
   return {
-    id: data?.id || null,
+    id: attempt.data?.id || null,
+    model: usedModel,
     text
   };
 }
@@ -105,9 +142,10 @@ export async function testGeminiConnection(apiKey, model = 'gemini-4-hydrogen') 
     model,
     input: 'Reply with exactly: OK',
     store: false,
-    temperature: 0
+    temperature: 0,
+    allowFallback: true
   });
-  return result.text;
+  return result;
 }
 
 export function getCorrectionRuleText(week) {

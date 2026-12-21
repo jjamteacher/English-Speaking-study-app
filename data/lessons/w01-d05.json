@@ -1,0 +1,194 @@
+{
+  "id": "w01-d05",
+  "week": 1,
+  "day": 5,
+  "date": "2026-12-25",
+  "phase": 1,
+  "correctionStyle": "balanced",
+  "topic": "친구 & 가족 에피소드 · 오랜만의 모임",
+  "grammarTitle": "현재완료 (have p.p.) - 경험 (not ~ in a while & 사람들과의 추억)",
+  "summary": "오랜만에 만난 친구나 가족과의 유쾌한 모임 에피소드를 이야기하며, '한동안 ~안 해봤다(haven't p.p. in a while)' 감각까지 자연스럽게 익힙니다.",
+  "expressions": [
+    {
+      "id": 1,
+      "badge": "표현 1",
+      "isFiller": false,
+      "expression": "catch up with",
+      "speakExpr": "catch up with",
+      "meaning": "오랜만에 만나 근황을 나누다, 밀린 수다를 떨다",
+      "example": "It was so great to catch up with my college friends.",
+      "exampleKo": "대학 친구들이랑 오랜만에 근황 수다 떠니까 너무 좋았어.",
+      "keywords": ["catch up", "caught up", "catching up"]
+    },
+    {
+      "id": 2,
+      "badge": "표현 2",
+      "isFiller": false,
+      "expression": "hang out",
+      "speakExpr": "hang out",
+      "meaning": "(친구·가족과 편하게) 어울려 놀다, 시간을 보내다",
+      "example": "We haven't hung out together in a long time.",
+      "exampleKo": "우리 다 같이 어울려 논 지 진짜 오래됐다.",
+      "keywords": ["hang out", "hung out", "hanging out"]
+    },
+    {
+      "id": 3,
+      "badge": "표현 3",
+      "isFiller": false,
+      "expression": "lose track of time",
+      "speakExpr": "lose track of time",
+      "meaning": "시간 가는 줄 모르다",
+      "example": "We talked so much that we completely lost track of time.",
+      "exampleKo": "수다를 너무 떨어서 시간 가는 줄 완전히 몰랐어.",
+      "keywords": ["lose track of time", "lost track of time", "losing track of time"]
+    },
+    {
+      "id": 4,
+      "badge": "표현 4",
+      "isFiller": false,
+      "expression": "crack up",
+      "speakExpr": "crack up",
+      "meaning": "빵 터지다, 배꼽 잡고 웃다",
+      "example": "His story made everyone at the table crack up.",
+      "exampleKo": "그 친구 얘기 듣고 테이블 사람들 다 빵 터졌어.",
+      "keywords": ["crack up", "cracked up", "cracking up"]
+    },
+    {
+      "id": 5,
+      "badge": "필러 (시간 벌기)",
+      "isFiller": true,
+      "expression": "Honestly speaking,",
+      "speakExpr": "Honestly speaking",
+      "meaning": "솔직히 말해서 (To be honest의 고급 변주 표현)",
+      "example": "Honestly speaking, I haven't seen him in ages.",
+      "exampleKo": "솔직히 말해서, 그 친구 못 본 지 엄청 오래됐어.",
+      "keywords": ["honestly speaking", "honestly"]
+    }
+  ],
+  "grammar": {
+    "comparisons": [
+      {
+        "tag": "절대 안 해본 경험 (never)",
+        "highlight": false,
+        "phrase": "I've never hung out there.",
+        "speakText": "I've never hung out there.",
+        "explanation": "평생 <strong>단 한 번도</strong> 해본 적이 없을 때는 <code>never</code>를 씁니다."
+      },
+      {
+        "tag": "한동안 안 해본 경험 (in a while)",
+        "highlight": true,
+        "phrase": "I haven't hung out with them in a while.",
+        "speakText": "I haven't hung out with them in a while.",
+        "explanation": "해본 적은 있지만 <strong>최근 한동안 못 해봤을 때</strong>는 <code>haven't p.p. in a while / in ages</code>를 쓰면 원어민 느낌이 확 살아납니다!"
+      }
+    ],
+    "formulas": [
+      {
+        "type": "오랜만의 경험",
+        "color": "indigo",
+        "formula": "I haven't + p.p. ~ in a while / in ages.",
+        "meaning": "~한 지 꽤 오래됐어 / 한참 됐어.",
+        "example": "I haven't caught up with my old friends in a while."
+      },
+      {
+        "type": "경험 + 이유/결과",
+        "color": "emerald",
+        "formula": "We've known each other for years, so we always ...",
+        "meaning": "우린 몇 년이나 알고 지내서 항상 ~해.",
+        "example": "We've known each other for years, so we always lose track of time."
+      },
+      {
+        "type": "기억에 남는 웃긴 경험",
+        "color": "sky",
+        "formula": "Have you ever laughed so hard that ...?",
+        "meaning": "너무 웃겨서 ~해본 적 있어?",
+        "example": "Have you ever cracked up so hard that you couldn't breathe?"
+      }
+    ],
+    "proTip": "IH 탈출 포인트: OPIc에서 친구·가족 모임 주제가 나오면 <strong>'We haven't caught up in a while, so when we met...'</strong>처럼 현재완료 부정으로 배경을 깔고 과거형으로 에피소드를 풀어보세요!"
+  },
+  "drills": [
+    {
+      "id": 1,
+      "prompt": "솔직히 말해서, 나 대학 친구들이랑 어울려 논 지 꽤 오래됐어.",
+      "hint": "Honestly speaking, I haven't hung out with my college friends in a while",
+      "modelAnswer": "Honestly speaking, I haven't hung out with my college friends in a while.",
+      "altAnswer": "Honestly speaking, it's been a while since I hung out with my college friends."
+    },
+    {
+      "id": 2,
+      "prompt": "너 친구랑 수다 떨다가 시간 가는 줄 완전히 몰랐던 적 있어?",
+      "hint": "Have you ever lost track of time while catching up with a friend",
+      "modelAnswer": "Have you ever completely lost track of time while catching up with a friend?",
+      "altAnswer": "Have you ever lost track of time chatting with your friend?"
+    },
+    {
+      "id": 3,
+      "prompt": "우리 온 가족이 다 같이 여행 가본 지 엄청 오래됐어.",
+      "hint": "My whole family hasn't taken a trip together in ages",
+      "modelAnswer": "My whole family hasn't taken a trip together in ages.",
+      "altAnswer": "We haven't been on a family trip together in a long time."
+    },
+    {
+      "id": 4,
+      "prompt": "오랜만에 고등학교 친구랑 만나서 밀린 수다를 떠니까 너무 좋았어.",
+      "hint": "great to catch up with my high school friend",
+      "modelAnswer": "It was so great to catch up with my high school friend after such a long time.",
+      "altAnswer": "I loved catching up with my old high school friend."
+    },
+    {
+      "id": 5,
+      "prompt": "그 친구가 옛날 에피소드 얘기해 줬는데 나 진짜 빵 터졌어.",
+      "hint": "told an old story, I totally cracked up",
+      "modelAnswer": "He told an old story, and I totally cracked up.",
+      "altAnswer": "I cracked up so hard when he brought up that old memory."
+    },
+    {
+      "id": 6,
+      "prompt": "솔직히 말해서, 나 가족들이랑 집에서 보드게임 해본 적은 한 번도 없어.",
+      "hint": "Honestly speaking, I've never played board games with my family at home",
+      "modelAnswer": "Honestly speaking, I've never played board games with my family at home.",
+      "altAnswer": "Honestly speaking, I haven't ever played a board game with my family."
+    },
+    {
+      "id": 7,
+      "prompt": "너 오랜만에 친구 만나려고 깜짝 파티 준비해 본 적 있어?",
+      "hint": "Have you ever planned a surprise party for a friend",
+      "modelAnswer": "Have you ever planned a surprise party for a friend?",
+      "altAnswer": "Have you ever thrown a surprise party for a close friend?"
+    },
+    {
+      "id": 8,
+      "prompt": "우리는 10년 넘게 알고 지내서 만날 때마다 시간 가는 줄 몰라.",
+      "hint": "We've known each other for over ten years, always lose track of time",
+      "modelAnswer": "We've known each other for over ten years, so we always lose track of time whenever we meet.",
+      "altAnswer": "Since we've known each other for more than ten years, we always lose track of time together."
+    },
+    {
+      "id": 9,
+      "prompt": "지난 주말에 가족들이랑 저녁 먹다가 웃겨서 다 같이 빵 터졌어.",
+      "hint": "having dinner with my family last weekend, we all cracked up",
+      "modelAnswer": "We were having dinner with my family last weekend, and we all cracked up.",
+      "altAnswer": "While having dinner with my family last weekend, everyone cracked up."
+    },
+    {
+      "id": 10,
+      "prompt": "이번 연말에는 못 본 지 오래된 친구들이랑 꼭 시간 보내고 싶어.",
+      "hint": "haven't seen in a while, hang out / catch up this holiday season",
+      "modelAnswer": "This holiday season, I really want to hang out with friends I haven't seen in a while.",
+      "altAnswer": "I'd love to catch up with old friends I haven't met in ages before the year ends."
+    }
+  ],
+  "freeTalk": {
+    "scenario": "편한 친구와 최근에 있었던 친구·가족 모임 에피소드와, 오랜만에 연락하고 싶은 사람에 대해 이야기하는 상황입니다.",
+    "goal": "'haven't p.p. in a while'과 have p.p. 경험 표현을 쓰면서 오늘 표현 5개(catch up with, hang out, lose track of time, crack up, Honestly speaking)를 자연스럽게 사용해 보세요!",
+    "starterQuestion": "Hey! Have you caught up with any old friends or hung out with your family recently?",
+    "followUpQuestions": [
+      "Who is a friend you haven't seen in a while that you'd love to catch up with?",
+      "Tell me about a time you hung out with friends and completely lost track of time.",
+      "Have you ever had a funny family dinner moment that made everyone crack up?",
+      "Honestly speaking, do you prefer hanging out in a big group or one-on-one with a close friend?",
+      "What's the most memorable gathering you've ever had with your friends or family?"
+    ]
+  }
+}

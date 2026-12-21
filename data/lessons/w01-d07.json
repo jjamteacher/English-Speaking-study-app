@@ -1,0 +1,194 @@
+{
+  "id": "w01-d07",
+  "week": 1,
+  "day": 7,
+  "date": "2026-12-27",
+  "phase": 1,
+  "correctionStyle": "balanced",
+  "topic": "1주차 총복습 · 주말 에피소드 스토리텔링",
+  "grammarTitle": "현재완료 (have p.p.) - 경험 총정리 & 과거 시제 전환 스토리텔링",
+  "summary": "1주차 마지막 세션! 대시보드에서 주간 랜덤 복습 퀴즈(5문제)로 워밍업한 뒤, '현재완료(경험 도입) → 단순과거(구체적 에피소드) → 현재완료/결론(소감)' 3단 IH 스토리텔링을 완성합니다.",
+  "expressions": [
+    {
+      "id": 1,
+      "badge": "표현 1",
+      "isFiller": false,
+      "expression": "have a blast",
+      "speakExpr": "have a blast",
+      "meaning": "엄청 신나게 놀다, 끝내주게 즐거운 시간을 보내다",
+      "example": "We had a blast at that weekend festival.",
+      "exampleKo": "그 주말 페스티벌에서 진짜 끝내주게 재밌게 놀았어.",
+      "keywords": ["have a blast", "had a blast", "having a blast"]
+    },
+    {
+      "id": 2,
+      "badge": "표현 2",
+      "isFiller": false,
+      "expression": "grow on someone",
+      "speakExpr": "grow on me",
+      "meaning": "(처음엔 별로였는데) 볼수록·먹을수록 점점 정이 들다, 좋아지다",
+      "example": "I didn't like peated whiskey at first, but it has really grown on me.",
+      "exampleKo": "처음엔 피트 위스키 별로였는데, 마실수록 점점 좋아졌어.",
+      "keywords": ["grow on", "grew on", "grown on", "growing on"]
+    },
+    {
+      "id": 3,
+      "badge": "표현 3",
+      "isFiller": false,
+      "expression": "no wonder",
+      "speakExpr": "no wonder",
+      "meaning": "어쩐지 ~하더라, ~할 만도 하네 (납득될 때)",
+      "example": "No wonder everyone has been talking about this place!",
+      "exampleKo": "어쩐지 다들 이 가게 얘기만 하더라!",
+      "keywords": ["no wonder"]
+    },
+    {
+      "id": 4,
+      "badge": "표현 4",
+      "isFiller": false,
+      "expression": "go back to",
+      "speakExpr": "go back to",
+      "meaning": "(맛집·여행지 등에) 다시 가다, 재방문하다",
+      "example": "I've been there twice, and I'd definitely go back.",
+      "exampleKo": "거기 두 번 가봤는데 무조건 또 갈 거야.",
+      "keywords": ["go back", "went back", "gone back", "going back"]
+    },
+    {
+      "id": 5,
+      "badge": "필러 (시간 벌기)",
+      "isFiller": true,
+      "expression": "Long story short,",
+      "speakExpr": "Long story short",
+      "meaning": "짧게 줄여서 말하면, 결론만 말하면 (길어질 때 깔끔하게 정리하는 OPIc 필살기)",
+      "example": "Long story short, we ended up having a blast.",
+      "exampleKo": "결론만 말하면, 우리 결국 엄청 신나게 놀았어.",
+      "keywords": ["long story short"]
+    }
+  ],
+  "grammar": {
+    "comparisons": [
+      {
+        "tag": "IM1 단절된 답변",
+        "highlight": false,
+        "phrase": "I went to Busan. I ate seafood. It was good.",
+        "speakText": "I went to Busan. I ate seafood. It was good.",
+        "explanation": "단순 과거 단문 3개로 끝내면 시제 폭이 좁고 스토리 입체감이 부족해 IM1에 머뭅니다."
+      },
+      {
+        "tag": "IH 3단 시제 전환 공식 ✅",
+        "highlight": true,
+        "phrase": "I've been to Busan twice. Last time I went, we had a blast. It's the best trip I've ever had!",
+        "speakText": "I've been to Busan twice. Last time I went, we had a blast. It's the best trip I've ever had.",
+        "explanation": "<strong>① 현재완료로 경험 꺼내기</strong> → <strong>② 단순과거로 구체적 에피소드</strong> → <strong>③ 현재완료/느낌으로 마무리</strong>! 이게 바로 OPIc IH의 정석 구조입니다."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "1단계: 도입 (현재완료)",
+        "color": "indigo",
+        "formula": "I've been to / tried [경험] a few times before.",
+        "meaning": "나 전에 [경험] 몇 번 해본 적 있어.",
+        "example": "I've been to that jazz bar a few times before."
+      },
+      {
+        "type": "2단계: 에피소드 (단순과거)",
+        "color": "sky",
+        "formula": "Last time I went, [구체적 사건] happened, and we had a blast.",
+        "meaning": "지난번에 갔을 때 [사건]이 있었는데, 진짜 재밌었어.",
+        "example": "Last time I went, the live band was amazing and we had a blast."
+      },
+      {
+        "type": "3단계: 마무리 (결론/감상)",
+        "color": "emerald",
+        "formula": "Long story short, it's really grown on me and I'd definitely go back.",
+        "meaning": "결론적으로 점점 더 좋아졌고 무조건 다시 갈 거야.",
+        "example": "Long story short, that place has really grown on me and I'd definitely go back."
+      }
+    ],
+    "proTip": "1주차 졸업 미션: 오늘 세션 시작 전 대시보드의 <strong>[🎲 주간 랜덤 복습 퀴즈]</strong>에서 1주차 표현 5문제를 먼저 풀어보세요! 그리고 Step 4에서는 1주차에 배운 표현들(try out, end up ~ing, from scratch, get away, catch up with, splurge on 등)을 자유롭게 섞어 써보세요."
+  },
+  "drills": [
+    {
+      "id": 1,
+      "prompt": "나 그 브런치 가게 두 번 가봤는데, 무조건 또 가고 싶어.",
+      "hint": "I've been to that brunch spot twice, definitely want to go back",
+      "modelAnswer": "I've been to that brunch spot twice, and I definitely want to go back.",
+      "altAnswer": "I've tried out that brunch place twice before, and I'd love to go back."
+    },
+    {
+      "id": 2,
+      "prompt": "어쩐지 거기 줄이 그렇게 길더라! 기다린 보람이 완전 있었어.",
+      "hint": "No wonder the line was so long, totally worth the wait",
+      "modelAnswer": "No wonder the line was so long! The wait was totally worth it.",
+      "altAnswer": "No wonder it was so crowded! It was definitely worth it."
+    },
+    {
+      "id": 3,
+      "prompt": "처음엔 블랙커피가 별로였는데, 마실수록 점점 좋아졌어.",
+      "hint": "didn't like black coffee at first, has really grown on me",
+      "modelAnswer": "I didn't like black coffee at first, but it has really grown on me.",
+      "altAnswer": "At first I wasn't a fan of black coffee, yet it's grown on me over time."
+    },
+    {
+      "id": 4,
+      "prompt": "짧게 줄여서 말하면, 계획은 다 틀어졌는데 결국 엄청 신나게 놀았어.",
+      "hint": "Long story short, plans changed, ended up having a blast",
+      "modelAnswer": "Long story short, our plans fell apart, but we ended up having a blast.",
+      "altAnswer": "Long story short, everything changed, yet we still had a blast."
+    },
+    {
+      "id": 5,
+      "prompt": "나 친구들이랑 캠핑 가본 적 두 번 있는데, 지난번에 갔을 때 진짜 재밌었어.",
+      "hint": "I've been camping with friends twice, last time we went, had a blast",
+      "modelAnswer": "I've been camping with my friends twice, and last time we went, we had a blast.",
+      "altAnswer": "I've gone camping with friends a couple of times, and we had a blast last time."
+    },
+    {
+      "id": 6,
+      "prompt": "너 처음엔 별로였는데 갈수록 정이 든 음식이나 취미가 있어?",
+      "hint": "something you didn't like at first, has grown on you",
+      "modelAnswer": "Is there a food or hobby you didn't like at first, but that has grown on you?",
+      "altAnswer": "Have you ever tried something you disliked at first that later grew on you?"
+    },
+    {
+      "id": 7,
+      "prompt": "어쩐지 네가 그 식당을 그렇게 추천하더라! 파스타가 진짜 내 취향 딱이었어.",
+      "hint": "No wonder you recommended that restaurant, pasta really hit the spot",
+      "modelAnswer": "No wonder you recommended that restaurant so much! The pasta really hit the spot.",
+      "altAnswer": "No wonder you love that place! The pasta completely hit the spot."
+    },
+    {
+      "id": 8,
+      "prompt": "나 부산에 몇 번 가봤는데, 갈 때마다 새로운 카페 가보는 걸 좋아해.",
+      "hint": "I've been to Busan a few times, love trying out new cafes",
+      "modelAnswer": "I've been to Busan a few times, and I love trying out new cafes whenever I go back.",
+      "altAnswer": "I've been to Busan several times, and I always enjoy trying out new cafes there."
+    },
+    {
+      "id": 9,
+      "prompt": "짧게 말하면, 가격 때문에 망설였는데 사길 정말 잘했고 엄청 요긴하게 썼어.",
+      "hint": "Long story short, hesitated, never regretted, come in handy",
+      "modelAnswer": "Long story short, I hesitated because of the price, but it has really come in handy.",
+      "altAnswer": "Long story short, I almost didn't buy it, yet I've never regretted it and it's come in handy."
+    },
+    {
+      "id": 10,
+      "prompt": "이번 주에 영어 스피킹 연습해 본 게 지금까지 해본 공부 중에 제일 재밌었어.",
+      "hint": "most fun way of studying I've ever tried",
+      "modelAnswer": "Practicing English speaking this week has been the most fun way of studying I've ever tried.",
+      "altAnswer": "To be honest, this week's speaking practice is the best English study I've ever done."
+    }
+  ],
+  "freeTalk": {
+    "scenario": "1주차 졸업 실전 프리토킹! 친한 원어민 친구와 이번 주 주말 계획, 기억에 남는 맛집·여행·취미·쇼핑 경험을 3단 스토리텔링(현재완료 도입 → 과거 에피소드 → 마무리 소감)으로 자유롭게 수다 떠는 시간입니다.",
+    "goal": "1주차 핵심 문법(have p.p. 경험) + 과거 시제 전환을 자연스럽게 구사하고, 오늘 표현 5개(have a blast, grow on me, no wonder, go back to, Long story short)와 1주차 복습 표현들을 마음껏 써보세요!",
+    "starterQuestion": "Happy weekend! We made it through Week 1! Tell me about a memorable weekend or trip you've had where you totally had a blast.",
+    "followUpQuestions": [
+      "Is there a place you've been to before that you'd definitely go back to again?",
+      "Has any food, drink, or hobby ever grown on you even though you weren't a fan at first?",
+      "Tell me about a time a friend recommended something, you tried it, and thought 'No wonder everyone loves this!'",
+      "Long story short, what's the best experience you've had so far this year?",
+      "Looking back on Week 1, which everyday topic—food, cooking, travel, hobbies, friends, or shopping—did you enjoy talking about the most?"
+    ]
+  }
+}

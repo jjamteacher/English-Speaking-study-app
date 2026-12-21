@@ -1,0 +1,194 @@
+{
+  "id": "w01-d06",
+  "week": 1,
+  "day": 6,
+  "date": "2026-12-26",
+  "phase": 1,
+  "correctionStyle": "balanced",
+  "topic": "쇼핑 & 일상 소비 (잘 산 템 vs 후회 템)",
+  "grammarTitle": "현재완료 (have p.p.) - 경험 (충동구매·인생템 경험 말하기)",
+  "summary": "큰맘 먹고 지른 쇼핑 경험, 바가지 썼던 기억, 그리고 사길 정말 잘했다고 느낀 '꿀템' 이야기를 have p.p.로 생생하게 말해봅니다.",
+  "expressions": [
+    {
+      "id": 1,
+      "badge": "표현 1",
+      "isFiller": false,
+      "expression": "splurge on",
+      "speakExpr": "splurge on something",
+      "meaning": "(비싼 것에) 큰맘 먹고 돈을 팍 쓰다, 플렉스하다",
+      "example": "I've splurged on a nice coffee machine once.",
+      "exampleKo": "나 한 번 큰맘 먹고 좋은 커피머신 지른 적 있어.",
+      "keywords": ["splurge on", "splurged on", "splurging on"]
+    },
+    {
+      "id": 2,
+      "badge": "표현 2",
+      "isFiller": false,
+      "expression": "pick up",
+      "speakExpr": "pick up",
+      "meaning": "(가게에서 가볍게) ~을 사다, 챙겨 오다",
+      "example": "I picked up some nice snacks on my way home.",
+      "exampleKo": "집에 오는 길에 맛있는 간식 좀 사 왔어.",
+      "keywords": ["pick up", "picked up", "picking up"]
+    },
+    {
+      "id": 3,
+      "badge": "표현 3",
+      "isFiller": false,
+      "expression": "rip-off",
+      "speakExpr": "a total rip off",
+      "meaning": "바가지, 돈 아까운 물건 (터무니없이 비싼 것)",
+      "example": "Honestly, that souvenir was a total rip-off.",
+      "exampleKo": "솔직히 그 기념품은 완전 바가지였어.",
+      "keywords": ["rip-off", "rip off", "ripoff"]
+    },
+    {
+      "id": 4,
+      "badge": "표현 4",
+      "isFiller": false,
+      "expression": "come in handy",
+      "speakExpr": "come in handy",
+      "meaning": "요긴하게 쓰이다, 엄청 유용하다",
+      "example": "That portable charger has really come in handy.",
+      "exampleKo": "그 보조배터리 진짜 요긴하게 잘 썼어.",
+      "keywords": ["come in handy", "came in handy", "coming in handy"]
+    },
+    {
+      "id": 5,
+      "badge": "필러 (시간 벌기)",
+      "isFiller": true,
+      "expression": "At the end of the day,",
+      "speakExpr": "At the end of the day",
+      "meaning": "결국에는, 따지고 보면 (내 생각이나 결론을 멋지게 마무리할 때)",
+      "example": "At the end of the day, quality matters more than price.",
+      "exampleKo": "결국에는 가격보다 품질이 더 중요하더라.",
+      "keywords": ["at the end of the day"]
+    }
+  ],
+  "grammar": {
+    "comparisons": [
+      {
+        "tag": "단순 과거 (구매 사실만)",
+        "highlight": false,
+        "phrase": "I bought this jacket last year.",
+        "speakText": "I bought this jacket last year.",
+        "explanation": "“작년에 이 재킷 샀어”라는 과거의 단순 결제 사실만 전달합니다."
+      },
+      {
+        "tag": "현재완료 (지금까지 만족/후회 경험)",
+        "highlight": true,
+        "phrase": "It's the best thing I've ever bought. It has really come in handy!",
+        "speakText": "It's the best thing I've ever bought. It has really come in handy.",
+        "explanation": "산 뒤부터 지금까지 <strong>쭉 유용했다/후회해 본 적 없다</strong>는 현재로 이어지는 만족감을 표현할 때 현재완료가 완벽합니다!"
+      }
+    ],
+    "formulas": [
+      {
+        "type": "후회 없는 소비",
+        "color": "emerald",
+        "formula": "I've never regretted + ~ing.",
+        "meaning": "~한 걸 후회해 본 적이 한 번도 없어.",
+        "example": "I've never regretted splurging on good headphones."
+      },
+      {
+        "type": "충동구매 경험",
+        "color": "rose",
+        "formula": "Have you ever bought something that turned out to be a rip-off?",
+        "meaning": "샀는데 완전 바가지였던 적 있어?",
+        "example": "Have you ever bought something online that was a total rip-off?"
+      },
+      {
+        "type": "요긴함 강조",
+        "color": "indigo",
+        "formula": "It's really come in handy (ever since I picked it up).",
+        "meaning": "(그거 산 이후로) 진짜 요긴하게 쓰였어.",
+        "example": "My travel backpack has really come in handy on every trip."
+      }
+    ],
+    "proTip": "IH 탈출 포인트: 쇼핑 질문에서 'buy'만 반복하지 말고, 가볍게 살 때는 <strong>pick up</strong>, 큰맘 먹고 지를 때는 <strong>splurge on</strong>으로 바꿔 말하면 원어민 뉘앙스가 확 살아납니다!"
+  },
+  "drills": [
+    {
+      "id": 1,
+      "prompt": "너 온라인 쇼핑하다가 완전 바가지 써본 적 있어?",
+      "hint": "Have you ever bought something online that was a total rip-off",
+      "modelAnswer": "Have you ever bought something online that turned out to be a total rip-off?",
+      "altAnswer": "Have you ever felt like something you bought online was a rip-off?"
+    },
+    {
+      "id": 2,
+      "prompt": "나 한 번 큰맘 먹고 좋은 커피머신을 질러본 적 있어.",
+      "hint": "I've splurged on a nice coffee machine once",
+      "modelAnswer": "I've splurged on a really nice coffee machine once.",
+      "altAnswer": "I once splurged on a good espresso machine."
+    },
+    {
+      "id": 3,
+      "prompt": "그거 비쌌는데, 나 한 번도 후회해 본 적 없어.",
+      "hint": "expensive, I've never regretted buying it",
+      "modelAnswer": "It was pretty expensive, but I've never regretted buying it.",
+      "altAnswer": "Even though it was pricey, I've never regretted splurging on it."
+    },
+    {
+      "id": 4,
+      "prompt": "여행 중에 산 그 가벼운 재킷이 진짜 요긴하게 잘 쓰였어.",
+      "hint": "light jacket I picked up on my trip, has really come in handy",
+      "modelAnswer": "That light jacket I picked up during my trip has really come in handy.",
+      "altAnswer": "The lightweight jacket I bought while traveling has come in so handy."
+    },
+    {
+      "id": 5,
+      "prompt": "너 충동적으로 엄청 비싼 물건을 사본 적 있어?",
+      "hint": "Have you ever impulse-bought / splurged on something super expensive",
+      "modelAnswer": "Have you ever splurged on something super expensive on impulse?",
+      "altAnswer": "Have you ever made an impulse purchase that cost a lot?"
+    },
+    {
+      "id": 6,
+      "prompt": "결국에는 싼 거 여러 번 사는 것보다 좋은 거 하나 사는 게 낫더라.",
+      "hint": "At the end of the day, better to buy one good item than cheap ones",
+      "modelAnswer": "At the end of the day, it's better to buy one good item than keep buying cheap ones.",
+      "altAnswer": "At the end of the day, investing in one quality thing is totally worth it."
+    },
+    {
+      "id": 7,
+      "prompt": "집에 오는 길에 세일하길래 원두를 좀 사 왔어.",
+      "hint": "picked up some coffee beans on sale on my way home",
+      "modelAnswer": "I picked up some coffee beans on sale on my way home.",
+      "altAnswer": "On my way home, I picked up a bag of coffee beans because they were on sale."
+    },
+    {
+      "id": 8,
+      "prompt": "그건 내가 지금까지 사본 것 중에 제일 돈 아까운 바가지였어.",
+      "hint": "the biggest rip-off I've ever bought",
+      "modelAnswer": "That was the biggest rip-off I've ever bought.",
+      "altAnswer": "It's the worst rip-off I've ever spent money on."
+    },
+    {
+      "id": 9,
+      "prompt": "나 당근마켓 같은 중고 거래로 물건 사본 적 몇 번 있어.",
+      "hint": "I've picked up / bought secondhand items a few times",
+      "modelAnswer": "I've picked up secondhand items on a local app a few times.",
+      "altAnswer": "I've bought used stuff online a couple of times before."
+    },
+    {
+      "id": 10,
+      "prompt": "결국에는 내가 매일 쓰는 물건에 돈을 쓰는 게 제일 아깝지 않더라고.",
+      "hint": "At the end of the day, splurging on things I use every day, worth it",
+      "modelAnswer": "At the end of the day, splurging on things I use every single day is always worth it.",
+      "altAnswer": "At the end of the day, spending money on everyday items has always come in handy."
+    }
+  ],
+  "freeTalk": {
+    "scenario": "쇼핑 취향이 비슷한 친구와 최근에 산 '인생 꿀템', 큰맘 먹고 플렉스했던 경험, 그리고 후회했던 소비 이야기를 나누는 상황입니다.",
+    "goal": "'I've never regretted ~ing'와 'the best thing I've ever bought' 패턴을 활용해 보고, 오늘 표현 5개(splurge on, pick up, rip-off, come in handy, At the end of the day)를 대화에 써보세요!",
+    "starterQuestion": "Hey! What's the best thing you've ever bought that has really come in handy in your daily life?",
+    "followUpQuestions": [
+      "Have you ever splurged on something expensive for yourself? Did you ever regret it?",
+      "Have you ever bought something online or on a trip that turned out to be a total rip-off?",
+      "Have you ever picked up a great deal on secondhand shopping apps?",
+      "What's something small you picked up recently that made you surprisingly happy?",
+      "At the end of the day, are you more of a careful planner or an impulse shopper?"
+    ]
+  }
+}

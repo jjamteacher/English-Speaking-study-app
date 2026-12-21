@@ -1,0 +1,194 @@
+{
+  "id": "w01-d04",
+  "week": 1,
+  "day": 4,
+  "date": "2026-12-24",
+  "phase": 1,
+  "correctionStyle": "balanced",
+  "topic": "취미 생활 (골프·위스키·게임·영화)",
+  "grammarTitle": "현재완료 (have p.p.) - 경험 (최상급 + ever & 취향 말하기)",
+  "summary": "골프, 위스키, 게임, 영화 같은 내 취미 경험을 이야기하고, 살면서 가장 감탄했던 순간을 'ever'와 최상급 패턴으로 풍부하게 표현하는 연습입니다.",
+  "expressions": [
+    {
+      "id": 1,
+      "badge": "표현 1",
+      "isFiller": false,
+      "expression": "get into",
+      "speakExpr": "get into something",
+      "meaning": "(취미·장르·활동 등에) 푹 빠지다, 관심을 갖기 시작하다",
+      "example": "I've recently gotten into single malt whiskey.",
+      "exampleKo": "나 최근에 싱글몰트 위스키에 푹 빠졌어.",
+      "keywords": ["get into", "got into", "gotten into", "getting into"]
+    },
+    {
+      "id": 2,
+      "badge": "표현 2",
+      "isFiller": false,
+      "expression": "be a big fan of",
+      "speakExpr": "be a big fan of",
+      "meaning": "~을 엄청 좋아하다, ~의 열렬한 팬이다",
+      "example": "I've always been a big fan of sci-fi movies.",
+      "exampleKo": "난 원래부터 SF 영화를 엄청 좋아했어.",
+      "keywords": ["big fan of", "huge fan of"]
+    },
+    {
+      "id": 3,
+      "badge": "표현 3",
+      "isFiller": false,
+      "expression": "blow my mind",
+      "speakExpr": "blow my mind",
+      "meaning": "깜짝 놀라게 하다, 진짜 감탄이 절로 나오다 (충격적으로 좋다)",
+      "example": "The ending of that movie totally blew my mind.",
+      "exampleKo": "그 영화 결말 진짜 소름 돋게 대박이었어.",
+      "keywords": ["blow my mind", "blew my mind", "blown my mind"]
+    },
+    {
+      "id": 4,
+      "badge": "표현 4",
+      "isFiller": false,
+      "expression": "unwind",
+      "speakExpr": "unwind",
+      "meaning": "(스트레스·긴장을 풀고) 편하게 쉬다, 휴식하다",
+      "example": "A glass of whiskey helps me unwind after a long week.",
+      "exampleKo": "긴 한 주 끝나고 위스키 한 잔 마시면 피로가 싹 풀려.",
+      "keywords": ["unwind", "unwinding", "unwound"]
+    },
+    {
+      "id": 5,
+      "badge": "필러 (시간 벌기)",
+      "isFiller": true,
+      "expression": "You know what,",
+      "speakExpr": "You know what",
+      "meaning": "있잖아, 생각해 보니까 (흥미로운 경험이나 내 취향을 꺼낼 때)",
+      "example": "You know what, I've actually played golf in the rain before.",
+      "exampleKo": "있잖아, 나 사실 비 오는 날 골프 쳐본 적 있어.",
+      "keywords": ["you know what"]
+    }
+  ],
+  "grammar": {
+    "comparisons": [
+      {
+        "tag": "단순한 감정 표현",
+        "highlight": false,
+        "phrase": "That movie was very good.",
+        "speakText": "That movie was very good.",
+        "explanation": "IM1 단계에서는 very good, fun, nice를 반복하게 되어 대화가 금방 단조로워집니다."
+      },
+      {
+        "tag": "IH급 경험 강조 표현",
+        "highlight": true,
+        "phrase": "It's the best movie I've ever watched.",
+        "speakText": "It's the best movie I've ever watched. It totally blew my mind.",
+        "explanation": "<strong>최상급 + I've ever + p.p.</strong>를 붙이면 “내 인생 역대급”이라는 생생한 뉘앙스가 살아납니다!"
+      }
+    ],
+    "formulas": [
+      {
+        "type": "역대급 경험",
+        "color": "indigo",
+        "formula": "It's the [최상급] [명사] I've ever + p.p.",
+        "meaning": "내가 살면서 ~해본 것 중 제일 [최상급]이야.",
+        "example": "That's the smoothest whiskey I've ever tasted."
+      },
+      {
+        "type": "취미 입문",
+        "color": "emerald",
+        "formula": "I've never been a big fan of ~, but I recently got into ...",
+        "meaning": "원래 ~은 별로 안 좋아했는데, 최근에 ...에 빠졌어.",
+        "example": "I've never been a big fan of sports, but I recently got into golf."
+      },
+      {
+        "type": "경험 질문",
+        "color": "sky",
+        "formula": "What's the best [명사] you've ever + p.p.?",
+        "meaning": "네가 ~해본 것 중에 제일 좋았던 [명사]가 뭐야?",
+        "example": "What's the best game you've ever played?"
+      }
+    ],
+    "proTip": "IH 탈출 포인트: 취미 질문에서 <strong>I like ~</strong> 대신 <strong>I've always been a big fan of ~</strong> 또는 <strong>I recently got into ~</strong>로 바꿔 말하면 단번에 표현 수준이 확 올라갑니다!"
+  },
+  "drills": [
+    {
+      "id": 1,
+      "prompt": "난 원래 스포츠를 엄청 좋아하는 편은 아니었는데, 최근에 골프에 푹 빠졌어.",
+      "hint": "I've never been a big fan of sports, recently got into golf",
+      "modelAnswer": "I've never been a big fan of sports, but I recently got into golf.",
+      "altAnswer": "I haven't really been a big fan of sports, yet I've gotten into golf lately."
+    },
+    {
+      "id": 2,
+      "prompt": "그건 내가 살면서 마셔본 것 중에 제일 부드러운 위스키였어.",
+      "hint": "the smoothest whiskey I've ever had / tasted",
+      "modelAnswer": "That was the smoothest whiskey I've ever tasted.",
+      "altAnswer": "It's the smoothest whiskey I've ever had in my life."
+    },
+    {
+      "id": 3,
+      "prompt": "있잖아, 나 사실 영화관에 혼자 가서 영화 본 적 몇 번 있어.",
+      "hint": "You know what, I've gone to the movies alone a few times",
+      "modelAnswer": "You know what, I've actually been to the movie theater alone a few times.",
+      "altAnswer": "You know what, I've watched movies at the theater by myself a couple of times."
+    },
+    {
+      "id": 4,
+      "prompt": "너 밤새도록 게임해 본 적 있어?",
+      "hint": "Have you ever stayed up all night playing a game",
+      "modelAnswer": "Have you ever stayed up all night playing a video game?",
+      "altAnswer": "Have you ever played games all night long?"
+    },
+    {
+      "id": 5,
+      "prompt": "그 영화 반전이 진짜 소름 돋게 충격적이었어.",
+      "hint": "plot twist, totally blew my mind",
+      "modelAnswer": "The plot twist in that movie totally blew my mind.",
+      "altAnswer": "That movie's twist really blew my mind."
+    },
+    {
+      "id": 6,
+      "prompt": "주말 밤에 좋아하는 영화 보면서 위스키 한 잔 마시면 피로가 싹 풀려.",
+      "hint": "helps me unwind, watching my favorite movie with a glass of whiskey",
+      "modelAnswer": "Watching my favorite movie with a glass of whiskey on a weekend night really helps me unwind.",
+      "altAnswer": "Having a glass of whiskey while watching a good movie helps me unwind on weekends."
+    },
+    {
+      "id": 7,
+      "prompt": "네가 살면서 해본 게임 중에 제일 재밌었던 게 뭐야?",
+      "hint": "What's the most fun / best game you've ever played",
+      "modelAnswer": "What's the best game you've ever played?",
+      "altAnswer": "What's the most entertaining game you've ever played?"
+    },
+    {
+      "id": 8,
+      "prompt": "나 필드에서 비 맞으면서 골프 쳐본 적 딱 한 번 있어.",
+      "hint": "I've played golf in the rain once before",
+      "modelAnswer": "I've played golf in the rain on a course once before.",
+      "altAnswer": "I've only played golf in the rain once."
+    },
+    {
+      "id": 9,
+      "prompt": "난 어릴 때부터 액션 영화의 열렬한 팬이었어.",
+      "hint": "I've been a big fan of action movies since I was young",
+      "modelAnswer": "I've been a big fan of action movies since I was a kid.",
+      "altAnswer": "I've always been a huge fan of action movies."
+    },
+    {
+      "id": 10,
+      "prompt": "있잖아, 나 사실 최근에 새로운 취미를 시작해 본 적은 없는데, 위스키 테이스팅은 한번 해보고 싶어.",
+      "hint": "You know what, haven't started a new hobby lately, whiskey tasting",
+      "modelAnswer": "You know what, I haven't really started a new hobby lately, but I'd love to try out a whiskey tasting.",
+      "altAnswer": "You know what, I've never been to a whiskey tasting, so I really want to give it a shot."
+    }
+  ],
+  "freeTalk": {
+    "scenario": "취미가 비슷한 친구와 요즘 빠진 것들(골프, 위스키, 게임, 영화 등)과 주말에 스트레스 푸는 법에 대해 편하게 이야기하는 상황입니다.",
+    "goal": "'the best ~ I've ever ...' 최상급 경험 패턴을 1번 이상 쓰고, 오늘 표현 5개(get into, be a big fan of, blow my mind, unwind, You know what)를 대화 속에서 써보세요!",
+    "starterQuestion": "Hey! How do you usually unwind on weekends? Have you gotten into any fun hobbies, movies, or drinks lately?",
+    "followUpQuestions": [
+      "What's the best movie or show you've ever watched that totally blew your mind?",
+      "Have you ever tried golf or another outdoor hobby with friends? How was your first time?",
+      "Are you a big fan of whiskey or any particular drinks? What's the best one you've ever tasted?",
+      "Have you ever stayed up way too late playing a game or binge-watching a series?",
+      "You know what, is there a hobby you've always wanted to get into but haven't tried yet?"
+    ]
+  }
+}

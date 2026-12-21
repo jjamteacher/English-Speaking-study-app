@@ -12,6 +12,78 @@
       "expressionCount": 5,
       "drillCount": 10,
       "file": "data/lessons/w01-d01.json"
+    },
+    {
+      "id": "w01-d02",
+      "week": 1,
+      "day": 2,
+      "date": "2026-12-22",
+      "title": "현재완료 (have p.p.) - 경험 (처음 해본 도전 & 실패담)",
+      "topic": "집에서 요리하기 & 홈쿡 도전기",
+      "correctionStyle": "balanced",
+      "expressionCount": 5,
+      "drillCount": 10,
+      "file": "data/lessons/w01-d02.json"
+    },
+    {
+      "id": "w01-d03",
+      "week": 1,
+      "day": 3,
+      "date": "2026-12-23",
+      "title": "현재완료 (have p.p.) - 경험 (been to vs gone to & 여행 추억)",
+      "topic": "여행 & 휴가 에피소드",
+      "correctionStyle": "balanced",
+      "expressionCount": 5,
+      "drillCount": 10,
+      "file": "data/lessons/w01-d03.json"
+    },
+    {
+      "id": "w01-d04",
+      "week": 1,
+      "day": 4,
+      "date": "2026-12-24",
+      "title": "현재완료 (have p.p.) - 경험 (최상급 + ever & 취향 말하기)",
+      "topic": "취미 생활 (골프·위스키·게임·영화)",
+      "correctionStyle": "balanced",
+      "expressionCount": 5,
+      "drillCount": 10,
+      "file": "data/lessons/w01-d04.json"
+    },
+    {
+      "id": "w01-d05",
+      "week": 1,
+      "day": 5,
+      "date": "2026-12-25",
+      "title": "현재완료 (have p.p.) - 경험 (not ~ in a while & 사람들과의 추억)",
+      "topic": "친구 & 가족 에피소드 · 오랜만의 모임",
+      "correctionStyle": "balanced",
+      "expressionCount": 5,
+      "drillCount": 10,
+      "file": "data/lessons/w01-d05.json"
+    },
+    {
+      "id": "w01-d06",
+      "week": 1,
+      "day": 6,
+      "date": "2026-12-26",
+      "title": "현재완료 (have p.p.) - 경험 (충동구매·인생템 경험 말하기)",
+      "topic": "쇼핑 & 일상 소비 (잘 산 템 vs 후회 템)",
+      "correctionStyle": "balanced",
+      "expressionCount": 5,
+      "drillCount": 10,
+      "file": "data/lessons/w01-d06.json"
+    },
+    {
+      "id": "w01-d07",
+      "week": 1,
+      "day": 7,
+      "date": "2026-12-27",
+      "title": "현재완료 (have p.p.) - 경험 총정리 & 과거 시제 전환 스토리텔링",
+      "topic": "1주차 총복습 · 주말 에피소드 스토리텔링",
+      "correctionStyle": "balanced",
+      "expressionCount": 5,
+      "drillCount": 10,
+      "file": "data/lessons/w01-d07.json"
     }
   ]
 }

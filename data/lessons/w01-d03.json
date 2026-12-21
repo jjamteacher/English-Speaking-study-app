@@ -1,0 +1,194 @@
+{
+  "id": "w01-d03",
+  "week": 1,
+  "day": 3,
+  "date": "2026-12-23",
+  "phase": 1,
+  "correctionStyle": "balanced",
+  "topic": "여행 & 휴가 에피소드",
+  "grammarTitle": "현재완료 (have p.p.) - 경험 (been to vs gone to & 여행 추억)",
+  "summary": "여행지 방문 경험(have been to)과 여행 중 우연히 겪은 에피소드, 놓쳐서 아쉬웠던 경험을 원어민 표현 5개와 함께 자연스럽게 말해봅니다.",
+  "expressions": [
+    {
+      "id": 1,
+      "badge": "표현 1",
+      "isFiller": false,
+      "expression": "get away",
+      "speakExpr": "get away",
+      "meaning": "일상을 벗어나 여행·휴가를 떠나다, 잠시 쉬러 가다",
+      "example": "I really need to get away for a few days.",
+      "exampleKo": "며칠만이라도 일상에서 벗어나 여행 좀 다녀와야겠어.",
+      "keywords": ["get away", "got away", "getting away"]
+    },
+    {
+      "id": 2,
+      "badge": "표현 2",
+      "isFiller": false,
+      "expression": "run into",
+      "speakExpr": "run into someone",
+      "meaning": "(우연히 사람/상황을) 마주치다, 맞닥뜨리다",
+      "example": "I've actually run into a friend at the airport before.",
+      "exampleKo": "나 전에 공항에서 친구를 우연히 마주친 적 있어.",
+      "keywords": ["run into", "ran into", "running into"]
+    },
+    {
+      "id": 3,
+      "badge": "표현 3",
+      "isFiller": false,
+      "expression": "look forward to ~ing",
+      "speakExpr": "look forward to",
+      "meaning": "~을 손꼽아 기다리다, 엄청 기대하다",
+      "example": "I've been looking forward to this trip for months.",
+      "exampleKo": "몇 달 전부터 이 여행을 엄청 기다렸어.",
+      "keywords": ["look forward to", "looking forward to", "looked forward to"]
+    },
+    {
+      "id": 4,
+      "badge": "표현 4",
+      "isFiller": false,
+      "expression": "miss out on",
+      "speakExpr": "miss out on something",
+      "meaning": "(좋은 기회·경험·맛집 등을) 아쉽게 놓치다",
+      "example": "We missed out on the sunset because of the rain.",
+      "exampleKo": "비 때문에 일몰을 아쉽게 놓쳤어.",
+      "keywords": ["miss out on", "missed out on", "missing out on"]
+    },
+    {
+      "id": 5,
+      "badge": "필러 (시간 벌기)",
+      "isFiller": true,
+      "expression": "Come to think of it,",
+      "speakExpr": "Come to think of it",
+      "meaning": "그러고 보니, 생각해보니 (기억을 떠올리며 자연스럽게 2초 벌기)",
+      "example": "Come to think of it, I've never been to Jeju in the winter.",
+      "exampleKo": "그러고 보니, 나 겨울에 제주도 가본 적이 한 번도 없네.",
+      "keywords": ["come to think of it"]
+    }
+  ],
+  "grammar": {
+    "comparisons": [
+      {
+        "tag": "자주 틀리는 표현 ❌",
+        "highlight": false,
+        "phrase": "I've gone to Japan twice.",
+        "speakText": "She has gone to Japan.",
+        "explanation": "<strong>have gone to</strong>는 “거기로 가버려서 지금 여기 없다”는 뜻! 내 여행 경험을 말할 때 I've gone to라고 하면 어색합니다."
+      },
+      {
+        "tag": "원어민 정확한 표현 ✅",
+        "highlight": true,
+        "phrase": "I've been to Japan twice.",
+        "speakText": "I've been to Japan twice.",
+        "explanation": "<strong>have been to</strong>는 “다녀온 적 있다(갔다 왔다)”는 뜻! 여행지·식당·도시 방문 경험은 무조건 <strong>been to</strong>를 씁니다."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "장소 경험",
+        "color": "indigo",
+        "formula": "Have you ever been to [장소]?",
+        "meaning": "[장소]에 가본 적 있어?",
+        "example": "Have you ever been to Kyoto?"
+      },
+      {
+        "type": "우연한 경험",
+        "color": "emerald",
+        "formula": "I've + p.p. ~ while traveling / on a trip.",
+        "meaning": "여행 중에 ~해본 적 있어.",
+        "example": "I've run into heavy rain while traveling in Osaka."
+      },
+      {
+        "type": "최고의 경험",
+        "color": "amber",
+        "formula": "It's the best [명사] I've ever + p.p.",
+        "meaning": "내가 살면서 ~해본 것 중에 최고야.",
+        "example": "Jeju is the most relaxing place I've ever been to."
+      }
+    ],
+    "proTip": "IH 탈출 포인트: OPIc 여행 질문에서 <strong>'It's the best ~ I've ever been to / seen / had'</strong> 패턴을 한 번만 써줘도 문장 길이가 확 늘어나고 원어민 감각이 살아납니다!"
+  },
+  "drills": [
+    {
+      "id": 1,
+      "prompt": "그러고 보니, 나 겨울에는 제주도에 가본 적이 한 번도 없어.",
+      "hint": "Come to think of it, I've never been to Jeju in the winter",
+      "modelAnswer": "Come to think of it, I've never been to Jeju in the winter.",
+      "altAnswer": "Come to think of it, I haven't been to Jeju during winter before."
+    },
+    {
+      "id": 2,
+      "prompt": "너 해외여행 갔다가 우연히 아는 사람 마주친 적 있어?",
+      "hint": "Have you ever run into someone you know while traveling abroad",
+      "modelAnswer": "Have you ever run into someone you know while traveling abroad?",
+      "altAnswer": "Have you ever randomly run into a friend on an overseas trip?"
+    },
+    {
+      "id": 3,
+      "prompt": "나 일본에는 세 번 가봤는데, 갈 때마다 음식이 진짜 좋았어.",
+      "hint": "I've been to Japan three times, every time I went",
+      "modelAnswer": "I've been to Japan three times, and the food was amazing every single time.",
+      "altAnswer": "I've been to Japan three times before, and I loved the food each time."
+    },
+    {
+      "id": 4,
+      "prompt": "요즘 너무 바빠서 주말에 잠깐이라도 어디 떠나고 싶어.",
+      "hint": "so busy lately, want to get away for the weekend",
+      "modelAnswer": "I've been so busy lately that I really want to get away for the weekend.",
+      "altAnswer": "I'm so busy these days, so I really want to get away even for a short weekend trip."
+    },
+    {
+      "id": 5,
+      "prompt": "비행기가 연착돼서 엄청 기대했던 저녁 예약을 아쉽게 놓쳤어.",
+      "hint": "flight was delayed, missed out on the dinner reservation I was looking forward to",
+      "modelAnswer": "My flight was delayed, so I missed out on the dinner reservation I was really looking forward to.",
+      "altAnswer": "Because our flight got delayed, we missed out on the dinner we had been looking forward to."
+    },
+    {
+      "id": 6,
+      "prompt": "그건 내가 살면서 본 것 중에 제일 멋진 일몰이었어.",
+      "hint": "the most amazing sunset I've ever seen",
+      "modelAnswer": "That was the most amazing sunset I've ever seen.",
+      "altAnswer": "It's the best sunset I've ever seen in my life."
+    },
+    {
+      "id": 7,
+      "prompt": "너 여행 중에 길을 잃어본 적 있어?",
+      "hint": "Have you ever gotten lost while traveling",
+      "modelAnswer": "Have you ever gotten lost while traveling?",
+      "altAnswer": "Have you ever lost your way on a trip?"
+    },
+    {
+      "id": 8,
+      "prompt": "그러고 보니, 나 비행기 놓쳐본 적은 한 번도 없어.",
+      "hint": "Come to think of it, I've never missed a flight",
+      "modelAnswer": "Come to think of it, I've never missed a flight before.",
+      "altAnswer": "Come to think of it, I haven't ever missed a flight."
+    },
+    {
+      "id": 9,
+      "prompt": "여행 가서 비 때문에 야외 일정을 놓쳐본 적 많아.",
+      "hint": "I've missed out on outdoor plans because of rain on trips many times",
+      "modelAnswer": "I've missed out on outdoor plans many times because of rain during my trips.",
+      "altAnswer": "I've often missed out on sightseeing plans on trips due to bad weather."
+    },
+    {
+      "id": 10,
+      "prompt": "다음 달에 휴가 떠나는 걸 엄청 기대하고 있어.",
+      "hint": "really looking forward to getting away next month",
+      "modelAnswer": "I'm really looking forward to getting away on vacation next month.",
+      "altAnswer": "I'm so looking forward to taking a trip next month."
+    }
+  ],
+  "freeTalk": {
+    "scenario": "여행을 좋아하는 친구와 지금까지 다녀온 최고의 여행지, 여행 중 겪은 뜻밖의 에피소드, 그리고 다음 휴가 계획에 대해 이야기하는 상황입니다.",
+    "goal": "have been to와 'the best ~ I've ever ...' 패턴을 꼭 활용해 보고, 오늘 표현 5개(get away, run into, look forward to, miss out on, Come to think of it)를 자연스럽게 녹여보세요!",
+    "starterQuestion": "I feel like I really need to get away soon! Have you ever been to a travel destination that you'd love to visit again?",
+    "followUpQuestions": [
+      "What's the most memorable place you've ever been to, and what made it special?",
+      "Have you ever run into an unexpected problem or surprise during a trip?",
+      "Have you ever missed out on a famous restaurant or attraction while traveling?",
+      "Come to think of it, have you ever taken a spontaneous trip without much planning?",
+      "Is there any trip or holiday you're really looking forward to this year?"
+    ]
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "id": "w01-d01",
+  "week": 1,
+  "day": 1,
+  "date": "2026-12-21",
+  "phase": 1,
+  "correctionStyle": "balanced",
+  "topic": "맛집/카페 & 주말 경험",
+  "grammarTitle": "현재완료 (have p.p.) - 경험",
+  "summary": "단순 과거(I went)에서 벗어나 '내 인생 앨범에 저장된 경험(I've been / I've tried)'을 자연스럽게 말하고, 맛집·카페·주말 에피소드에 원어민 필수 표현 5개를 얹어보는 첫 세션입니다.",
+  "expressions": [
+    {
+      "id": 1,
+      "badge": "표현 1",
+      "isFiller": false,
+      "expression": "try out",
+      "speakExpr": "try out",
+      "meaning": "(새로 나온 것, 식당, 메뉴 등을) 한번 시도해 보다 / 가보다",
+      "example": "I've never tried out that cafe.",
+      "exampleKo": "그 카페 한 번도 안 가봤어.",
+      "keywords": ["try out", "tried out", "trying out"]
+    },
+    {
+      "id": 2,
+      "badge": "표현 2",
+      "isFiller": false,
+      "expression": "end up ~ing",
+      "speakExpr": "end up doing something",
+      "meaning": "결국 ~하게 되다",
+      "example": "We ended up ordering takeout.",
+      "exampleKo": "우린 결국 배달 음식을 시켜 먹게 됐어.",
+      "keywords": ["end up", "ended up", "ending up"]
+    },
+    {
+      "id": 3,
+      "badge": "표현 3",
+      "isFiller": false,
+      "expression": "be worth it",
+      "speakExpr": "be worth it",
+      "meaning": "그럴 가치가 있다 (돈·시간이 아깝지 않다)",
+      "example": "The wait was totally worth it.",
+      "exampleKo": "기다린 보람이 완전 있었어.",
+      "keywords": ["worth it"]
+    },
+    {
+      "id": 4,
+      "badge": "표현 4",
+      "isFiller": false,
+      "expression": "hit the spot",
+      "speakExpr": "hit the spot",
+      "meaning": "(음식/음료가) 딱 원하던 맛이다, 속이 뻥 뚫리다",
+      "example": "This iced Americano really hits the spot.",
+      "exampleKo": "이 아아 진짜 딱이네.",
+      "keywords": ["hit the spot", "hits the spot"]
+    },
+    {
+      "id": 5,
+      "badge": "필러 (시간 벌기)",
+      "isFiller": true,
+      "expression": "To be honest,",
+      "speakExpr": "To be honest",
+      "meaning": "솔직히 말해서 (문장 시작 전 1초 시간 벌기용)",
+      "example": "To be honest, I've never tried it.",
+      "exampleKo": "솔직히 말해서, 한 번도 안 해봤어.",
+      "keywords": ["to be honest"]
+    }
+  ],
+  "grammar": {
+    "comparisons": [
+      {
+        "tag": "단순 과거",
+        "highlight": false,
+        "phrase": "I went",
+        "speakText": "I went there yesterday.",
+        "explanation": "“어제 갔어” — 딱 <strong>그 과거 시점의 사실</strong>만 말하고 끝. (yesterday, last weekend 등 특정 과거 시간과 함께 사용)"
+      },
+      {
+        "tag": "현재완료 (경험)",
+        "highlight": true,
+        "phrase": "I have been",
+        "speakText": "I have been there a few times.",
+        "explanation": "“가본 적 있어” — <strong>내 인생 앨범에 그 경험이 저장</strong>되어 있다는 느낌! (ever, never, before, a few times와 찰떡궁합)"
+      }
+    ],
+    "formulas": [
+      {
+        "type": "질문",
+        "color": "sky",
+        "formula": "Have you ever + p.p. ~?",
+        "meaning": "~해본 적 있어?",
+        "example": "Have you ever been there?"
+      },
+      {
+        "type": "긍정",
+        "color": "emerald",
+        "formula": "I've (have) + p.p. ~ (before / a few times).",
+        "meaning": "전에 / 몇 번 해본 적 있어.",
+        "example": "I've been there a few times before."
+      },
+      {
+        "type": "부정",
+        "color": "rose",
+        "formula": "I've never + p.p. ~",
+        "meaning": "한 번도 안 해봤어.",
+        "example": "I've never been there."
+      }
+    ],
+    "proTip": "IH 탈출 포인트: '어디 가봤어'를 말할 때 I've gone to(~로 가버렸다) 대신 반드시 <strong>I've been to</strong>를 쓰세요! 그리고 'I've been there before, and ...'처럼 경험을 먼저 꺼낸 뒤 단순 과거로 당시 에피소드를 이어가면 완벽한 IH 스토리텔링이 됩니다."
+  },
+  "drills": [
+    {
+      "id": 1,
+      "prompt": "나 그 식당 한 번도 안 가봤어.",
+      "hint": "have never + try out 또는 been to",
+      "modelAnswer": "I've never tried out that restaurant.",
+      "altAnswer": "I've never been to that restaurant."
+    },
+    {
+      "id": 2,
+      "prompt": "솔직히 말해서, 나 웨이팅 한 시간 해본 적 있어. 근데 기다린 보람이 있었어.",
+      "hint": "To be honest, wait in line for an hour, worth it",
+      "modelAnswer": "To be honest, I've waited in line for an hour before, but it was totally worth it.",
+      "altAnswer": "To be honest, I've stood in line for an hour, and the wait was worth it."
+    },
+    {
+      "id": 3,
+      "prompt": "너 집에서 직접 바질페스토 만들어 본 적 있어?",
+      "hint": "Have you ever, make basil pesto at home",
+      "modelAnswer": "Have you ever made basil pesto at home?",
+      "altAnswer": "Have you ever tried making basil pesto by yourself?"
+    },
+    {
+      "id": 4,
+      "prompt": "나 저 새로 생긴 브런치 카페 몇 번 가본 적 있어.",
+      "hint": "I've been to / tried out + that new brunch cafe + a few times",
+      "modelAnswer": "I've been to that new brunch cafe a few times.",
+      "altAnswer": "I've tried out that new brunch cafe a couple of times."
+    },
+    {
+      "id": 5,
+      "prompt": "솔직히 말해서, 나는 혼자 여행 가본 적은 한 번도 없어.",
+      "hint": "To be honest, I've never traveled alone",
+      "modelAnswer": "To be honest, I've never traveled alone.",
+      "altAnswer": "To be honest, I've never taken a solo trip before."
+    },
+    {
+      "id": 6,
+      "prompt": "식당이 너무 붐벼서 우린 결국 집에서 배달 시켜 먹게 됐어.",
+      "hint": "too crowded, so we ended up ordering takeout at home",
+      "modelAnswer": "The restaurant was too crowded, so we ended up ordering takeout at home.",
+      "altAnswer": "Because the place was packed, we ended up getting delivery."
+    },
+    {
+      "id": 7,
+      "prompt": "더운 날에 차가운 아이스 아메리카노 마시면 진짜 속이 뻥 뚫려.",
+      "hint": "On a hot day, iced Americano, really hits the spot",
+      "modelAnswer": "On a hot day, a cold iced Americano really hits the spot.",
+      "altAnswer": "Nothing hits the spot like an iced Americano on a hot day."
+    },
+    {
+      "id": 8,
+      "prompt": "너 위스키 바에 가서 새로운 메뉴 도전해 본 적 있어?",
+      "hint": "Have you ever been to a whiskey bar and tried out...",
+      "modelAnswer": "Have you ever been to a whiskey bar and tried out a new menu item?",
+      "altAnswer": "Have you ever tried out a new whiskey at a whiskey bar?"
+    },
+    {
+      "id": 9,
+      "prompt": "가격이 좀 비쌌는데, 솔직히 그럴 가치가 충분했어.",
+      "hint": "a bit pricey / expensive, To be honest, totally worth it",
+      "modelAnswer": "It was a bit pricey, but to be honest, it was totally worth it.",
+      "altAnswer": "Even though it was expensive, it was definitely worth it."
+    },
+    {
+      "id": 10,
+      "prompt": "나 주말에 맛집 찾다가 결국 카페에서만 세 시간 보낸 적 있어.",
+      "hint": "I've ended up spending three hours just at a cafe on the weekend",
+      "modelAnswer": "I've ended up spending three hours just at a cafe while looking for a good restaurant on the weekend.",
+      "altAnswer": "I've gone out to find a restaurant on the weekend and ended up staying at a cafe for three hours."
+    }
+  ],
+  "freeTalk": {
+    "scenario": "오랜만에 만난 친한 친구와 주말에 다녀온 맛집·카페, 그리고 평소에 해본 음식/음료 경험에 대해 편하게 수다를 떠는 상황입니다.",
+    "goal": "대답할 때 'have p.p. (경험)'로 운을 띄운 뒤, 오늘의 표현 5개(try out, end up ~ing, be worth it, hit the spot, To be honest)를 대화 속에서 최소 1번씩 자연스럽게 써보세요!",
+    "starterQuestion": "Hey! Long time no see. Have you ever tried out any amazing cafes or restaurants recently? Tell me about one!",
+    "followUpQuestions": [
+      "Have you ever waited in a super long line for food or coffee? Was it worth it?",
+      "What's a food or drink that always hits the spot for you on a tiring weekend?",
+      "Have you ever tried cooking a special dish at home that you'd never made before?",
+      "Tell me about a time when your weekend plan changed and you ended up doing something totally different.",
+      "To be honest, have you ever regretted paying a lot for a trendy restaurant?"
+    ]
+  }
+}

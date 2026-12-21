@@ -1,0 +1,153 @@
+{
+  "title": "2027 영어 스피킹 마스터 플랜",
+  "subtitle": "OPIc IM1 → IH 탈출기 · 12주 커리큘럼",
+  "targetLevel": "OPIc IH",
+  "currentLevel": "OPIc IM1",
+  "everydayTopics": [
+    "주말 & 휴식",
+    "집에서 요리하기",
+    "여행 & 맛집",
+    "카페 & 커피",
+    "취미 (골프·위스키·게임·영화)",
+    "친구 & 가족 에피소드",
+    "쇼핑 & 일상 소비"
+  ],
+  "correctionStyles": {
+    "balanced": {
+      "label": "밸런스형 (1~4주차)",
+      "shortLabel": "밸런스형 교정",
+      "description": "말의 흐름을 끊지 않고 ① 그날의 핵심 문법 오류 ② 의사소통에 방해가 되는 큰 실수 위주로 교정하고 IH급 업그레이드 문장을 제시합니다.",
+      "promptRule": "교정 스타일은 [초기 밸런스형]입니다. 자잘한 관사·사소한 표현보다 ① 오늘의 핵심 문법 오류 ② 의사소통에 방해가 되는 큰 실수 위주로 친절하게 교정하고, 자연스러운 IH급 원어민 업그레이드 문장 1개를 제시해 주세요."
+    },
+    "progressive": {
+      "label": "점진적 강화 (5~12주차)",
+      "shortLabel": "점진적 강화 교정",
+      "description": "핵심 문법뿐 아니라 시제 일치, 전치사, 자연스러운 원어민 콜로케이션과 복문 연결까지 꼼꼼하게 교정합니다.",
+      "promptRule": "교정 스타일은 [중·후기 점진적 강화형]입니다. 핵심 문법 오류는 물론 시제 일치, 전치사, 관사, 자연스러운 원어민 콜로케이션과 복문 흐름까지 꼼꼼히 교정하고 IH~AL급 업그레이드 문장을 제시해 주세요."
+    }
+  },
+  "phases": [
+    {
+      "id": 1,
+      "name": "Phase 1",
+      "title": "과거와 현재를 잇고, 뉘앙스 입히기",
+      "weekRange": "1~4주차",
+      "color": "indigo",
+      "correctionStyle": "balanced"
+    },
+    {
+      "id": 2,
+      "name": "Phase 2",
+      "title": "단문에서 복문으로: 문장 확장하기",
+      "weekRange": "5~8주차",
+      "color": "emerald",
+      "correctionStyle": "progressive"
+    },
+    {
+      "id": 3,
+      "name": "Phase 3",
+      "title": "상상력, 후회, 그리고 실전 OPIc",
+      "weekRange": "9~12주차",
+      "color": "amber",
+      "correctionStyle": "progressive"
+    }
+  ],
+  "weeks": [
+    {
+      "week": 1,
+      "phase": 1,
+      "grammar": "현재완료 (have p.p.) - 경험",
+      "vocabTheme": "경험/추억 관련 표현 (end up ~ing, try out 등)",
+      "correctionStyle": "balanced",
+      "recommendedDays": 3
+    },
+    {
+      "week": 2,
+      "phase": 1,
+      "grammar": "현재완료 (have p.p.) - 계속 & 완료",
+      "vocabTheme": "일상 루틴/시간 표현 (lately, keep ~ing, wrap up 등)",
+      "correctionStyle": "balanced",
+      "recommendedDays": 3
+    },
+    {
+      "week": 3,
+      "phase": 1,
+      "grammar": "수동태 (be p.p.)",
+      "vocabTheme": "상태/변화/예약/일정 관련 표현 (get pushed back, sold out 등)",
+      "correctionStyle": "balanced",
+      "recommendedDays": 3
+    },
+    {
+      "week": 4,
+      "phase": 1,
+      "grammar": "조동사의 진짜 의미 (could/would/should/might)",
+      "vocabTheme": "추측/부드러운 제안 표현 (might as well, supposed to 등)",
+      "correctionStyle": "balanced",
+      "recommendedDays": 3
+    },
+    {
+      "week": 5,
+      "phase": 2,
+      "grammar": "절(Clause) 구조 이해와 접속사",
+      "vocabTheme": "접속사 (even though, as soon as, unless) + 문장 연결 필러",
+      "correctionStyle": "progressive",
+      "recommendedDays": 3
+    },
+    {
+      "week": 6,
+      "phase": 2,
+      "grammar": "관계대명사 (who, which, that)",
+      "vocabTheme": "묘사/돌려말하기 표현 (kind of, the thing is 등)",
+      "correctionStyle": "progressive",
+      "recommendedDays": 3
+    },
+    {
+      "week": 7,
+      "phase": 2,
+      "grammar": "간접의문문 (Do you know where..., I wonder what...)",
+      "vocabTheme": "질문/궁금증 표현",
+      "correctionStyle": "progressive",
+      "recommendedDays": 3
+    },
+    {
+      "week": 8,
+      "phase": 2,
+      "grammar": "관계부사 (where, when, why)",
+      "vocabTheme": "장소/분위기/이유 묘사 표현",
+      "correctionStyle": "progressive",
+      "recommendedDays": 3
+    },
+    {
+      "week": 9,
+      "phase": 3,
+      "grammar": "가정법 과거 (If I were/had..., I would...)",
+      "vocabTheme": "선호/상상 표현",
+      "correctionStyle": "progressive",
+      "recommendedDays": 3
+    },
+    {
+      "week": 10,
+      "phase": 3,
+      "grammar": "가정법 과거완료 (If I had p.p., I would have p.p.)",
+      "vocabTheme": "아쉬움/후회/다짐 표현",
+      "correctionStyle": "progressive",
+      "recommendedDays": 3
+    },
+    {
+      "week": 11,
+      "phase": 3,
+      "grammar": "OPIc 5-5 난이도 실전 돌발/롤플레이 총동원",
+      "vocabTheme": "실전 상황 대처 & 스토리텔링 표현",
+      "correctionStyle": "progressive",
+      "recommendedDays": 3
+    },
+    {
+      "week": 12,
+      "phase": 3,
+      "grammar": "종합 스피킹 모의 테스트 및 최종 교정",
+      "vocabTheme": "취약 문법/표현 총복습 & IH 완성",
+      "correctionStyle": "progressive",
+      "recommendedDays": 3
+    }
+  ]
+}

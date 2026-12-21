@@ -1,0 +1,17 @@
+{
+  "updatedAt": "2026-12-21",
+  "lessons": [
+    {
+      "id": "w01-d01",
+      "week": 1,
+      "day": 1,
+      "date": "2026-12-21",
+      "title": "현재완료 (have p.p.) - 경험",
+      "topic": "맛집/카페 & 주말 경험",
+      "correctionStyle": "balanced",
+      "expressionCount": 5,
+      "drillCount": 10,
+      "file": "data/lessons/w01-d01.json"
+    }
+  ]
+}

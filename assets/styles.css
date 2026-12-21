@@ -1,0 +1,99 @@
+:root {
+  --brand-primary: #4f46e5;
+  --brand-hover: #4338ca;
+  --surface-bg: #f8fafc;
+}
+
+body {
+  font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--surface-bg);
+}
+
+/* Smooth pulse when audio plays or mic records */
+@keyframes softPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.03); opacity: 0.88; }
+}
+
+@keyframes liveWave {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+.is-playing {
+  animation: softPulse 1.2s ease-in-out infinite;
+  background-color: #4f46e5 !important;
+  color: #ffffff !important;
+  border-color: #4f46e5 !important;
+}
+
+.is-recording {
+  animation: softPulse 1s ease-in-out infinite;
+  background-color: #ef4444 !important;
+  color: #ffffff !important;
+  border-color: #ef4444 !important;
+}
+
+.live-bar {
+  display: inline-block;
+  width: 4px;
+  height: 18px;
+  border-radius: 999px;
+  background: currentColor;
+  animation: liveWave 0.9s ease-in-out infinite;
+}
+
+.live-bar:nth-child(2) { animation-delay: 0.15s; }
+.live-bar:nth-child(3) { animation-delay: 0.3s; }
+.live-bar:nth-child(4) { animation-delay: 0.45s; }
+
+/* Collapsible transition */
+.collapsible-content {
+  transition: max-height 0.3s ease, opacity 0.25s ease;
+  overflow: hidden;
+}
+
+/* Toast notification */
+.toast {
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+/* Blind / Memory blur mode */
+.blind-blur {
+  filter: blur(6px);
+  user-select: none;
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+
+.blind-blur:hover,
+.blind-blur.revealed {
+  filter: none;
+}
+
+/* Markdown-ish AI feedback formatting */
+.ai-prose p {
+  margin-bottom: 0.5rem;
+}
+.ai-prose p:last-child {
+  margin-bottom: 0;
+}
+.ai-prose ul, .ai-prose ol {
+  margin-left: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+.ai-prose ul { list-style-type: disc; }
+.ai-prose ol { list-style-type: decimal; }
+.ai-prose strong { color: #0f172a; }
+.ai-prose code {
+  background: #e2e8f0;
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.35rem;
+  font-size: 0.85em;
+}
+
+/* Short 30-min mode dimming */
+.short-mode-muted {
+  opacity: 0.55;
+  border-style: dashed !important;
+}

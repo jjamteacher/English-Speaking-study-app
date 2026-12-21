@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 영어 스피킹 마스터 플랜 | IM1 → IH 탈출기</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen antialiased selection:bg-indigo-100 selection:text-indigo-800">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-600 text-white">
+            IM1 → IH 탈출기
+          </span>
+          <span class="text-xs font-semibold text-slate-500">12주 영어 스피킹 마스터 플랜</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight mt-1">
+          English Speaking Studio
+        </h1>
+      </div>
+
+      <div class="flex items-center gap-2 self-start sm:self-center">
+        <span id="ai-status-pill" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">
+          <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+          AI 키 미설정
+        </span>
+        <button id="open-settings-btn" type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 hover:border-indigo-200 text-xs font-bold shadow-sm transition">
+          ⚙️ AI 설정
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 pb-20">
+
+    <!-- Hero Stats + Continue CTA -->
+    <section class="bg-gradient-to-br from-indigo-600 via-indigo-700 to-slate-900 rounded-3xl p-6 sm:p-7 text-white shadow-lg">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div class="space-y-2">
+          <p class="text-xs font-bold uppercase tracking-wider text-indigo-200">2027 Master Plan Dashboard</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">오늘도 입이 트이는 60분 루틴</h2>
+          <p class="text-sm text-indigo-100/90 max-w-xl leading-relaxed">
+            표현 5개 쉐도잉 → 3분 문법 뉘앙스 → 10문장 스피킹 드릴 → 실시간 프리토킹 &amp; 오답 노트까지 한 곳에서 이어가세요.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5 shrink-0">
+          <a id="continue-lesson-btn" href="lesson.html?id=w01-d01"
+            class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-white hover:bg-indigo-50 text-indigo-700 font-extrabold text-sm shadow-md transition">
+            ▶ 오늘 학습 시작하기
+          </a>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
+        <div class="rounded-2xl bg-white/10 backdrop-blur border border-white/15 p-3.5">
+          <p class="text-xs text-indigo-200 font-medium">완료 세션</p>
+          <p id="stat-completed-days" class="text-2xl font-extrabold mt-1 tabular-nums">0 / 1</p>
+        </div>
+        <div class="rounded-2xl bg-white/10 backdrop-blur border border-white/15 p-3.5">
+          <p class="text-xs text-indigo-200 font-medium">장착한 표현</p>
+          <p id="stat-expressions" class="text-2xl font-extrabold mt-1 tabular-nums">0개</p>
+        </div>
+        <div class="rounded-2xl bg-white/10 backdrop-blur border border-white/15 p-3.5">
+          <p class="text-xs text-indigo-200 font-medium">완료 드릴 문장</p>
+          <p id="stat-drills" class="text-2xl font-extrabold mt-1 tabular-nums">0문장</p>
+        </div>
+        <div class="rounded-2xl bg-white/10 backdrop-blur border border-white/15 p-3.5">
+          <p class="text-xs text-indigo-200 font-medium">누적 오답노트</p>
+          <p id="stat-notes" class="text-2xl font-extrabold mt-1 tabular-nums">0건</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Primary Tabs -->
+    <nav class="flex items-center gap-2 overflow-x-auto pb-1" aria-label="대시보드 메뉴">
+      <button type="button" data-tab="roadmap"
+        class="dash-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 text-white shadow-sm transition">
+        📚 12주 커리큘럼 &amp; 일별 학습
+      </button>
+      <button type="button" data-tab="quiz"
+        class="dash-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-600 hover:text-indigo-700 border border-slate-200 transition">
+        🎲 주간 랜덤 복습 퀴즈 (15→5)
+      </button>
+      <button type="button" data-tab="logs"
+        class="dash-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-600 hover:text-indigo-700 border border-slate-200 transition">
+        📝 누적 학습 로그 &amp; 오답 노트
+      </button>
+    </nav>
+
+    <!-- ==================== TAB 1: ROADMAP ==================== -->
+    <section id="tab-roadmap" class="space-y-6">
+      <!-- Everyday Topics & Rules Strip -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <p class="text-xs font-bold text-indigo-600 uppercase tracking-wider">학습 기본 원칙</p>
+          <p class="text-sm text-slate-700 mt-1">
+            주 3회 이상(매일 도전) · <strong>60분 풀버전</strong> 또는 바쁜 날 <strong>30분 숏버전(Step 1+3)</strong> · 업무/IT 제외 일상 주제 중심
+          </p>
+        </div>
+        <div id="topics-chips" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <!-- Phases & 12 Weeks Container -->
+      <div id="roadmap-container" class="space-y-6"></div>
+    </section>
+
+    <!-- ==================== TAB 2: WEEKLY RANDOM QUIZ ==================== -->
+    <section id="tab-quiz" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Weekly Review Device</span>
+            <h2 class="text-xl font-bold text-slate-900 mt-0.5">주간 표현 랜덤 복습 퀴즈 (최대 5문제)</h2>
+            <p class="text-sm text-slate-500 mt-0.5">
+              매주 마지막 세션 시작 전, 배운 표현들 중 5개를 랜덤 추출해 한국어 뜻만 보고 영어로 말해보는 훈련입니다.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <select id="quiz-week-select"
+              class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700">
+              <option value="all">전체 누적 표현</option>
+            </select>
+            <button id="start-quiz-btn" type="button"
+              class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm transition">
+              🎲 새 퀴즈 뽑기
+            </button>
+          </div>
+        </div>
+
+        <div id="quiz-stage" class="pt-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: STUDY LOGS & MISTAKE ARCHIVE ==================== -->
+    <section id="tab-logs" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Cumulative Archive</span>
+            <h2 class="text-xl font-bold text-slate-900 mt-0.5">누적 학습 로그 &amp; 단골 실수 오답 노트</h2>
+            <p class="text-sm text-slate-500 mt-0.5">
+              각 일차 페이지의 마무리 노트에 기록한 단골 실수 Top 2와 IH급 업그레이드 문장이 자동으로 모입니다.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="copy-all-md-btn" type="button"
+              class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-bold transition">
+              📋 Markdown 전체 복사
+            </button>
+            <button id="export-json-btn" type="button"
+              class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-bold transition">
+              💾 JSON 백업
+            </button>
+            <label class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-bold transition cursor-pointer">
+              📂 JSON 복원
+              <input id="import-json-input" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <div id="logs-container" class="space-y-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module" src="assets/dashboard.js"></script>
+</body>
+</html>

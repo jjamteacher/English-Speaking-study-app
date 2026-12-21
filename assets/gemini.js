@@ -1,0 +1,581 @@
+/**
+ * Gemini API & Gemini 4 Live WebSocket Client (Browser-native, zero build step)
+ * - Uses Interactions API (POST /v1/interactions) for Step 3 grading, Step 4 turn-based chat, and Wrap-up notes
+ * - Uses Gemini 4 Live WebSocket (v1beta BidiGenerateContent) for real-time bidirectional voice speaking
+ */
+
+const INTERACTIONS_URL = 'https://generativelanguage.googleapis.com/v1/interactions';
+const LIVE_WS_BASE =
+  'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent';
+
+/**
+ * Extract plain text output from an Interactions API response.
+ */
+function extractInteractionText(data) {
+  if (!data) return '';
+  if (typeof data.output_text === 'string' && data.output_text.trim()) {
+    return data.output_text.trim();
+  }
+  if (Array.isArray(data.steps)) {
+    const chunks = [];
+    for (const step of data.steps) {
+      if (step.type === 'model_output' && Array.isArray(step.content)) {
+        for (const item of step.content) {
+          if (item.type === 'text' && item.text) {
+            chunks.push(item.text);
+          }
+        }
+      }
+    }
+    if (chunks.length) return chunks.join('\n').trim();
+  }
+  if (Array.isArray(data.outputs)) {
+    const chunks = data.outputs.filter((o) => o.type === 'text' && o.text).map((o) => o.text);
+    if (chunks.length) return chunks.join('\n').trim();
+  }
+  return '';
+}
+
+function formatApiError(status, errBody) {
+  const msg = errBody?.error?.message || errBody?.message || '';
+  if (status === 400 && /API key/i.test(msg)) {
+    return 'API 키가 올바르지 않습니다. ⚙️ AI 설정에서 Gemini API 키를 확인해 주세요.';
+  }
+  if (status === 401 || status === 403) {
+    return 'API 키 인증에 실패했습니다(401/403). Google AI Studio에서 발급한 유효한 키인지 확인해 주세요.';
+  }
+  if (status === 429) {
+    return 'API 호출 한도(429)에 도달했습니다. 잠시 후 다시 시도하거나 설정에서 모델을 gemini-3.5-flash-lite로 변경해 보세요.';
+  }
+  return `Gemini API 오류 (${status}): ${msg || '알 수 없는 오류가 발생했습니다.'}`;
+}
+
+export async function callGemini({
+  apiKey,
+  model = 'gemini-4-hydrogen',
+  systemInstruction = '',
+  input,
+  previousInteractionId = null,
+  store = false,
+  temperature = 0.7
+}) {
+  if (!apiKey || !apiKey.trim()) {
+    throw new Error('Gemini API 키가 설정되지 않았습니다. 상단 ⚙️ AI 설정에서 키를 입력해 주세요.');
+  }
+
+  const payload = {
+    model,
+    input,
+    store,
+    generation_config: { temperature }
+  };
+  if (systemInstruction) payload.system_instruction = systemInstruction;
+  if (previousInteractionId) payload.previous_interaction_id = previousInteractionId;
+
+  const res = await fetch(INTERACTIONS_URL, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-goog-api-key': apiKey.trim()
+    },
+    body: JSON.stringify(payload)
+  });
+
+  let data = null;
+  try {
+    data = await res.json();
+  } catch {
+    data = null;
+  }
+
+  if (!res.ok) {
+    throw new Error(formatApiError(res.status, data));
+  }
+
+  const text = extractInteractionText(data);
+  return {
+    id: data?.id || null,
+    text
+  };
+}
+
+export async function testGeminiConnection(apiKey, model = 'gemini-4-hydrogen') {
+  const result = await callGemini({
+    apiKey,
+    model,
+    input: 'Reply with exactly: OK',
+    store: false,
+    temperature: 0
+  });
+  return result.text;
+}
+
+export function getCorrectionRuleText(week) {
+  if (week <= 4) {
+    return '교정 스타일: [초기 1~4주차 밸런스형] — 말의 흐름을 끊지 않도록 격려하면서 ① 오늘의 핵심 문법 오류 ② 의사소통에 방해가 되는 큰 실수 위주로 교정하고, 자연스러운 IH급 업그레이드 문장을 제시하세요.';
+  }
+  return '교정 스타일: [중·후기 5주차 이후 점진적 강화형] — 핵심 문법은 물론 시제 일치, 전치사, 관사, 원어민 콜로케이션과 복문 자연스러움까지 꼼꼼하게 교정하고 IH~AL급 업그레이드 문장을 제시하세요.';
+}
+
+export async function gradeSingleDrill({ apiKey, model, lesson, drill, userAnswer }) {
+  const exprSummary = lesson.expressions.map((e) => `${e.expression} (${e.meaning})`).join(', ');
+  const systemInstruction = [
+    '당신은 한국인 학습자(현재 OPIc IM1 → 목표 IH)를 지도하는 친절하고 실전적인 영어 스피킹 코치입니다.',
+    getCorrectionRuleText(lesson.week),
+    '답변은 한국어로 간결하고 읽기 쉽게 마크다운 형식으로 작성하세요.',
+    '반드시 아래 4개 항목을 포함하세요:',
+    '1. **판정**: (완벽해요 / 거의 완벽해요 / 핵심 수정 필요 중 하나 + 짧은 칭찬)',
+    '2. **자연스러운 교정문**: 수정된 영어 문장 1개',
+    '3. **핵심 포인트**: 왜 고쳤는지 1~2문장으로 쉽게 설명',
+    '4. **IH급 업그레이드**: 원어민 느낌을 살린 한 단계 높은 문장 1개 (오늘 표현 활용 가능 시 반영)'
+  ].join('\n');
+
+  const input = [
+    `[학습 정보] ${lesson.week}주차 ${lesson.day}일 차 | 문법: ${lesson.grammarTitle} | 주제: ${lesson.topic}`,
+    `[오늘의 표현 5개] ${exprSummary}`,
+    `[문제 ${drill.id}] 한국어: "${drill.prompt}"`,
+    `[참고 모범 답안] ${drill.modelAnswer}`,
+    `[학습자 답변] ${userAnswer}`
+  ].join('\n');
+
+  return callGemini({ apiKey, model, systemInstruction, input, store: false, temperature: 0.4 });
+}
+
+export async function gradeAllDrills({ apiKey, model, lesson, answers }) {
+  const exprSummary = lesson.expressions.map((e) => `${e.expression} (${e.meaning})`).join(', ');
+  const systemInstruction = [
+    '당신은 한국인 학습자(OPIc IM1 → IH 목표)의 전담 영어 스피킹 코치입니다.',
+    getCorrectionRuleText(lesson.week),
+    '제출된 문장들을 번호별로 간결하게 교정하고, 마지막에 [오늘의 총평], [단골 실수 Top 2], [오늘의 베스트 IH급 업그레이드 문장 1개]를 정리해 주세요.',
+    '미작성 문장은 건너뛰고 작성된 문장 위주로 피드백하세요.'
+  ].join('\n');
+
+  const rows = lesson.drills.map((d) => {
+    const ans = (answers[d.id] || '').trim();
+    return `${d.id}. 문제: "${d.prompt}"\n   내 답변: ${ans || '(미작성)'}`;
+  });
+
+  const input = [
+    `[${lesson.week}주차 ${lesson.day}일 차 | ${lesson.grammarTitle} | 주제: ${lesson.topic}]`,
+    `오늘의 표현 5개: ${exprSummary}`,
+    '',
+    ...rows
+  ].join('\n');
+
+  return callGemini({ apiKey, model, systemInstruction, input, store: false, temperature: 0.4 });
+}
+
+export function buildFreeTalkSystemPrompt(lesson) {
+  const exprList = lesson.expressions.map((e) => `- ${e.expression}: ${e.meaning}`).join('\n');
+  const styleNote =
+    lesson.week <= 4
+      ? 'Keep corrections light and encouraging (balanced mode): only gently recast major grammar errors related to today’s target grammar so conversation flows naturally.'
+      : 'Use progressive correction mode: keep conversation natural, and briefly suggest sharper tense agreement, prepositions, or natural collocations when helpful.';
+
+  return [
+    `You are a friendly, natural native English speaking partner & OPIc IH coach for a Korean learner (currently IM1, aiming for IH).`,
+    `Today's lesson: Week ${lesson.week} Day ${lesson.day} — Grammar focus: ${lesson.grammarTitle}.`,
+    `Everyday topic (NO IT/work talk): ${lesson.topic}.`,
+    `Scenario: ${lesson.freeTalk.scenario}`,
+    `Today's 5 target expressions (encourage the learner to use them naturally):`,
+    exprList,
+    `Rules:`,
+    `1. Speak warm, natural everyday English (2–4 sentences per turn) and ALWAYS end with one engaging follow-up question (꼬리물기 질문) to keep the conversation going.`,
+    `2. ${styleNote}`,
+    `3. If the learner uses one of today's 5 expressions or today's target grammar well, briefly praise them naturally.`,
+    `4. Keep your pace clear and conversational for an IM1-to-IH learner.`
+  ].join('\n');
+}
+
+export async function generateWrapupNotes({ apiKey, model, lesson, drillAnswers, freeTalkHistory }) {
+  const systemInstruction = [
+    '당신은 영어 스피킹 학습 로그 작성 도우미입니다.',
+    '학습자의 Step 3 영작 답변과 Step 4 프리토킹 대화를 분석하여, JSON 형식으로만 응답하세요.',
+    '반드시 아래 키만 포함한 순수 JSON 객체를 출력하세요 (코드펜스 없이):',
+    '{"mistake1": "단골 실수 1 (한국어 요약 + 예문)", "mistake2": "단골 실수 2 (한국어 요약 + 예문)", "ihSentence": "오늘 학습자 문장을 업그레이드한 IH급 영어 문장 1개 (한국어 뜻 포함)", "reflection": "오늘 학습에 대한 짧은 격려/회고 1문장"}'
+  ].join('\n');
+
+  const answered = lesson.drills
+    .map((d) => {
+      const a = (drillAnswers[d.id] || '').trim();
+      return a ? `Q${d.id}(${d.prompt}) -> ${a}` : null;
+    })
+    .filter(Boolean);
+
+  const chatLines = (freeTalkHistory || [])
+    .slice(-16)
+    .map((m) => `${m.role === 'user' ? 'Learner' : 'Coach'}: ${m.text}`);
+
+  const input = [
+    `[레슨] ${lesson.week}주차 ${lesson.day}일 차: ${lesson.grammarTitle} (${lesson.topic})`,
+    `[오늘 표현] ${lesson.expressions.map((e) => e.expression).join(', ')}`,
+    `[Step 3 답변들]\n${answered.length ? answered.join('\n') : '(답변 없음 — 오늘 문법에서 IM1 학습자가 가장 자주 하는 실수 2개와 대표 IH 문장으로 제안해 주세요)'}`,
+    `[Step 4 프리토킹 기록]\n${chatLines.length ? chatLines.join('\n') : '(기록 없음)'}`
+  ].join('\n\n');
+
+  const res = await callGemini({ apiKey, model, systemInstruction, input, store: false, temperature: 0.3 });
+  const cleaned = res.text.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+  return JSON.parse(cleaned);
+}
+
+/* ========================================================================
+ * Gemini 4 Live Real-Time Bidirectional Voice Session (Raw WebSocket)
+ * ======================================================================== */
+
+function floatTo16BitPCM(float32Array) {
+  const out = new Int16Array(float32Array.length);
+  for (let i = 0; i < float32Array.length; i++) {
+    const s = Math.max(-1, Math.min(1, float32Array[i]));
+    out[i] = s < 0 ? s * 0x8000 : s * 0x7fff;
+  }
+  return out;
+}
+
+function downsampleBuffer(buffer, inputRate, targetRate) {
+  if (inputRate === targetRate) return buffer;
+  const ratio = inputRate / targetRate;
+  const newLength = Math.round(buffer.length / ratio);
+  const result = new Float32Array(newLength);
+  let offsetResult = 0;
+  let offsetBuffer = 0;
+  while (offsetResult < result.length) {
+    const nextOffsetBuffer = Math.round((offsetResult + 1) * ratio);
+    let accum = 0;
+    let count = 0;
+    for (let i = offsetBuffer; i < nextOffsetBuffer && i < buffer.length; i++) {
+      accum += buffer[i];
+      count++;
+    }
+    result[offsetResult] = count > 0 ? accum / count : 0;
+    offsetResult++;
+    offsetBuffer = nextOffsetBuffer;
+  }
+  return result;
+}
+
+function arrayBufferToBase64(buffer) {
+  const bytes = new Uint8Array(buffer);
+  let binary = '';
+  const chunkSize = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+  }
+  return btoa(binary);
+}
+
+function base64ToInt16Array(base64) {
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return new Int16Array(bytes.buffer);
+}
+
+export class GeminiLiveSession {
+  constructor({
+    apiKey,
+    voiceName = 'Puck',
+    systemInstruction = '',
+    onStateChange = () => {},
+    onInputTranscript = () => {},
+    onOutputTranscript = () => {},
+    onTurnComplete = () => {},
+    onMicLevel = () => {},
+    onError = () => {}
+  }) {
+    this.apiKey = apiKey;
+    this.voiceName = voiceName;
+    this.systemInstruction = systemInstruction;
+    this.onStateChange = onStateChange;
+    this.onInputTranscript = onInputTranscript;
+    this.onOutputTranscript = onOutputTranscript;
+    this.onTurnComplete = onTurnComplete;
+    this.onMicLevel = onMicLevel;
+    this.onError = onError;
+
+    this.ws = null;
+    this.micStream = null;
+    this.inputCtx = null;
+    this.processorNode = null;
+    this.outputCtx = null;
+    this.nextPlayTime = 0;
+    this.activeSources = [];
+    this.isMuted = false;
+    this.isSetupDone = false;
+    this.closedByUser = false;
+  }
+
+  async connect(initialPrompt = '') {
+    if (!this.apiKey) {
+      throw new Error('Gemini API 키가 필요합니다.');
+    }
+    this.closedByUser = false;
+    this.onStateChange('connecting');
+
+    // Prepare audio playback context on user gesture
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    this.outputCtx = new AudioCtx({ sampleRate: 24000 });
+    if (this.outputCtx.state === 'suspended') {
+      await this.outputCtx.resume();
+    }
+    this.nextPlayTime = this.outputCtx.currentTime;
+
+    // Request microphone permission right away
+    this.micStream = await navigator.mediaDevices.getUserMedia({
+      audio: {
+        channelCount: 1,
+        echoCancellation: true,
+        noiseSuppression: true,
+        autoGainControl: true
+      }
+    });
+
+    const url = `${LIVE_WS_BASE}?key=${encodeURIComponent(this.apiKey.trim())}`;
+    this.ws = new WebSocket(url);
+
+    this.ws.onopen = () => {
+      const setupMsg = {
+        setup: {
+          model: 'models/gemini-4-live',
+          generationConfig: {
+            responseModalities: ['AUDIO'],
+            speechConfig: {
+              voiceConfig: {
+                prebuiltVoiceConfig: {
+                  voiceName: this.voiceName || 'Puck'
+                }
+              }
+            }
+          },
+          systemInstruction: {
+            parts: [{ text: this.systemInstruction }]
+          },
+          inputAudioTranscription: {},
+          outputAudioTranscription: {},
+          contextWindowCompression: {
+            slidingWindow: {}
+          }
+        }
+      };
+      this.ws.send(JSON.stringify(setupMsg));
+    };
+
+    this.ws.onmessage = async (event) => {
+      try {
+        const text = typeof event.data === 'string' ? event.data : await event.data.text();
+        const msg = JSON.parse(text);
+        this._handleServerMessage(msg, initialPrompt);
+      } catch (err) {
+        console.error('Live WS parse error:', err);
+      }
+    };
+
+    this.ws.onerror = () => {
+      this.onError('Gemini Live WebSocket 연결 중 오류가 발생했습니다. API 키와 네트워크 상태를 확인해 주세요.');
+    };
+
+    this.ws.onclose = (ev) => {
+      const wasUser = this.closedByUser;
+      this._cleanupAudio();
+      this.isSetupDone = false;
+      this.onStateChange('disconnected');
+      if (!wasUser) {
+        let hint = `연결이 종료되었습니다 (code: ${ev.code}${ev.reason ? `, ${ev.reason}` : ''}).`;
+        if (ev.code === 1008) {
+          hint = '세션이 종료되었습니다 (120초 무응답 타임아웃 또는 API 키/모델 권한 오류). 다시 시작 버튼을 눌러 재연결해 주세요.';
+        }
+        this.onError(hint);
+      }
+    };
+  }
+
+  _handleServerMessage(msg, initialPrompt) {
+    if (msg.setupComplete !== undefined) {
+      this.isSetupDone = true;
+      this._startMicStreaming();
+      this.onStateChange('connected');
+      if (initialPrompt) {
+        this.sendText(initialPrompt);
+      }
+      return;
+    }
+
+    if (msg.goAway) {
+      this.onError('세션 만료 안내(GoAway)를 수신했습니다. 잠시 후 재연결해 주세요.');
+    }
+
+    const sc = msg.serverContent;
+    if (!sc) return;
+
+    if (sc.interrupted) {
+      this._clearPlaybackQueue();
+      this.onStateChange('listening');
+    }
+
+    if (sc.modelTurn && Array.isArray(sc.modelTurn.parts)) {
+      for (const part of sc.modelTurn.parts) {
+        if (part.inlineData && part.inlineData.data) {
+          this.onStateChange('speaking');
+          this._playPcmChunk(part.inlineData.data);
+        }
+      }
+    }
+
+    if (sc.inputTranscription && sc.inputTranscription.text) {
+      this.onInputTranscript(sc.inputTranscription.text);
+    }
+
+    if (sc.outputTranscription && sc.outputTranscription.text) {
+      this.onOutputTranscript(sc.outputTranscription.text);
+    }
+
+    if (sc.turnComplete) {
+      this.onTurnComplete();
+      // Transition back to listening once audio finishes
+      const remainingMs = Math.max(0, (this.nextPlayTime - (this.outputCtx?.currentTime || 0)) * 1000);
+      setTimeout(() => {
+        if (this.ws && this.ws.readyState === WebSocket.OPEN) {
+          this.onStateChange('listening');
+        }
+      }, remainingMs + 120);
+    }
+  }
+
+  _startMicStreaming() {
+    if (!this.micStream) return;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    this.inputCtx = new AudioCtx();
+    const source = this.inputCtx.createMediaStreamSource(this.micStream);
+    // ScriptProcessorNode works cleanly across both HTTPS and local file:// without external worklet files
+    const bufferSize = 4096;
+    this.processorNode = this.inputCtx.createScriptProcessor(bufferSize, 1, 1);
+
+    this.processorNode.onaudioprocess = (ev) => {
+      if (!this.isSetupDone || !this.ws || this.ws.readyState !== WebSocket.OPEN) return;
+      const inputData = ev.inputBuffer.getChannelData(0);
+
+      // Compute RMS mic level for UI visual meter
+      let sum = 0;
+      for (let i = 0; i < inputData.length; i++) sum += inputData[i] * inputData[i];
+      const rms = Math.sqrt(sum / inputData.length);
+      this.onMicLevel(this.isMuted ? 0 : Math.min(1, rms * 6));
+
+      if (this.isMuted) return;
+
+      const downsampled = downsampleBuffer(inputData, this.inputCtx.sampleRate, 16000);
+      const pcm16 = floatTo16BitPCM(downsampled);
+      const base64 = arrayBufferToBase64(pcm16.buffer);
+
+      this.ws.send(
+        JSON.stringify({
+          realtimeInput: {
+            audio: {
+              data: base64,
+              mimeType: 'audio/pcm;rate=16000'
+            }
+          }
+        })
+      );
+    };
+
+    source.connect(this.processorNode);
+    this.processorNode.connect(this.inputCtx.destination);
+  }
+
+  _playPcmChunk(base64Data) {
+    if (!this.outputCtx) return;
+    const int16 = base64ToInt16Array(base64Data);
+    const float32 = new Float32Array(int16.length);
+    for (let i = 0; i < int16.length; i++) {
+      float32[i] = int16[i] / 32768;
+    }
+
+    const audioBuffer = this.outputCtx.createBuffer(1, float32.length, 24000);
+    audioBuffer.copyToChannel(float32, 0);
+
+    const src = this.outputCtx.createBufferSource();
+    src.buffer = audioBuffer;
+    src.connect(this.outputCtx.destination);
+
+    const now = this.outputCtx.currentTime;
+    const startAt = Math.max(now + 0.02, this.nextPlayTime);
+    src.start(startAt);
+    this.nextPlayTime = startAt + audioBuffer.duration;
+
+    this.activeSources.push(src);
+    src.onended = () => {
+      this.activeSources = this.activeSources.filter((s) => s !== src);
+    };
+  }
+
+  _clearPlaybackQueue() {
+    for (const src of this.activeSources) {
+      try {
+        src.stop();
+      } catch {}
+    }
+    this.activeSources = [];
+    if (this.outputCtx) {
+      this.nextPlayTime = this.outputCtx.currentTime;
+    }
+  }
+
+  setMuted(muted) {
+    this.isMuted = Boolean(muted);
+    if (this.isMuted && this.ws && this.ws.readyState === WebSocket.OPEN) {
+      this.ws.send(JSON.stringify({ realtimeInput: { audioStreamEnd: true } }));
+    }
+  }
+
+  sendText(text) {
+    if (!this.ws || this.ws.readyState !== WebSocket.OPEN || !text.trim()) return;
+    this.ws.send(
+      JSON.stringify({
+        realtimeInput: {
+          text: text.trim()
+        }
+      })
+    );
+  }
+
+  disconnect() {
+    this.closedByUser = true;
+    this._clearPlaybackQueue();
+    if (this.ws) {
+      try {
+        this.ws.close(1000, 'User ended session');
+      } catch {}
+      this.ws = null;
+    }
+    this._cleanupAudio();
+    this.isSetupDone = false;
+    this.onStateChange('disconnected');
+  }
+
+  _cleanupAudio() {
+    if (this.processorNode) {
+      try {
+        this.processorNode.disconnect();
+      } catch {}
+      this.processorNode = null;
+    }
+    if (this.inputCtx) {
+      try {
+        this.inputCtx.close();
+      } catch {}
+      this.inputCtx = null;
+    }
+    if (this.micStream) {
+      for (const track of this.micStream.getTracks()) track.stop();
+      this.micStream = null;
+    }
+    if (this.outputCtx) {
+      try {
+        this.outputCtx.close();
+      } catch {}
+      this.outputCtx = null;
+    }
+    this.onMicLevel(0);
+  }
+}

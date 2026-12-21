@@ -37,6 +37,8 @@ let grammarExpanded = true;
 // STT state
 let recognition = null;
 let recordingTarget = null; // 'drill-1' | 'chat'
+let sttManualStop = false;
+let sttStopCurrent = null;
 
 // Timer state
 let timerSeconds = 3600;
@@ -539,8 +541,8 @@ function renderDrills() {
           <div class="mt-3 flex flex-wrap items-center gap-2">
             <button id="mic-btn-drill-${drill.id}" type="button" data-id="${drill.id}"
               class="drill-mic-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
-              <span>🎤</span>
-              <span id="mic-label-drill-${drill.id}">말하기</span>
+              <span id="mic-icon-drill-${drill.id}">🎤</span>
+              <span id="mic-label-drill-${drill.id}">${savedAnswer.trim() ? '다시 말하기' : '말하기'}</span>
             </button>
 
             <button type="button" data-id="${drill.id}"
@@ -578,7 +580,7 @@ function renderDrills() {
           </div>
 
           <div id="ai-feedback-${drill.id}" class="${savedFeedback ? '' : 'hidden'} mt-3 rounded-xl bg-violet-50/70 border border-violet-200 p-4 text-sm text-slate-800 leading-relaxed ai-prose">
-            ${savedFeedback ? renderSimpleMarkdown(savedFeedback) : ''}
+            ${savedFeedback ? renderDrillFeedbackHTML(savedFeedback) : ''}
           </div>
         </article>
       `;
@@ -595,6 +597,10 @@ function renderDrills() {
   container.querySelectorAll('.drill-textarea').forEach((ta) => {
     ta.addEventListener('input', () => {
       const id = Number(ta.dataset.id);
+      const labelEl = document.getElementById(`mic-label-drill-${id}`);
+      if (labelEl && recordingTarget !== `drill-${id}`) {
+        labelEl.textContent = ta.value.trim() ? '다시 말하기' : '말하기';
+      }
       progress = saveLessonProgress(lesson.id, (cur) => ({
         ...cur,
         drillAnswers: { ...(cur.drillAnswers || {}), [id]: ta.value }
@@ -633,14 +639,23 @@ function renderDrills() {
   container.querySelectorAll('.drill-mic-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const id = Number(btn.dataset.id);
-      toggleSpeechRecognition(`drill-${id}`, document.getElementById(`answer-${id}`), btn, document.getElementById(`mic-label-drill-${id}`), () => {
-        progress = saveLessonProgress(lesson.id, (cur) => ({
-          ...cur,
-          drillAnswers: { ...(cur.drillAnswers || {}), [id]: document.getElementById(`answer-${id}`).value }
-        }));
-      });
+      toggleSpeechRecognition(
+        `drill-${id}`,
+        document.getElementById(`answer-${id}`),
+        btn,
+        document.getElementById(`mic-label-drill-${id}`),
+        document.getElementById(`mic-icon-drill-${id}`),
+        () => {
+          progress = saveLessonProgress(lesson.id, (cur) => ({
+            ...cur,
+            drillAnswers: { ...(cur.drillAnswers || {}), [id]: document.getElementById(`answer-${id}`).value }
+          }));
+        }
+      );
     });
   });
+
+  bindFeedbackAudioButtons(container);
 
   container.querySelectorAll('.drill-ai-btn').forEach((btn) => {
     btn.addEventListener('click', () => handleAiGradeSingle(Number(btn.dataset.id), btn));
@@ -649,7 +664,75 @@ function renderDrills() {
   updateDrillProgressBar();
 }
 
-function toggleSpeechRecognition(targetKey, textarea, micBtn, labelEl = null, onUpdate = () => {}) {
+function extractEnglishSentenceFromLine(line) {
+  if (!line) return '';
+  // Prefer quoted English text first
+  const quoted = line.match(/["""']([A-Za-z][^"""']{3,})["""']/);
+  if (quoted && quoted[1]) return quoted[1].trim();
+
+  // Otherwise take text after colon and strip markdown & Korean parenthetical translations
+  const afterColon = line.replace(/^.*?:\s*/, '').replace(/[*_`]/g, '').trim();
+  const stripped = afterColon.replace(/\([^)]*[가-힣][^)]*\)/g, '').trim();
+  return /[A-Za-z]{3,}/.test(stripped) ? stripped : '';
+}
+
+function extractFeedbackAudioSentences(mdText) {
+  const lines = String(mdText || '').split(/\r?\n/);
+  let corrected = '';
+  let upgraded = '';
+
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (!corrected && /자연스러운\s*교정문|교정문/.test(line)) {
+      corrected = extractEnglishSentenceFromLine(line);
+    } else if (!upgraded && /IH급\s*업그레이드|업그레이드/.test(line)) {
+      upgraded = extractEnglishSentenceFromLine(line);
+    }
+  }
+  return { corrected, upgraded };
+}
+
+function renderDrillFeedbackHTML(mdText) {
+  const bodyHtml = renderSimpleMarkdown(mdText);
+  const { corrected, upgraded } = extractFeedbackAudioSentences(mdText);
+  if (!corrected && !upgraded) return bodyHtml;
+
+  const buttons = [];
+  if (corrected) {
+    buttons.push(`
+      <button type="button" data-speak="${escapeHtml(corrected)}"
+        class="fb-speak-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-violet-600 text-violet-800 hover:text-white border border-violet-200 text-xs font-bold transition">
+        🔊 교정문 듣기
+      </button>
+    `);
+  }
+  if (upgraded && upgraded !== corrected) {
+    buttons.push(`
+      <button type="button" data-speak="${escapeHtml(upgraded)}"
+        class="fb-speak-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-indigo-600 text-indigo-800 hover:text-white border border-indigo-200 text-xs font-bold transition">
+        🔊 IH 문장 듣기
+      </button>
+    `);
+  }
+
+  return `
+    ${bodyHtml}
+    <div class="mt-3 pt-3 border-t border-violet-200/80 flex flex-wrap items-center gap-2">
+      <span class="text-[11px] font-bold text-violet-700 mr-1">원어민 발음으로 따라 말하기:</span>
+      ${buttons.join('')}
+    </div>
+  `;
+}
+
+function bindFeedbackAudioButtons(rootEl) {
+  rootEl.querySelectorAll('.fb-speak-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      speakWithOptionalRepeat(btn.dataset.speak, btn);
+    });
+  });
+}
+
+function toggleSpeechRecognition(targetKey, textarea, micBtn, labelEl = null, iconEl = null, onUpdate = () => {}) {
   const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SpeechRec) {
     showNotice('이 브라우저는 마이크 음성 인식(STT)을 지원하지 않습니다. Chrome/Edge 브라우저를 쓰거나 직접 타이핑해 주세요.');
@@ -657,56 +740,131 @@ function toggleSpeechRecognition(targetKey, textarea, micBtn, labelEl = null, on
     return;
   }
 
-  if (recordingTarget === targetKey && recognition) {
-    recognition.stop();
+  // Clicking the active mic button stops recording cleanly
+  if (recordingTarget === targetKey && sttStopCurrent) {
+    sttStopCurrent();
     return;
   }
-  if (recognition) {
-    recognition.stop();
+
+  // If another mic is currently recording, stop it first
+  if (sttStopCurrent) {
+    sttStopCurrent();
   }
 
-  try {
-    recognition = new SpeechRec();
-    recognition.lang = 'en-US';
-    recognition.interimResults = true;
-    recognition.continuous = false;
+  const previousText = textarea.value;
+  let accumulatedFinal = '';
+  let sessionFinal = '';
+  let hasSpoken = false;
+  let fatalError = false;
 
-    const baseText = textarea.value.trim();
+  sttManualStop = false;
+  recordingTarget = targetKey;
 
-    recognition.onstart = () => {
-      recordingTarget = targetKey;
-      micBtn.classList.add('is-recording');
-      if (labelEl) labelEl.textContent = '듣는 중... (클릭 종료)';
-    };
+  // Start fresh from scratch when user presses Speak / Speak Again
+  textarea.value = '';
+  micBtn.classList.add('is-recording');
+  if (iconEl) iconEl.textContent = '⏹';
+  if (labelEl) labelEl.textContent = '말하기 완료';
 
-    recognition.onresult = (event) => {
-      let transcript = '';
-      for (let i = 0; i < event.results.length; i++) {
-        transcript += event.results[i][0].transcript;
-      }
-      textarea.value = baseText ? `${baseText} ${transcript}` : transcript;
+  const finishUI = () => {
+    micBtn.classList.remove('is-recording');
+    if (iconEl) iconEl.textContent = '🎤';
+    if (!hasSpoken && !textarea.value.trim() && previousText.trim()) {
+      textarea.value = previousText;
+    } else if (hasSpoken) {
       onUpdate();
-    };
-
-    recognition.onerror = (event) => {
-      if (event.error === 'not-allowed') {
-        showToast('마이크 권한이 차단되어 있습니다. 브라우저 주소창 왼쪽 권한 설정을 허용해 주세요.', true);
-      } else if (event.error !== 'aborted') {
-        showToast('음성을 인식하지 못했습니다. 다시 시도해 주세요.', true);
-      }
-    };
-
-    recognition.onend = () => {
-      micBtn.classList.remove('is-recording');
-      if (labelEl) labelEl.textContent = '말하기';
+    }
+    if (labelEl) {
+      labelEl.textContent = textarea.value.trim() ? '다시 말하기' : '말하기';
+    }
+    if (recordingTarget === targetKey) {
       recordingTarget = null;
       recognition = null;
-    };
+      sttStopCurrent = null;
+    }
+  };
 
-    recognition.start();
-  } catch {
-    showToast('마이크를 시작할 수 없습니다. 직접 타이핑해 주세요.', true);
-  }
+  sttStopCurrent = () => {
+    sttManualStop = true;
+    if (recognition) {
+      try {
+        recognition.stop();
+      } catch {}
+    } else {
+      finishUI();
+    }
+  };
+
+  const startSession = () => {
+    try {
+      const rec = new SpeechRec();
+      rec.lang = 'en-US';
+      rec.interimResults = true;
+      rec.continuous = true;
+      recognition = rec;
+      sessionFinal = '';
+
+      rec.onresult = (event) => {
+        let fin = '';
+        let interim = '';
+        for (let i = 0; i < event.results.length; i++) {
+          const piece = event.results[i][0].transcript;
+          if (event.results[i].isFinal) fin += piece;
+          else interim += piece;
+        }
+        sessionFinal = fin.trim();
+        const combined = [accumulatedFinal, sessionFinal, interim.trim()]
+          .filter(Boolean)
+          .join(' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+
+        if (combined) {
+          hasSpoken = true;
+          textarea.value = combined;
+          onUpdate();
+        }
+      };
+
+      rec.onerror = (event) => {
+        if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+          fatalError = true;
+          showToast('마이크 권한이 차단되어 있습니다. 브라우저 주소창 왼쪽 권한 설정을 허용해 주세요.', true);
+        } else if (event.error === 'audio-capture') {
+          fatalError = true;
+          showToast('사용 가능한 마이크를 찾을 수 없습니다.', true);
+        } else if (event.error !== 'no-speech' && event.error !== 'aborted') {
+          fatalError = true;
+          showToast('음성 인식 중 오류가 발생했습니다. 다시 시도해 주세요.', true);
+        }
+      };
+
+      rec.onend = () => {
+        if (sessionFinal) {
+          accumulatedFinal = [accumulatedFinal, sessionFinal].filter(Boolean).join(' ').trim();
+          sessionFinal = '';
+        }
+        // Keep listening continuously until the user explicitly clicks Stop
+        if (!sttManualStop && !fatalError && recordingTarget === targetKey) {
+          setTimeout(() => {
+            if (!sttManualStop && recordingTarget === targetKey) {
+              startSession();
+            }
+          }, 120);
+          return;
+        }
+        finishUI();
+      };
+
+      rec.start();
+    } catch {
+      fatalError = true;
+      showToast('마이크를 시작할 수 없습니다. 직접 타이핑해 주세요.', true);
+      finishUI();
+    }
+  };
+
+  startSession();
 }
 
 async function handleAiGradeSingle(drillId, btn) {
@@ -741,7 +899,8 @@ async function handleAiGradeSingle(drillId, btn) {
       drill,
       userAnswer
     });
-    fbBox.innerHTML = renderSimpleMarkdown(res.text);
+    fbBox.innerHTML = renderDrillFeedbackHTML(res.text);
+    bindFeedbackAudioButtons(fbBox);
     progress = saveLessonProgress(lesson.id, (cur) => ({
       ...cur,
       drillFeedback: { ...(cur.drillFeedback || {}), [drillId]: res.text }
@@ -1178,7 +1337,7 @@ function bindTurnChatControls() {
   const resetBtn = document.getElementById('chat-reset-btn');
 
   micBtn.addEventListener('click', () => {
-    toggleSpeechRecognition('chat', input, micBtn);
+    toggleSpeechRecognition('chat', input, micBtn, null, micBtn);
   });
 
   startBtn.addEventListener('click', () => {
@@ -1201,6 +1360,9 @@ function bindTurnChatControls() {
   });
 
   const sendMessage = async () => {
+    if (recordingTarget === 'chat' && sttStopCurrent) {
+      sttStopCurrent();
+    }
     const text = input.value.trim();
     if (!text) return;
 

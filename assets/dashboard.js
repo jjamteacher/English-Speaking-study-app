@@ -9,7 +9,10 @@ import {
   getAllSrsItems,
   getSentenceBank,
   addSentenceToBank,
-  removeSentenceFromBank
+  removeSentenceFromBank,
+  recordStudyActivity,
+  computeStreakAndWeeklyRhythm,
+  getMonologueHistory
 } from './storage.js';
 import {
   escapeHtml,
@@ -58,13 +61,16 @@ async function init() {
 
     renderTopics();
     renderStatsAndContinue();
+    renderWeeklyRhythm();
     renderRoadmap();
     populateQuizWeeks();
     renderBank();
+    renderGrowthTimeCapsule();
     renderLogs();
     bindQuizControls();
     bindBankControls();
     bindLogControls();
+    document.getElementById('open-cloud-sync-shortcut')?.addEventListener('click', openSettingsModal);
   } catch (err) {
     console.error(err);
     document.getElementById('roadmap-container').innerHTML = `
@@ -100,10 +106,11 @@ function bindTabs() {
           ? 'dash-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 text-white shadow-sm transition'
           : 'dash-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-600 hover:text-indigo-700 border border-slate-200 transition';
       });
-      ['roadmap', 'quiz', 'bank', 'logs'].forEach((id) => {
+      ['roadmap', 'quiz', 'bank', 'growth', 'logs'].forEach((id) => {
         document.getElementById(`tab-${id}`).classList.toggle('hidden', id !== target);
       });
       if (target === 'bank') renderBank();
+      if (target === 'growth') renderGrowthTimeCapsule();
       if (target === 'logs') renderLogs();
     });
   });
@@ -153,6 +160,196 @@ function renderStatsAndContinue() {
     cta.href = `lesson.html?id=${encodeURIComponent(nextLesson.id)}`;
     cta.textContent = `▶ ${nextLesson.week}주차 ${nextLesson.day}일차 학습하기`;
   }
+}
+
+function renderWeeklyRhythm() {
+  const { streak, weekDays, fullCount, lightCount } = computeStreakAndWeeklyRhythm();
+  const streakEl = document.getElementById('stat-streak');
+  if (streakEl) streakEl.textContent = `${streak}일`;
+
+  const sumEl = document.getElementById('weekly-rhythm-summary');
+  if (sumEl) {
+    sumEl.innerHTML = `이번 주 리듬: <strong>풀세션 ${fullCount}/3회</strong> · <strong>숏/복습 ${lightCount}/2회</strong>`;
+  }
+
+  const dotsEl = document.getElementById('weekly-rhythm-dots');
+  if (!dotsEl) return;
+  dotsEl.innerHTML = weekDays
+    .map((d) => {
+      let cls = 'bg-white/10 text-indigo-200 border-white/15';
+      let badge = '';
+      if (d.mode === 'full') {
+        cls = 'bg-emerald-400 text-slate-950 border-emerald-300 font-extrabold';
+        badge = '풀';
+      } else if (d.mode === 'short' || d.mode === 'review') {
+        cls = 'bg-sky-300 text-slate-950 border-sky-200 font-extrabold';
+        badge = d.mode === 'short' ? '숏' : '복';
+      }
+      const todayRing = d.isToday ? 'ring-2 ring-amber-300' : '';
+      return `
+        <div title="${escapeHtml(d.date)} (${d.mode || '미진행'})"
+          class="w-9 h-9 rounded-xl border ${cls} ${todayRing} flex flex-col items-center justify-center text-[11px] leading-none">
+          <span>${d.label}</span>
+          ${badge ? `<span class="text-[9px] mt-0.5">${badge}</span>` : ''}
+        </div>
+      `;
+    })
+    .join('');
+}
+
+function renderGrowthTimeCapsule() {
+  const history = getMonologueHistory();
+  const chartBox = document.getElementById('growth-chart-container');
+  const baBox = document.getElementById('before-after-container');
+  const listBox = document.getElementById('growth-timeline-list');
+
+  if (!history.length) {
+    chartBox.innerHTML = `
+      <div class="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center space-y-2">
+        <p class="text-sm font-bold text-slate-700">아직 60초 원테이크 모놀로그 기록이 없습니다.</p>
+        <p class="text-xs text-slate-500">일별 학습 페이지의 <strong>Step 4 → ⏱️ 60초 원테이크 (OPIc)</strong>에서 AI 채점을 받으면, 발화량과 예상 OPIc 등급 성장 그래프가 여기에 자동으로 그려집니다!</p>
+      </div>
+    `;
+    baBox.innerHTML = '';
+    listBox.innerHTML = '';
+    return;
+  }
+
+  // Render inline responsive SVG Bar + Level Growth Chart
+  const levelScore = { IL: 1, IM1: 2, IM2: 3, IM3: 4, IH: 5, AL: 6 };
+  const recent = history.slice(-12);
+  const maxWords = Math.max(100, ...recent.map((r) => r.wordCount || 0));
+  const chartW = 680;
+  const chartH = 210;
+  const padX = 42;
+  const padY = 26;
+  const plotW = chartW - padX * 2;
+  const plotH = chartH - padY * 2;
+  const stepX = recent.length > 1 ? plotW / (recent.length - 1) : plotW / 2;
+
+  const bars = recent
+    .map((r, i) => {
+      const x = recent.length > 1 ? padX + i * stepX : padX + plotW / 2;
+      const barH = Math.max(8, ((r.wordCount || 0) / maxWords) * (plotH - 16));
+      const y = padY + plotH - barH;
+      const label = `W${r.week}D${r.day}`;
+      return `
+        <g>
+          <rect x="${x - 14}" y="${y}" width="28" height="${barH}" rx="6" fill="#c7d2fe" />
+          <text x="${x}" y="${y - 5}" text-anchor="middle" font-size="10" font-weight="700" fill="#4338ca">${r.wordCount}w</text>
+          <text x="${x}" y="${chartH - 6}" text-anchor="middle" font-size="10" font-weight="600" fill="#64748b">${escapeHtml(label)}</text>
+        </g>
+      `;
+    })
+    .join('');
+
+  const points = recent
+    .map((r, i) => {
+      const x = recent.length > 1 ? padX + i * stepX : padX + plotW / 2;
+      const sc = levelScore[r.level] || 2;
+      const y = padY + plotH - ((sc - 1) / 5) * (plotH - 18) - 10;
+      return { x, y, level: r.level };
+    });
+
+  const polyline = points.length > 1
+    ? `<polyline fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${points.map((p) => `${p.x},${p.y}`).join(' ')}" />`
+    : '';
+
+  const levelDots = points
+    .map(
+      (p) => `
+      <g>
+        <circle cx="${p.x}" cy="${p.y}" r="5.5" fill="#10b981" stroke="#ffffff" stroke-width="2" />
+        <rect x="${p.x - 16}" y="${p.y - 24}" width="32" height="16" rx="6" fill="#065f46" />
+        <text x="${p.x}" y="${p.y - 13}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">${escapeHtml(p.level)}</text>
+      </g>
+    `
+    )
+    .join('');
+
+  chartBox.innerHTML = `
+    <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+        <span class="text-slate-700">최근 ${recent.length}회 발화량(막대) &amp; 예상 OPIc 등급(초록 선) 추이</span>
+        <div class="flex items-center gap-3 text-[11px]">
+          <span class="inline-flex items-center gap-1 text-indigo-700"><span class="w-2.5 h-2.5 rounded bg-indigo-300 inline-block"></span>60초 단어 수</span>
+          <span class="inline-flex items-center gap-1 text-emerald-700"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span>예상 등급</span>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <svg viewBox="0 0 ${chartW} ${chartH}" class="w-full min-w-[460px] h-52">
+          <line x1="${padX}" y1="${padY + plotH}" x2="${chartW - padX}" y2="${padY + plotH}" stroke="#cbd5e1" stroke-width="1" />
+          ${bars}
+          ${polyline}
+          ${levelDots}
+        </svg>
+      </div>
+    </div>
+  `;
+
+  // Before vs After Side-by-Side Comparison
+  const first = history[0];
+  const latest = history[history.length - 1];
+  const wordDiff = (latest.wordCount || 0) - (first.wordCount || 0);
+  const diffBadge =
+    history.length > 1
+      ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${
+          wordDiff >= 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-700'
+        }">${wordDiff >= 0 ? `+${wordDiff}` : wordDiff} words 변화</span>`
+      : '';
+
+  baBox.innerHTML = `
+    <div class="space-y-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-sm font-extrabold text-slate-900">⏳ Before &amp; After 타임캡슐 비교</h3>
+        ${diffBadge}
+      </div>
+      <div class="grid md:grid-cols-2 gap-3.5">
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-200 text-slate-700">BEFORE · 첫 기록</span>
+            <span class="text-xs font-bold text-slate-500">${first.week}주차 ${first.day}일차 (${escapeHtml(first.date)})</span>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-extrabold">
+            <span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800">등급 ${escapeHtml(first.level)}</span>
+            <span class="text-slate-600">${first.wordCount} words · ${first.wpm} WPM</span>
+          </div>
+          <p class="text-xs text-slate-700 leading-relaxed line-clamp-4">"${escapeHtml(first.transcript)}"</p>
+        </div>
+
+        <div class="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-600 text-white">AFTER · 최근 기록</span>
+            <span class="text-xs font-bold text-emerald-800">${latest.week}주차 ${latest.day}일차 (${escapeHtml(latest.date)})</span>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-extrabold">
+            <span class="px-2 py-0.5 rounded-md bg-emerald-600 text-white">등급 ${escapeHtml(latest.level)}</span>
+            <span class="text-emerald-900">${latest.wordCount} words · ${latest.wpm} WPM</span>
+          </div>
+          <p class="text-xs text-emerald-950 leading-relaxed line-clamp-4">"${escapeHtml(latest.transcript)}"</p>
+        </div>
+      </div>
+    </div>
+  `;
+
+  // Full history list (newest first)
+  listBox.innerHTML = [...history]
+    .reverse()
+    .map(
+      (h) => `
+      <details class="rounded-xl border border-slate-200 bg-white p-3.5 text-xs">
+        <summary class="cursor-pointer flex flex-wrap items-center justify-between gap-2 font-bold text-slate-800 select-none">
+          <span>${h.week}주차 ${h.day}일차 (${escapeHtml(h.date)}) · <strong class="text-emerald-700">${escapeHtml(h.level)}</strong> · ${h.wordCount} words (${h.wpm} WPM)</span>
+          <span class="text-indigo-600">원문 보기 ▾</span>
+        </summary>
+        <div class="mt-2.5 pt-2.5 border-t border-slate-100 space-y-1.5 text-slate-700">
+          <p class="text-[11px] font-bold text-slate-500">Q: ${escapeHtml(h.question)}</p>
+          <p class="text-xs leading-relaxed">${escapeHtml(h.transcript)}</p>
+        </div>
+      </details>
+    `
+    )
+    .join('');
 }
 
 function renderRoadmap() {
@@ -436,6 +633,8 @@ function nextQuizCard(correct) {
   if (correct) quizState.score++;
   if (quizState.index + 1 >= quizItems.length) {
     quizState.finished = true;
+    recordStudyActivity('review');
+    renderWeeklyRhythm();
   } else {
     quizState.index++;
     quizState.revealed = false;

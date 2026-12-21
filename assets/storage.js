@@ -1,12 +1,14 @@
 /**
  * LocalStorage Manager for English-Speaking-study-app
- * All personal API keys, answers, SRS review states, IH sentence bank, and logs stay strictly in the user's browser.
+ * All personal API keys, GitHub sync tokens, answers, SRS, IH sentence bank, activity, and logs stay strictly in the user's browser.
  */
 const STORAGE_KEYS = {
   SETTINGS: 'esp_settings_v1',
   PROGRESS: 'esp_progress_v1',
   SRS: 'esp_srs_v1',
-  BANK: 'esp_bank_v1'
+  BANK: 'esp_bank_v1',
+  ACTIVITY: 'esp_activity_v1',
+  MONO_HISTORY: 'esp_mono_history_v1'
 };
 
 export const DEFAULT_SETTINGS = {
@@ -19,8 +21,18 @@ export const DEFAULT_SETTINGS = {
   geminiTtsVoice: 'Aoede',
   ttsSpeed: 1.0,
   studyMode: 'full', // 'full' (60m) | 'short' (30m: Step 1 & 3)
-  drillLevel: 1 // 1: Korean Guide | 2: Situation Cues | 3: Audio Q&A
+  drillLevel: 1, // 1: Korean Guide | 2: Situation Cues | 3: Audio Q&A
+  githubToken: '',
+  syncGistId: '',
+  autoCloudSync: false,
+  lastSyncedAt: ''
 };
+
+export function localTodayISO() {
+  const d = new Date();
+  const offset = d.getTimezoneOffset() * 60000;
+  return new Date(d.getTime() - offset).toISOString().slice(0, 10);
+}
 
 export function getSettings() {
   try {
@@ -103,6 +115,142 @@ export function saveLessonProgress(lessonId, updater) {
 }
 
 /* ========================================================================
+ * Daily Activity & Weekly Rhythm Tracker (Full / Short / Review)
+ * ======================================================================== */
+export function getAllActivity() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.ACTIVITY);
+    if (!raw) return {};
+    return JSON.parse(raw);
+  } catch {
+    return {};
+  }
+}
+
+const MODE_RANK = { review: 1, short: 2, full: 3 };
+
+export function recordStudyActivity(mode = 'short', dateStr = localTodayISO()) {
+  const all = getAllActivity();
+  const cur = all[dateStr] || { mode: 'review', sessions: 0 };
+  const bestMode = (MODE_RANK[mode] || 1) >= (MODE_RANK[cur.mode] || 0) ? mode : cur.mode;
+  all[dateStr] = {
+    mode: bestMode,
+    sessions: (cur.sessions || 0) + 1,
+    updatedAt: new Date().toISOString()
+  };
+  localStorage.setItem(STORAGE_KEYS.ACTIVITY, JSON.stringify(all));
+  return all;
+}
+
+export function computeStreakAndWeeklyRhythm() {
+  const all = getAllActivity();
+  const today = new Date();
+  const fmt = (d) => {
+    const offset = d.getTimezoneOffset() * 60000;
+    return new Date(d.getTime() - offset).toISOString().slice(0, 10);
+  };
+
+  // Current streak (counts today or yesterday as active anchor)
+  let streak = 0;
+  const cursor = new Date(today);
+  if (!all[fmt(cursor)]) {
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  while (all[fmt(cursor)]) {
+    streak++;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+
+  // Current week Mon -> Sun
+  const dayOfWeek = today.getDay(); // 0=Sun, 1=Mon...
+  const diffToMon = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+  const monday = new Date(today);
+  monday.setDate(today.getDate() + diffToMon);
+
+  const dayLabels = ['월', '화', '수', '목', '금', '토', '일'];
+  const weekDays = [];
+  let fullCount = 0;
+  let lightCount = 0;
+
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(monday);
+    d.setDate(monday.getDate() + i);
+    const iso = fmt(d);
+    const entry = all[iso] || null;
+    if (entry) {
+      if (entry.mode === 'full') fullCount++;
+      else lightCount++;
+    }
+    weekDays.push({
+      label: dayLabels[i],
+      date: iso,
+      isToday: iso === fmt(today),
+      mode: entry?.mode || null
+    });
+  }
+
+  return {
+    streak,
+    weekDays,
+    fullCount,
+    lightCount,
+    totalActiveDays: fullCount + lightCount
+  };
+}
+
+/* ========================================================================
+ * Before & After Monologue Growth Timeline
+ * ======================================================================== */
+export function getMonologueHistory() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.MONO_HISTORY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+export function extractEstimatedOpicLevel(feedbackText) {
+  const txt = String(feedbackText || '');
+  const match = txt.match(/\b(AL|IH|IM3|IM2|IM1|IL)\b/);
+  return match ? match[1] : 'IM2';
+}
+
+export function recordMonologueSnapshot({
+  lessonId,
+  week,
+  day,
+  question,
+  transcript,
+  durationSec,
+  wordCount,
+  feedback
+}) {
+  const list = getMonologueHistory();
+  const level = extractEstimatedOpicLevel(feedback);
+  const wpm = durationSec > 0 ? Math.round((wordCount / durationSec) * 60) : 0;
+  const entry = {
+    id: `mh_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+    lessonId,
+    week,
+    day,
+    date: localTodayISO(),
+    question,
+    transcript,
+    durationSec,
+    wordCount,
+    wpm,
+    level,
+    createdAt: new Date().toISOString()
+  };
+  const next = [...list, entry].slice(-50);
+  localStorage.setItem(STORAGE_KEYS.MONO_HISTORY, JSON.stringify(next));
+  return entry;
+}
+
+/* ========================================================================
  * Spaced Repetition System (SRS) — 1d -> 3d -> 7d -> 14d -> 30d
  * ======================================================================== */
 const SRS_INTERVAL_DAYS = [1, 3, 7, 14, 30];
@@ -144,7 +292,6 @@ export function recordSrsResult(item, isCorrect) {
     existing.hits = (existing.hits || 0) + 1;
   } else {
     nextStage = 0;
-    // Due right away / tomorrow morning so tricky expressions come back fast
     intervalDays = 0;
     existing.misses = (existing.misses || 0) + 1;
   }
@@ -168,7 +315,6 @@ export function getDueSrsItems(limit = 5) {
     if (!it.nextReviewAt) return true;
     return new Date(it.nextReviewAt).getTime() <= nowMs;
   });
-  // Prioritize most-missed & earliest due items
   due.sort((a, b) => (b.misses || 0) - (a.misses || 0) || new Date(a.nextReviewAt) - new Date(b.nextReviewAt));
   return due.slice(0, limit);
 }
@@ -214,15 +360,15 @@ export function removeSentenceFromBank(id) {
 }
 
 /* ========================================================================
- * Backup / Restore & Markdown Export
+ * Backup / Restore (JSON & Cloud Sync Payload)
  * ======================================================================== */
-export function exportAllDataAsJSON() {
+export function buildSyncPayloadObject() {
   const s = getSettings();
-  const payload = {
+  return {
     exportedAt: new Date().toISOString(),
     app: 'English-Speaking-study-app',
-    version: 2,
-    // Intentionally excludes apiKey for safe backup/sharing
+    version: 3,
+    // Intentionally excludes apiKey and githubToken for security
     preferences: {
       model: s.model,
       liveVoice: s.liveVoice,
@@ -233,23 +379,44 @@ export function exportAllDataAsJSON() {
     },
     progress: getAllProgress(),
     srs: getAllSrsItems(),
-    sentenceBank: getSentenceBank()
+    sentenceBank: getSentenceBank(),
+    activity: getAllActivity(),
+    monologueHistory: getMonologueHistory()
   };
-  return JSON.stringify(payload, null, 2);
 }
 
-export function importProgressFromJSON(jsonText) {
-  const parsed = JSON.parse(jsonText);
+export function exportAllDataAsJSON() {
+  return JSON.stringify(buildSyncPayloadObject(), null, 2);
+}
+
+export function mergeSyncPayload(parsed) {
   if (!parsed || typeof parsed !== 'object' || !parsed.progress || typeof parsed.progress !== 'object') {
-    throw new Error('올바른 학습 백업 JSON 파일이 아닙니다.');
+    throw new Error('올바른 학습 백업 JSON 형식이 아닙니다.');
   }
-  const merged = { ...getAllProgress(), ...parsed.progress };
-  localStorage.setItem(STORAGE_KEYS.PROGRESS, JSON.stringify(merged));
+
+  // Merge progress by keeping whichever lesson record was updated more recently
+  const localProg = getAllProgress();
+  const mergedProg = { ...localProg };
+  for (const [lid, remoteRec] of Object.entries(parsed.progress)) {
+    const localRec = localProg[lid];
+    if (!localRec || (remoteRec?.updatedAt && (!localRec.updatedAt || remoteRec.updatedAt > localRec.updatedAt))) {
+      mergedProg[lid] = remoteRec;
+    }
+  }
+  localStorage.setItem(STORAGE_KEYS.PROGRESS, JSON.stringify(mergedProg));
 
   if (parsed.srs && typeof parsed.srs === 'object') {
-    const mergedSrs = { ...getAllSrsItems(), ...parsed.srs };
+    const localSrs = getAllSrsItems();
+    const mergedSrs = { ...localSrs };
+    for (const [k, rItem] of Object.entries(parsed.srs)) {
+      const lItem = localSrs[k];
+      if (!lItem || (rItem?.lastReviewedAt && (!lItem.lastReviewedAt || rItem.lastReviewedAt > lItem.lastReviewedAt))) {
+        mergedSrs[k] = rItem;
+      }
+    }
     localStorage.setItem(STORAGE_KEYS.SRS, JSON.stringify(mergedSrs));
   }
+
   if (Array.isArray(parsed.sentenceBank)) {
     const existing = getSentenceBank();
     const seen = new Set(existing.map((e) => e.text.toLowerCase()));
@@ -262,7 +429,39 @@ export function importProgressFromJSON(jsonText) {
     }
     localStorage.setItem(STORAGE_KEYS.BANK, JSON.stringify(combined));
   }
-  return merged;
+
+  if (parsed.activity && typeof parsed.activity === 'object') {
+    const localAct = getAllActivity();
+    const mergedAct = { ...localAct };
+    for (const [dateStr, rAct] of Object.entries(parsed.activity)) {
+      const lAct = localAct[dateStr];
+      if (!lAct || (MODE_RANK[rAct?.mode] || 0) > (MODE_RANK[lAct?.mode] || 0)) {
+        mergedAct[dateStr] = rAct;
+      }
+    }
+    localStorage.setItem(STORAGE_KEYS.ACTIVITY, JSON.stringify(mergedAct));
+  }
+
+  if (Array.isArray(parsed.monologueHistory)) {
+    const localMh = getMonologueHistory();
+    const seenIds = new Set(localMh.map((m) => m.id));
+    const combined = [...localMh];
+    for (const item of parsed.monologueHistory) {
+      if (item?.id && !seenIds.has(item.id)) {
+        combined.push(item);
+        seenIds.add(item.id);
+      }
+    }
+    combined.sort((a, b) => (a.createdAt || '').localeCompare(b.createdAt || ''));
+    localStorage.setItem(STORAGE_KEYS.MONO_HISTORY, JSON.stringify(combined.slice(-50)));
+  }
+
+  return mergedProg;
+}
+
+export function importProgressFromJSON(jsonText) {
+  const parsed = JSON.parse(jsonText);
+  return mergeSyncPayload(parsed);
 }
 
 export function buildLessonMarkdownLog(lesson, progress) {

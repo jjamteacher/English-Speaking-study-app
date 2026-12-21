@@ -6,8 +6,11 @@ import {
   buildLessonMarkdownLog,
   getDueSrsItems,
   recordSrsResult,
-  addSentenceToBank
+  addSentenceToBank,
+  recordStudyActivity,
+  recordMonologueSnapshot
 } from './storage.js';
+import { tryAutoCloudSync } from './cloud-sync.js';
 import {
   callGemini,
   gradeSingleDrill,
@@ -1834,6 +1837,18 @@ function bindMonologueControls() {
           feedback: res.text
         }
       }));
+      recordMonologueSnapshot({
+        lessonId: lesson.id,
+        week: lesson.week,
+        day: lesson.day,
+        question: qSelect.value,
+        transcript,
+        durationSec: elapsed,
+        wordCount: words,
+        feedback: res.text
+      });
+      recordStudyActivity('full');
+      tryAutoCloudSync();
     } catch (err) {
       fbContent.innerHTML = `<p class="text-sm font-bold text-rose-700">✕ ${escapeHtml(err.message)}</p>`;
     } finally {
@@ -2028,7 +2043,11 @@ function bindWrapupControls() {
       completedAt: !cur.completed ? new Date().toISOString() : null
     }));
     updateCompleteBtnUI();
-    showToast(progress.completed ? '🎉 오늘 세션 학습 완료! 대시보드 진도에 반영되었습니다.' : '완료 표시가 해제되었습니다.');
+    if (progress.completed) {
+      recordStudyActivity(getSettings().studyMode === 'short' ? 'short' : 'full');
+      tryAutoCloudSync();
+    }
+    showToast(progress.completed ? '🎉 오늘 세션 학습 완료! 대시보드 진도·주간 리듬에 반영되었습니다.' : '완료 표시가 해제되었습니다.');
   });
 
   document.getElementById('copy-md-log-btn').addEventListener('click', () => {

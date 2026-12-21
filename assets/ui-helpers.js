@@ -1,5 +1,6 @@
 import { getSettings, saveSettings } from './storage.js';
 import { testGeminiConnection, synthesizeGeminiSpeech } from './gemini.js';
+import { pushCloudSync, pullCloudSync } from './cloud-sync.js';
 
 export function escapeHtml(str) {
   return String(str ?? '')
@@ -462,6 +463,47 @@ export function mountSettingsModal(onSaved = () => {}) {
           </div>
         </div>
 
+        <!-- PC <-> Mobile Cloud Sync (GitHub Secret Gist) -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xs font-extrabold text-slate-800">☁️ PC ↔ 모바일 클라우드 동기화 (GitHub 비공개 Gist)</h3>
+              <p class="text-[11px] text-slate-500">GitHub 토큰(<code>gist</code> 권한)을 입력하면 PC·스마트폰 간 학습 진도·SRS·문장 뱅크가 자동 동기화됩니다.</p>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1" for="setting-gh-token">GitHub Token (gist 권한)</label>
+              <input id="setting-gh-token" type="password" autocomplete="off" placeholder="ghp_... 또는 github_pat_..."
+                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1" for="setting-gist-id">동기화 Gist ID (비워두면 자동 검색/생성)</label>
+              <input id="setting-gist-id" type="text" autocomplete="off" placeholder="자동 생성됨"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer">
+              <input id="setting-auto-sync" type="checkbox" class="rounded text-indigo-600" />
+              세션 완료/채점 시 자동 백업
+            </label>
+            <div class="flex items-center gap-1.5">
+              <button id="cloud-push-btn" type="button"
+                class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-bold transition">
+                ☁️ 업로드
+              </button>
+              <button id="cloud-pull-btn" type="button"
+                class="px-3 py-1.5 rounded-xl bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-bold transition">
+                ⬇️ 불러오기
+              </button>
+            </div>
+          </div>
+          <p id="cloud-sync-status" class="text-[11px] text-slate-500"></p>
+        </div>
+
         <div id="settings-test-result" class="hidden rounded-xl px-3.5 py-2.5 text-xs font-semibold"></div>
       </div>
 
@@ -492,9 +534,52 @@ export function mountSettingsModal(onSaved = () => {}) {
   const ttsAccentSelect = modal.querySelector('#setting-tts-accent');
   const geminiTtsVoiceSelect = modal.querySelector('#setting-gemini-tts-voice');
   const browserVoiceSelect = modal.querySelector('#setting-browser-voice');
+  const ghTokenInput = modal.querySelector('#setting-gh-token');
+  const gistIdInput = modal.querySelector('#setting-gist-id');
+  const autoSyncCb = modal.querySelector('#setting-auto-sync');
+  const syncStatusEl = modal.querySelector('#cloud-sync-status');
   const testRes = modal.querySelector('#settings-test-result');
 
   populateBrowserVoiceDropdown();
+
+  modal.querySelector('#cloud-push-btn').addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    btn.disabled = true;
+    btn.textContent = '⏳ 업로드 중...';
+    try {
+      const res = await pushCloudSync({ token: ghTokenInput.value.trim(), gistId: gistIdInput.value.trim() });
+      gistIdInput.value = res.gistId;
+      syncStatusEl.textContent = `✓ 클라우드 업로드 완료 (${new Date(res.syncedAt).toLocaleString('ko-KR')})`;
+      showToast('☁️ 비공개 GitHub Gist에 학습 기록이 백업되었습니다!');
+      onSaved(getSettings());
+    } catch (err) {
+      syncStatusEl.textContent = `✕ ${err.message}`;
+      showToast(err.message, true);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '☁️ 업로드';
+    }
+  });
+
+  modal.querySelector('#cloud-pull-btn').addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    btn.disabled = true;
+    btn.textContent = '⏳ 불러오는 중...';
+    try {
+      const res = await pullCloudSync({ token: ghTokenInput.value.trim(), gistId: gistIdInput.value.trim() });
+      gistIdInput.value = res.gistId;
+      syncStatusEl.textContent = `✓ 클라우드 불러오기 완료 (${new Date(res.syncedAt).toLocaleString('ko-KR')})`;
+      showToast('⬇️ 클라우드 학습 기록을 병합했습니다! 화면을 갱신합니다.');
+      onSaved(getSettings());
+      setTimeout(() => window.location.reload(), 650);
+    } catch (err) {
+      syncStatusEl.textContent = `✕ ${err.message}`;
+      showToast(err.message, true);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '⬇️ 불러오기';
+    }
+  });
 
   modal.querySelector('#preview-tts-btn').addEventListener('click', (e) => {
     speakText("To be honest, I've never tried out that cafe, but it sounds totally worth it!", {
@@ -562,9 +647,12 @@ export function mountSettingsModal(onSaved = () => {}) {
       ttsEngine: ttsEngineSelect.value,
       ttsAccent: ttsAccentSelect.value,
       geminiTtsVoice: geminiTtsVoiceSelect.value,
-      ttsVoiceName: browserVoiceSelect.value
+      ttsVoiceName: browserVoiceSelect.value,
+      githubToken: ghTokenInput.value.trim(),
+      syncGistId: gistIdInput.value.trim(),
+      autoCloudSync: autoSyncCb.checked
     });
-    showToast('AI 및 목소리 설정이 브라우저에 저장되었습니다.');
+    showToast('AI·목소리·동기화 설정이 브라우저에 저장되었습니다.');
     onSaved(updated);
     closeModal();
   });
@@ -582,6 +670,12 @@ export function openSettingsModal() {
   modal.querySelector('#setting-tts-accent').value = s.ttsAccent || 'en-US';
   modal.querySelector('#setting-gemini-tts-voice').value = s.geminiTtsVoice || 'Aoede';
   modal.querySelector('#setting-browser-voice').value = s.ttsVoiceName || '';
+  modal.querySelector('#setting-gh-token').value = s.githubToken || '';
+  modal.querySelector('#setting-gist-id').value = s.syncGistId || '';
+  modal.querySelector('#setting-auto-sync').checked = Boolean(s.autoCloudSync);
+  modal.querySelector('#cloud-sync-status').textContent = s.lastSyncedAt
+    ? `마지막 동기화: ${new Date(s.lastSyncedAt).toLocaleString('ko-KR')}`
+    : '토큰 발급: github.com/settings/tokens (gist 체크)';
   modal.querySelector('#settings-test-result').classList.add('hidden');
   modal.classList.remove('hidden');
 }

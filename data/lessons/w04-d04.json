@@ -1,0 +1,194 @@
+{
+  "id": "w04-d04",
+  "week": 4,
+  "day": 4,
+  "date": "2027-01-14",
+  "phase": 1,
+  "correctionStyle": "balanced",
+  "topic": "여행·쇼핑 조언 & 추천 주고받기",
+  "grammarTitle": "조언 조동사 (should / ought to / had better) - 추천의 강도 조절",
+  "summary": "친구가 여행지나 쇼핑 고민을 물을 때 부드러운 추천(should)부터 강력한 경고('안 가면/안 하면 후회해': had better)까지 강도를 조절해 조언하는 연습입니다.",
+  "expressions": [
+    {
+      "id": 1,
+      "badge": "표현 1",
+      "isFiller": false,
+      "expression": "steer clear of",
+      "speakExpr": "steer clear of",
+      "meaning": "(안 좋은 장소·바가지 가게·인파 등을) 피하다, 멀리하다",
+      "example": "You should steer clear of tourist traps near the main square.",
+      "exampleKo": "메인 광장 근처의 관광객 바가지 식당은 피하는 게 좋아.",
+      "keywords": ["steer clear of", "steered clear of"]
+    },
+    {
+      "id": 2,
+      "badge": "표현 2",
+      "isFiller": false,
+      "expression": "keep in mind",
+      "speakExpr": "keep in mind",
+      "meaning": "(조언·주의사항을) 명심하다, 염두에 두다",
+      "example": "You should keep in mind that many local shops close early on Sundays.",
+      "exampleKo": "일요일엔 동네 가게들이 일찍 문 닫는다는 걸 염두에 두는 게 좋아.",
+      "keywords": ["keep in mind", "kept in mind"]
+    },
+    {
+      "id": 3,
+      "badge": "표현 3",
+      "isFiller": false,
+      "expression": "check out",
+      "speakExpr": "check out",
+      "meaning": "(좋은 장소·가게·전시 등을) 한번 가보다, 구경해 보다",
+      "example": "You definitely ought to check out the night market while you're there.",
+      "exampleKo": "거기 있는 동안 야시장은 꼭 한번 가봐야 해.",
+      "keywords": ["check out", "checked out", "checking out"]
+    },
+    {
+      "id": 4,
+      "badge": "표현 4",
+      "isFiller": false,
+      "expression": "narrow down",
+      "speakExpr": "narrow down",
+      "meaning": "(후보·선택지를) 좁히다, 추려내다",
+      "example": "We should narrow down our hotel choices to two or three.",
+      "exampleKo": "우리 호텔 후보를 두세 개로 추려내는 게 좋겠어.",
+      "keywords": ["narrow down", "narrowed down", "narrowing down"]
+    },
+    {
+      "id": 5,
+      "badge": "필러 (시간 벌기)",
+      "isFiller": true,
+      "expression": "Personally,",
+      "speakExpr": "Personally",
+      "meaning": "개인적으로는 (강요하지 않고 내 취향 기반 조언을 건넬 때)",
+      "example": "Personally, I'd check out the smaller local cafes instead of chains.",
+      "exampleKo": "개인적으로는 프랜차이즈 대신 작은 동네 카페들을 가볼 것 같아.",
+      "keywords": ["personally"]
+    }
+  ],
+  "grammar": {
+    "comparisons": [
+      {
+        "tag": "부드러운 추천 (should / could)",
+        "highlight": false,
+        "phrase": "You should check out that market.",
+        "speakText": "You should definitely check out that market.",
+        "explanation": "“거기 가보면 좋을 거야”처럼 가장 무난하고 친절한 추천입니다."
+      },
+      {
+        "tag": "안 하면 손해/경고 (had better) ✅",
+        "highlight": true,
+        "phrase": "You'd better book early, or it'll be sold out!",
+        "speakText": "You had better book early, or it will be sold out.",
+        "explanation": "<strong>You'd better + 동사원형</strong>은 “~하는 게 좋을걸(안 하면 낭패 볼 거야)”라는 실질적 경고·강한 조언입니다! (※ 윗사람에겐 조심, 친구에겐 딱!)"
+      }
+    ],
+    "formulas": [
+      {
+        "type": "강력 추천",
+        "color": "emerald",
+        "formula": "You should definitely check out [장소/메뉴].",
+        "meaning": "[장소/메뉴]는 진짜 꼭 한번 가봐야 해.",
+        "example": "You should definitely check out the rooftop view at sunset."
+      },
+      {
+        "type": "주의/경고",
+        "color": "rose",
+        "formula": "You'd better [동사], or [안 좋은 결과].",
+        "meaning": "~하는 게 좋을걸, 안 그러면 [결과] 될 거야.",
+        "example": "You'd better wear comfy shoes, or your feet will hurt."
+      },
+      {
+        "type": "꿀팁 전달",
+        "color": "indigo",
+        "formula": "One thing you should keep in mind is that ...",
+        "meaning": "한 가지 염두에 둬야 할 건 ~라는 거야.",
+        "example": "One thing you should keep in mind is that it gets windy by the beach."
+      }
+    ],
+    "proTip": "IH 탈출 포인트: 친구나 외국인 여행객에게 서울·한국 추천할 때 <strong>'Personally, you should check out ~, and steer clear of ~'</strong> 구성을 쓰면 논리적이고 생생한 IH 답변이 됩니다!"
+  },
+  "drills": [
+    {
+      "id": 1,
+      "prompt": "교토에 가면 작은 골목에 숨어 있는 찻집을 꼭 한번 가봐야 해.",
+      "hint": "should definitely check out the tea houses tucked away in small alleys",
+      "modelAnswer": "When you go to Kyoto, you should definitely check out the tea houses tucked away in small alleys.",
+      "altAnswer": "If you visit Kyoto, you ought to check out the hidden tea shops."
+    },
+    {
+      "id": 2,
+      "prompt": "미리 예약하는 게 좋을걸, 안 그러면 자리 다 찰 거야!",
+      "hint": "You'd better book in advance, or it'll be booked up",
+      "modelAnswer": "You'd better book in advance, or it'll be completely booked up!",
+      "altAnswer": "You had better make a reservation early, or all the seats will be gone."
+    },
+    {
+      "id": 3,
+      "prompt": "주말 오후에는 너무 붐비니까 그 쇼핑몰은 피하는 게 좋아.",
+      "hint": "should steer clear of that mall on weekend afternoons",
+      "modelAnswer": "You should steer clear of that mall on weekend afternoons because it gets way too crowded.",
+      "altAnswer": "You'd better steer clear of that shopping mall on weekends."
+    },
+    {
+      "id": 4,
+      "prompt": "한 가지 염두에 둬야 할 건, 그 동네는 주차가 정말 어렵다는 거야.",
+      "hint": "One thing you should keep in mind is that parking is tough",
+      "modelAnswer": "One thing you should keep in mind is that parking is really tough in that neighborhood.",
+      "altAnswer": "You should keep in mind that it's super hard to park around there."
+    },
+    {
+      "id": 5,
+      "prompt": "식당 후보가 너무 많으니까 세 군데로 먼저 추려내는 게 좋겠어.",
+      "hint": "too many restaurant options, should narrow them down to three",
+      "modelAnswer": "We have too many restaurant options, so we should narrow them down to three.",
+      "altAnswer": "Let's narrow down our list of restaurants to just three places."
+    },
+    {
+      "id": 6,
+      "prompt": "개인적으로는 비싼 면세점보다 동네 편집숍을 구경해 보는 걸 추천해.",
+      "hint": "Personally, I'd recommend checking out local boutiques over duty-free shops",
+      "modelAnswer": "Personally, I'd recommend checking out local boutiques rather than pricey duty-free shops.",
+      "altAnswer": "Personally, you should check out small local shops instead of big malls."
+    },
+    {
+      "id": 7,
+      "prompt": "편한 운동화 신는 게 좋을걸, 안 그러면 하루 종일 걸어서 발 아플 거야.",
+      "hint": "You'd better wear comfortable sneakers, or your feet will hurt",
+      "modelAnswer": "You'd better wear comfortable sneakers, or your feet will hurt from walking all day.",
+      "altAnswer": "You had better put on comfy shoes, or you'll get tired walking all day."
+    },
+    {
+      "id": 8,
+      "prompt": "관광지 한복판에 있는 바가지 식당들은 피하는 게 좋아.",
+      "hint": "should steer clear of overpriced restaurants right in the tourist zone",
+      "modelAnswer": "You should steer clear of overpriced tourist traps right in the center.",
+      "altAnswer": "You ought to steer clear of restaurants in the middle of the tourist area."
+    },
+    {
+      "id": 9,
+      "prompt": "위스키 입문자라면 부드러운 것부터 두세 개로 후보를 좁혀보는 게 좋아.",
+      "hint": "narrow down your options to two or three smooth whiskeys",
+      "modelAnswer": "If you're new to whiskey, you should narrow down your choices to two or three smooth ones.",
+      "altAnswer": "You should narrow it down to a couple of smooth bottles first."
+    },
+    {
+      "id": 10,
+      "prompt": "개인적으로는 여행 갈 때 현금을 조금 챙겨가는 걸 염두에 둬야 한다고 생각해.",
+      "hint": "Personally, should keep in mind to bring a little cash when traveling",
+      "modelAnswer": "Personally, I think you should keep in mind to carry a little cash when traveling.",
+      "altAnswer": "Personally, you'd better keep some cash on hand while traveling."
+    }
+  ],
+  "freeTalk": {
+    "scenario": "외국인 친구가 처음으로 한국(또는 네가 잘 아는 여행지)에 놀러 오기 전, 어디를 가보고 무엇을 피해야 할지 조언을 구하는 상황입니다.",
+    "goal": "should / ought to / had better로 추천 강도를 조절하고, 오늘 표현 5개(steer clear of, keep in mind, check out, narrow down, Personally)를 대화에 써보세요!",
+    "starterQuestion": "I'm planning a short trip to your city soon, and there are so many places online! How should I narrow down my list—what should I definitely check out?",
+    "followUpQuestions": [
+      "Is there any crowded tourist spot or overpriced area I should steer clear of?",
+      "What's one practical tip I should keep in mind about food, weather, or transportation?",
+      "Personally, what's a hidden gem cafe or restaurant I'd better not miss?",
+      "If I want to buy a nice souvenir or gift, where should I check out?",
+      "How do you usually narrow down your choices when shopping for something expensive?"
+    ]
+  }
+}

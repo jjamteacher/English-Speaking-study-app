@@ -1,0 +1,194 @@
+{
+  "id": "w04-d03",
+  "week": 4,
+  "day": 3,
+  "date": "2027-01-13",
+  "phase": 1,
+  "correctionStyle": "balanced",
+  "topic": "날씨·교통·맛집 줄 서기 추측하기",
+  "grammarTitle": "추측 조동사 (must be / might be / can't be) - 확신도 온도 조절",
+  "summary": "확신 95%(must be), 50%(might/could be), 절대 아님(can't be)의 온도 차이를 익혀 일상 속 상황을 원어민처럼 추측하고 짐작해 봅니다.",
+  "expressions": [
+    {
+      "id": 1,
+      "badge": "표현 1",
+      "isFiller": false,
+      "expression": "bound to",
+      "speakExpr": "bound to happen",
+      "meaning": "틀림없이 ~할 것이다, 분명히 ~하게 되어 있다",
+      "example": "On a sunny Saturday, that cafe is bound to be crowded.",
+      "exampleKo": "화창한 토요일엔 그 카페가 분명히 사람 많을 거야.",
+      "keywords": ["bound to"]
+    },
+    {
+      "id": 2,
+      "badge": "표현 2",
+      "isFiller": false,
+      "expression": "chances are",
+      "speakExpr": "Chances are",
+      "meaning": "십중팔구 ~일 거야, 아마 ~할 가능성이 높아",
+      "example": "Chances are it'll rain later, so you should grab an umbrella.",
+      "exampleKo": "십중팔구 이따 비 올 것 같으니까 우산 챙기는 게 좋겠어.",
+      "keywords": ["chances are"]
+    },
+    {
+      "id": 3,
+      "badge": "표현 3",
+      "isFiller": false,
+      "expression": "hard to tell",
+      "speakExpr": "hard to tell",
+      "meaning": "딱 잘라 말하기 어렵다, 알기 힘들다",
+      "example": "It's hard to tell whether the line will move fast or not.",
+      "exampleKo": "줄이 빨리 줄어들지 안 줄어들지 알기가 어렵네.",
+      "keywords": ["hard to tell"]
+    },
+    {
+      "id": 4,
+      "badge": "표현 4",
+      "isFiller": false,
+      "expression": "figure out",
+      "speakExpr": "figure out",
+      "meaning": "(상황·이유·해결책을) 알아내다, 파악하다",
+      "example": "I still can't figure out why that tiny bakery is always so busy.",
+      "exampleKo": "그 작은 빵집이 왜 맨날 저렇게 붐비는지 아직도 이유를 모르겠어.",
+      "keywords": ["figure out", "figured out", "figuring out"]
+    },
+    {
+      "id": 5,
+      "badge": "필러 (시간 벌기)",
+      "isFiller": true,
+      "expression": "I guess,",
+      "speakExpr": "I guess",
+      "meaning": "글쎄, 내 짐작엔 ~인 것 같아 (부드럽게 추측을 열거나 마무리할 때)",
+      "example": "I guess it might be easier to take the subway than drive.",
+      "exampleKo": "내 짐작엔 운전하는 것보다 지하철 타는 게 더 편할 수도 있겠어.",
+      "keywords": ["i guess"]
+    }
+  ],
+  "grammar": {
+    "comparisons": [
+      {
+        "tag": "단조로운 추측 (maybe / I think)",
+        "highlight": false,
+        "phrase": "Maybe he is tired. I think it is delicious.",
+        "speakText": "He must be tired after that long flight.",
+        "explanation": "모든 추측을 <code>maybe</code>로만 말하면 확신이 있는지 없는지 뉘앙스가 전혀 살지 않습니다."
+      },
+      {
+        "tag": "확신도 3단계 조동사 ✅",
+        "highlight": true,
+        "phrase": "He must be exhausted! / It might be closed. / That can't be true!",
+        "speakText": "He must be exhausted, and the shop might be closed.",
+        "explanation": "<strong>must be (95% 확신: ~임에 틀림없어)</strong> · <strong>might/could be (50% 반신반의: ~일지도 몰라)</strong> · <strong>can't be (0%: 절대 ~일 리가 없어)</strong>!"
+      }
+    ],
+    "formulas": [
+      {
+        "type": "강한 추측 (95%)",
+        "color": "indigo",
+        "formula": "It / You must be [형용사]!",
+        "meaning": "분명히 ~할 거야 / ~하겠네!",
+        "example": "You must be starving after hiking all morning!"
+      },
+      {
+        "type": "가능성 추측 (50%)",
+        "color": "sky",
+        "formula": "It might / could be [형용사/상황].",
+        "meaning": "~일 수도 있겠다.",
+        "example": "The cafe might be closed on Mondays."
+      },
+      {
+        "type": "강한 부정 추측",
+        "color": "rose",
+        "formula": "That can't be [형용사/사실]!",
+        "meaning": "그게 ~일 리가 없어!",
+        "example": "That tiny cup of coffee can't be ten dollars!"
+      }
+    ],
+    "proTip": "IH 탈출 포인트: 상대가 힘든 하루나 긴 여행 이야기를 할 때 <strong>'You must be exhausted!'</strong> 또는 <strong>'That must have been awesome!'</strong>이라고 맞장구치면 원어민 공감 능력이 폭발합니다!"
+  },
+  "drills": [
+    {
+      "id": 1,
+      "prompt": "아침부터 등산했으니 너 지금 엄청 배고프겠다!",
+      "hint": "You must be starving after hiking all morning",
+      "modelAnswer": "You must be starving after hiking all morning!",
+      "altAnswer": "After hiking since morning, you must be super hungry!"
+    },
+    {
+      "id": 2,
+      "prompt": "화창한 토요일이니까 한강 공원에 분명히 사람 많을 거야.",
+      "hint": "sunny Saturday, Han River park is bound to be crowded",
+      "modelAnswer": "Since it's a sunny Saturday, the Han River park is bound to be crowded.",
+      "altAnswer": "On a sunny Saturday like this, the park is bound to be packed."
+    },
+    {
+      "id": 3,
+      "prompt": "십중팔구 저녁엔 추워질 테니까 겉옷 챙기는 게 좋겠어.",
+      "hint": "Chances are it'll get chilly tonight, should bring a jacket",
+      "modelAnswer": "Chances are it'll get chilly tonight, so you should bring a jacket.",
+      "altAnswer": "Chances are it might get cold later, so grab a jacket."
+    },
+    {
+      "id": 4,
+      "prompt": "그 가게 월요일엔 문 닫았을 수도 있으니까 가기 전에 확인해 보자.",
+      "hint": "shop might be closed on Mondays, check before going",
+      "modelAnswer": "That shop might be closed on Mondays, so let's check before we go.",
+      "altAnswer": "It could be closed on Mondays, so we should check first."
+    },
+    {
+      "id": 5,
+      "prompt": "그렇게 조그만 케이크가 2만 원일 리가 없어!",
+      "hint": "tiny cake can't be 20,000 won",
+      "modelAnswer": "A tiny cake like that can't be 20,000 won!",
+      "altAnswer": "That can't be right—20,000 won for such a small cake?"
+    },
+    {
+      "id": 6,
+      "prompt": "사진만 보고는 그 식당이 진짜 맛있는지 아닌지 알기 어렵네.",
+      "hint": "hard to tell from just the photos whether the restaurant is actually good",
+      "modelAnswer": "It's hard to tell just from the photos whether the restaurant is actually good.",
+      "altAnswer": "It's hard to tell if the food is really good just by looking at pictures."
+    },
+    {
+      "id": 7,
+      "prompt": "왜 하필 퇴근 시간마다 비가 오는지 이유를 모르겠어.",
+      "hint": "can't figure out why it always rains right around rush hour",
+      "modelAnswer": "I can't figure out why it always rains right around rush hour.",
+      "altAnswer": "I still can't figure out why it seems to rain every evening when I head home."
+    },
+    {
+      "id": 8,
+      "prompt": "내 짐작엔 연휴 전날이라서 고속도로가 엄청 막힐 수도 있겠어.",
+      "hint": "I guess the highway might be super jammed before the holiday",
+      "modelAnswer": "I guess the highway might be super jammed since it's the day before a holiday.",
+      "altAnswer": "I guess traffic could be crazy because of the holiday weekend."
+    },
+    {
+      "id": 9,
+      "prompt": "하루 종일 줄 서서 기다렸으니 너 정말 피곤하겠다.",
+      "hint": "must be exhausted after waiting in line all day",
+      "modelAnswer": "You must be exhausted after waiting in line all day.",
+      "altAnswer": "Waiting in line for so long—you must be totally wiped out."
+    },
+    {
+      "id": 10,
+      "prompt": "십중팔구 지금 출발해도 점심 피크 시간은 피할 수 있을 거야.",
+      "hint": "Chances are we can avoid the lunch rush if we leave now",
+      "modelAnswer": "Chances are we can avoid the lunch rush if we leave right now.",
+      "altAnswer": "If we head out now, chances are we'll beat the lunch crowd."
+    }
+  ],
+  "freeTalk": {
+    "scenario": "주말 나들이를 앞두고 친구와 날씨, 교통 상황, 핫플레이스 웨이팅을 함께 추측하며 계획을 세우는 상황입니다.",
+    "goal": "must be / might be / can't be 확신도 3단계와 오늘 표현 5개(bound to, chances are, hard to tell, figure out, I guess)를 대화 속에서 써보세요!",
+    "starterQuestion": "We're thinking about heading out to a popular cafe district this Saturday afternoon—chances are it'll be super crowded, right? What do you think?",
+    "followUpQuestions": [
+      "When you look at restaurant reviews online, is it sometimes hard to tell which ones are genuinely good?",
+      "If a place always has a huge line outside, what must be the reason behind its popularity?",
+      "What's something about weather or traffic in your city that you still can't figure out?",
+      "When you see a friend who just returned from a long trip, what do you usually guess they must be feeling?",
+      "I guess everyone has a trick to avoid crowds—what's your favorite time to visit busy spots?"
+    ]
+  }
+}

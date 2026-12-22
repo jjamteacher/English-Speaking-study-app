@@ -1,0 +1,194 @@
+{
+  "id": "w02-d05",
+  "week": 2,
+  "day": 5,
+  "date": "2027-01-01",
+  "phase": 1,
+  "correctionStyle": "balanced",
+  "topic": "집에서 요리 & 식습관 변화",
+  "grammarTitle": "현재완료 (have p.p.) - 완료/미완료 (still haven't & just finished)",
+  "summary": "집에서 간단히 요리를 뚝딱 만들고, 장을 봐서 냉장고를 채워두고, 아직 못 해먹은 음식들을 'still haven't'으로 실감 나게 표현합니다.",
+  "expressions": [
+    {
+      "id": 1,
+      "badge": "표현 1",
+      "isFiller": false,
+      "expression": "whip up",
+      "speakExpr": "whip up a meal",
+      "meaning": "(간단한 요리를) 뚝딱 만들어 내다",
+      "example": "I've just whipped up a quick pasta for lunch.",
+      "exampleKo": "점심으로 방금 간단한 파스타를 뚝딱 만들었어.",
+      "keywords": ["whip up", "whipped up", "whipping up"]
+    },
+    {
+      "id": 2,
+      "badge": "표현 2",
+      "isFiller": false,
+      "expression": "leftovers",
+      "speakExpr": "leftovers",
+      "meaning": "먹고 남은 음식 (냉장고에 둔 남은 반찬/요리)",
+      "example": "We've been eating leftovers since yesterday.",
+      "exampleKo": "어제부터 남은 음식을 계속 먹어 치우고 있어.",
+      "keywords": ["leftover", "leftovers"]
+    },
+    {
+      "id": 3,
+      "badge": "표현 3",
+      "isFiller": false,
+      "expression": "crave",
+      "speakExpr": "crave spicy food",
+      "meaning": "(특정 음식이) 엄청 당기다, 미치도록 먹고 싶다",
+      "example": "I've been craving spicy ramen all week.",
+      "exampleKo": "일주일 내내 매운 라면이 엄청 당겼어.",
+      "keywords": ["crave", "craved", "craving"]
+    },
+    {
+      "id": 4,
+      "badge": "표현 4",
+      "isFiller": false,
+      "expression": "stock up on",
+      "speakExpr": "stock up on groceries",
+      "meaning": "(식재료·생필품 등을) 넉넉히 사서 쟁여두다",
+      "example": "I've already stocked up on fresh veggies for the week.",
+      "exampleKo": "일주일 치 신선한 채소를 이미 넉넉히 쟁여뒀어.",
+      "keywords": ["stock up on", "stocked up on", "stocking up on"]
+    },
+    {
+      "id": 5,
+      "badge": "필러 (시간 벌기)",
+      "isFiller": true,
+      "expression": "Wait a second,",
+      "speakExpr": "Wait a second",
+      "meaning": "잠깐만, 아 그러고 보니까 (갑자기 기억난 것을 자연스럽게 덧붙일 때)",
+      "example": "Wait a second, I still haven't used the basil I bought last week!",
+      "exampleKo": "잠깐만, 나 지난주에 산 바질 아직도 안 썼네!",
+      "keywords": ["wait a second", "wait a sec"]
+    }
+  ],
+  "grammar": {
+    "comparisons": [
+      {
+        "tag": "단순 미완료 (haven't ~ yet)",
+        "highlight": false,
+        "phrase": "I haven't cooked dinner yet.",
+        "speakText": "I haven't cooked dinner yet.",
+        "explanation": "“아직 저녁 안 했어”라는 중립적이고 담백한 표현입니다."
+      },
+      {
+        "tag": "아쉬움/강조 (still haven't) ✅",
+        "highlight": true,
+        "phrase": "I still haven't cooked the steak I bought three days ago.",
+        "speakText": "I still haven't cooked the steak I bought three days ago.",
+        "explanation": "<strong>still haven't + p.p.</strong>를 쓰면 “벌써 했어야 하는데 아직도 못 했어!”라는 생생한 뉘앙스가 살아납니다. (위치 주의: still은 haven't <strong>앞</strong>!)"
+      }
+    ],
+    "formulas": [
+      {
+        "type": "아직도 안 함",
+        "color": "rose",
+        "formula": "I still haven't + p.p. ~.",
+        "meaning": "나 아직도 ~ 안 했어 / 못 했어.",
+        "example": "I still haven't stocked up on groceries for the weekend."
+      },
+      {
+        "type": "며칠째 당김",
+        "color": "amber",
+        "formula": "I've been craving [음식] all week / all day.",
+        "meaning": "일주일 내내 / 하루 종일 [음식]이 엄청 당겼어.",
+        "example": "I've been craving warm soup all day."
+      },
+      {
+        "type": "방금 뚝딱 만듦",
+        "color": "emerald",
+        "formula": "I've just whipped up [요리] with leftovers.",
+        "meaning": "남은 음식으로 방금 [요리]를 뚝딱 만들었어.",
+        "example": "I've just whipped up fried rice with leftovers."
+      }
+    ],
+    "proTip": "IH 탈출 포인트: <strong>I haven't still ~ ❌ → I still haven't ~ ✅</strong>! 어순 하나만 정확히 기억하면 '아직도 못 했어' 뉘앙스를 완벽하게 구사할 수 있습니다."
+  },
+  "drills": [
+    {
+      "id": 1,
+      "prompt": "냉장고에 남은 음식으로 방금 볶음밥을 뚝딱 만들었어.",
+      "hint": "I've just whipped up fried rice with leftovers from the fridge",
+      "modelAnswer": "I've just whipped up some fried rice with leftovers from the fridge.",
+      "altAnswer": "I just whipped up a quick fried rice using our leftovers."
+    },
+    {
+      "id": 2,
+      "prompt": "일주일 내내 매콤한 떡볶이가 엄청 당겼어.",
+      "hint": "I've been craving spicy tteokbokki all week",
+      "modelAnswer": "I've been craving spicy tteokbokki all week.",
+      "altAnswer": "I've been craving something spicy like tteokbokki all week long."
+    },
+    {
+      "id": 3,
+      "prompt": "이번 주에 먹을 식재료를 이미 넉넉히 장 봐서 쟁여뒀어.",
+      "hint": "I've already stocked up on groceries for this week",
+      "modelAnswer": "I've already stocked up on groceries for the week.",
+      "altAnswer": "I've already stocked up on ingredients for this week's meals."
+    },
+    {
+      "id": 4,
+      "prompt": "잠깐만, 나 지난주에 사 온 파스타 면 아직도 안 뜯었네!",
+      "hint": "Wait a second, I still haven't opened the pasta I bought last week",
+      "modelAnswer": "Wait a second, I still haven't opened the pasta I bought last week!",
+      "altAnswer": "Wait a second, I still haven't used the pasta noodles from last week!"
+    },
+    {
+      "id": 5,
+      "prompt": "어제 명절 음식이 너무 많이 남아서 오늘도 남은 음식을 먹고 있어.",
+      "hint": "too many leftovers from yesterday, been eating leftovers today",
+      "modelAnswer": "We had so many leftovers from yesterday that we've been eating leftovers all day today.",
+      "altAnswer": "There were tons of holiday leftovers, so I've been eating leftovers today too."
+    },
+    {
+      "id": 6,
+      "prompt": "나 아직도 오늘 저녁에 뭐 해 먹을지 못 정했어.",
+      "hint": "I still haven't decided what to whip up for dinner tonight",
+      "modelAnswer": "I still haven't decided what to whip up for dinner tonight.",
+      "altAnswer": "I still haven't figured out what to cook for dinner tonight."
+    },
+    {
+      "id": 7,
+      "prompt": "요즘 들어 배달 음식 대신 집에서 간단히 뚝딱 해 먹고 있어.",
+      "hint": "lately, been whipping up quick meals at home instead of ordering delivery",
+      "modelAnswer": "Lately, I've been whipping up quick meals at home instead of ordering delivery.",
+      "altAnswer": "Instead of takeout, I've been whipping up simple meals at home lately."
+    },
+    {
+      "id": 8,
+      "prompt": "너 겨울이 되니까 유독 당기는 음식 있어?",
+      "hint": "food you've been craving since winter started",
+      "modelAnswer": "Is there any food you've been craving since it got cold?",
+      "altAnswer": "What kind of food have you been craving lately in the winter?"
+    },
+    {
+      "id": 9,
+      "prompt": "마트 세일하길래 좋아하는 라면이랑 간식을 잔뜩 쟁여뒀어.",
+      "hint": "on sale, stocked up on my favorite ramen and snacks",
+      "modelAnswer": "The grocery store had a sale, so I've stocked up on my favorite ramen and snacks.",
+      "altAnswer": "I stocked up on my favorite snacks and ramen because they were on sale."
+    },
+    {
+      "id": 10,
+      "prompt": "잠깐만, 나 오늘 하루 종일 물 한 잔도 제대로 못 마셨네!",
+      "hint": "Wait a second, still haven't drunk enough water all day",
+      "modelAnswer": "Wait a second, I still haven't had a proper glass of water all day!",
+      "altAnswer": "Wait a second, I haven't drunk enough water all day today!"
+    }
+  ],
+  "freeTalk": {
+    "scenario": "새해 첫날, 친구와 냉장고 털기 요리, 요즘 엄청 당기는 음식, 그리고 장보기 스타일에 대해 편하게 수다 떠는 상황입니다.",
+    "goal": "'still haven't + p.p.'와 'I've been craving...'을 써보면서 오늘 표현 5개(whip up, leftovers, crave, stock up on, Wait a second)를 대화에 써보세요!",
+    "starterQuestion": "Happy New Year! Have you whipped up anything delicious at home today, or have you been eating holiday leftovers?",
+    "followUpQuestions": [
+      "What's a food or snack you've been craving all week?",
+      "What's the easiest dish you can whip up in 10 minutes when you're hungry?",
+      "What groceries do you always stock up on whenever you go to the mart?",
+      "Is there any ingredient in your fridge that you still haven't used yet?",
+      "Do you enjoy reinventing leftovers into a new meal, like fried rice?"
+    ]
+  }
+}

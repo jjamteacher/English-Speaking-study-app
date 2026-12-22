@@ -1,0 +1,194 @@
+{
+  "id": "w02-d01",
+  "week": 2,
+  "day": 1,
+  "date": "2026-12-28",
+  "phase": 1,
+  "correctionStyle": "balanced",
+  "topic": "일상 루틴 & 요즘 근황",
+  "grammarTitle": "현재완료 (have p.p.) - 계속 (for vs since 기본 감각)",
+  "summary": "과거에 시작해 지금까지 쭉 이어지고 있는 일상 습관과 근황을 for(기간)와 since(시작 시점)로 정확히 구분해 말하는 2주차 첫 세션입니다.",
+  "expressions": [
+    {
+      "id": 1,
+      "badge": "표현 1",
+      "isFiller": false,
+      "expression": "lately",
+      "speakExpr": "lately",
+      "meaning": "최근에, 요즘 들어 (현재완료와 찰떡궁합인 시간 부사)",
+      "example": "I've been super busy with family stuff lately.",
+      "exampleKo": "요즘 가족 일로 엄청 바빴어.",
+      "keywords": ["lately"]
+    },
+    {
+      "id": 2,
+      "badge": "표현 2",
+      "isFiller": false,
+      "expression": "keep ~ing",
+      "speakExpr": "keep doing something",
+      "meaning": "계속해서 ~하다, 꾸준히 ~하다",
+      "example": "I've kept going for a walk every evening.",
+      "exampleKo": "매일 저녁 산책하는 걸 계속 이어오고 있어.",
+      "keywords": ["keep", "kept", "keeping"]
+    },
+    {
+      "id": 3,
+      "badge": "표현 3",
+      "isFiller": false,
+      "expression": "stick to",
+      "speakExpr": "stick to a routine",
+      "meaning": "(계획·루틴·식단 등을) 꾸준히 지키다, 고수하다",
+      "example": "I've stuck to my morning routine for three weeks.",
+      "exampleKo": "3주째 아침 루틴을 꾸준히 지키고 있어.",
+      "keywords": ["stick to", "stuck to", "sticking to"]
+    },
+    {
+      "id": 4,
+      "badge": "표현 4",
+      "isFiller": false,
+      "expression": "cut back on",
+      "speakExpr": "cut back on",
+      "meaning": "(카페인·야식·지출 등을) 줄이다",
+      "example": "I've cut back on late-night snacks since last month.",
+      "exampleKo": "지난달부터 야식을 줄여오고 있어.",
+      "keywords": ["cut back on", "cutting back on"]
+    },
+    {
+      "id": 5,
+      "badge": "필러 (시간 벌기)",
+      "isFiller": true,
+      "expression": "These days,",
+      "speakExpr": "These days",
+      "meaning": "요즘에는 (일상 근황 이야기를 자연스럽게 꺼낼 때)",
+      "example": "These days, I've tried to go to bed before midnight.",
+      "exampleKo": "요즘에는 자정 전에 자려고 노력하고 있어.",
+      "keywords": ["these days"]
+    }
+  ],
+  "grammar": {
+    "comparisons": [
+      {
+        "tag": "단순 현재 (그냥 사실)",
+        "highlight": false,
+        "phrase": "I live in Seoul.",
+        "speakText": "I live in Seoul.",
+        "explanation": "“서울에 살아” — 언제부터 살았는지 <strong>시간의 흐름이 빠져 있습니다.</strong>"
+      },
+      {
+        "tag": "현재완료 - 계속 ✅",
+        "highlight": true,
+        "phrase": "I've lived in Seoul for five years / since 2022.",
+        "speakText": "I have lived in Seoul for five years.",
+        "explanation": "과거부터 지금까지 <strong>쭉 이어진 시간의 길이</strong>를 말할 때는 반드시 <code>have p.p. + for/since</code>를 씁니다!"
+      }
+    ],
+    "formulas": [
+      {
+        "type": "기간 (얼마 동안)",
+        "color": "indigo",
+        "formula": "I've + p.p. ~ for [숫자 + 기간].",
+        "meaning": "[기간] 동안 쭉 ~해왔어.",
+        "example": "I've stuck to this habit for two months."
+      },
+      {
+        "type": "시작 시점 (~부터)",
+        "color": "emerald",
+        "formula": "I've + p.p. ~ since [과거 시점 / 과거 절].",
+        "meaning": "[시점] 이후로 쭉 ~해왔어.",
+        "example": "I've cut back on coffee since last winter."
+      },
+      {
+        "type": "요즘 근황",
+        "color": "sky",
+        "formula": "I've been [형용사/상태] lately.",
+        "meaning": "최근에 쭉 ~한 상태였어.",
+        "example": "I've been really tired lately."
+      }
+    ],
+    "proTip": "IH 탈출 포인트: 한국인이 가장 자주 틀리는 게 <strong>'I live here for 5 years'</strong>(현재형+for)입니다! 기간(for)이나 시작점(since)이 붙으면 무조건 <strong>I've lived / I've known / I've kept</strong>로 현재완료 스위치를 켜세요."
+  },
+  "drills": [
+    {
+      "id": 1,
+      "prompt": "나 이 동네에서 5년 동안 쭉 살아왔어.",
+      "hint": "I've lived in this neighborhood for five years",
+      "modelAnswer": "I've lived in this neighborhood for five years.",
+      "altAnswer": "I've been living in this area for five years."
+    },
+    {
+      "id": 2,
+      "prompt": "지난달부터 야식을 쭉 줄여오고 있어.",
+      "hint": "I've cut back on late-night snacks since last month",
+      "modelAnswer": "I've cut back on late-night snacks since last month.",
+      "altAnswer": "Since last month, I've really cut back on eating late at night."
+    },
+    {
+      "id": 3,
+      "prompt": "요즘에는 아침 루틴을 3주째 꾸준히 지키고 있어.",
+      "hint": "These days, I've stuck to my morning routine for three weeks",
+      "modelAnswer": "These days, I've stuck to my morning routine for three weeks.",
+      "altAnswer": "I've kept sticking to my morning routine for three weeks now."
+    },
+    {
+      "id": 4,
+      "prompt": "너 최근에 어떻게 지냈어? 엄청 바빴어?",
+      "hint": "How have you been lately, busy",
+      "modelAnswer": "How have you been lately? Have you been really busy?",
+      "altAnswer": "How have things been lately? Have you been super busy?"
+    },
+    {
+      "id": 5,
+      "prompt": "나는 작년 여름부터 매일 저녁 산책하는 걸 계속 이어오고 있어.",
+      "hint": "I've kept going for a walk every evening since last summer",
+      "modelAnswer": "I've kept going for a walk every evening since last summer.",
+      "altAnswer": "Since last summer, I've kept taking an evening walk every day."
+    },
+    {
+      "id": 6,
+      "prompt": "요즘 들어 커피를 하루 한 잔으로 줄였어.",
+      "hint": "lately, cut back on coffee to one cup a day",
+      "modelAnswer": "I've cut back on coffee to one cup a day lately.",
+      "altAnswer": "Lately, I've cut back to just one cup of coffee a day."
+    },
+    {
+      "id": 7,
+      "prompt": "우리 둘은 2018년부터 친한 친구로 지내왔어.",
+      "hint": "We've been close friends since 2018",
+      "modelAnswer": "We've been close friends since 2018.",
+      "altAnswer": "The two of us have known each other closely since 2018."
+    },
+    {
+      "id": 8,
+      "prompt": "나 최근에 잠을 잘 못 자서 좀 피곤했어.",
+      "hint": "haven't slept well lately, a bit tired",
+      "modelAnswer": "I haven't slept well lately, so I've been a bit tired.",
+      "altAnswer": "I've been pretty tired lately because I haven't gotten enough sleep."
+    },
+    {
+      "id": 9,
+      "prompt": "건강 때문에 설탕을 몇 달째 줄이고 있어.",
+      "hint": "I've cut back on sugar for a few months for my health",
+      "modelAnswer": "I've cut back on sugar for a few months for my health.",
+      "altAnswer": "For my health, I've cut back on sugary drinks for a few months."
+    },
+    {
+      "id": 10,
+      "prompt": "요즘에는 일찍 일어나는 습관을 지키려고 계속 노력하고 있어.",
+      "hint": "These days, keep trying to stick to waking up early",
+      "modelAnswer": "These days, I've kept trying to stick to waking up early.",
+      "altAnswer": "These days, I've tried to stick to my habit of getting up early."
+    }
+  ],
+  "freeTalk": {
+    "scenario": "오랜만에 만난 친구와 최근 근황, 요즘 지키고 있는 일상 루틴, 그리고 줄이려고 노력 중인 습관에 대해 수다를 떠는 상황입니다.",
+    "goal": "for와 since를 구분해 현재완료(계속) 문장을 만들고, 오늘 표현 5개(lately, keep ~ing, stick to, cut back on, These days)를 대화에 써보세요!",
+    "starterQuestion": "Hey! How have you been lately? Have you stuck to any good daily routines these days?",
+    "followUpQuestions": [
+      "How long have you lived in your current neighborhood, and what do you like about it?",
+      "Is there anything you've cut back on lately, like coffee, snacks, or screen time?",
+      "What's a small habit you've kept doing for months?",
+      "Have you noticed any changes in your sleep or daily energy lately?",
+      "These days, what part of your daily routine do you enjoy the most?"
+    ]
+  }
+}

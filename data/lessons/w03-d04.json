@@ -1,0 +1,194 @@
+{
+  "id": "w03-d04",
+  "week": 3,
+  "day": 4,
+  "date": "2027-01-07",
+  "phase": 1,
+  "correctionStyle": "balanced",
+  "topic": "동네 변화 & 새로 생긴 핫플레이스",
+  "grammarTitle": "현재완료 수동태 (has been p.p.) - 동네·장소가 바뀐 이야기",
+  "summary": "OPIc 단골 주제인 '우리 동네 변화'를 말할 때 꼭 필요한 '리모델링됐다(has been renovated)', '다른 가게로 바뀌었다(has been replaced by)' 표현을 마스터합니다.",
+  "expressions": [
+    {
+      "id": 1,
+      "badge": "표현 1",
+      "isFiller": false,
+      "expression": "be renovated",
+      "speakExpr": "has been renovated",
+      "meaning": "(오래된 건물·가게·공원이) 리모델링되다, 새 단장되다",
+      "example": "That old bakery has recently been renovated into a trendy cafe.",
+      "exampleKo": "그 오래된 빵집이 최근에 힙한 카페로 리모델링됐어.",
+      "keywords": ["renovated"]
+    },
+    {
+      "id": 2,
+      "badge": "표현 2",
+      "isFiller": false,
+      "expression": "be replaced by",
+      "speakExpr": "be replaced by",
+      "meaning": "~로 대체되다, 다른 가게/것으로 바뀌다",
+      "example": "My favorite bookstore was replaced by a convenience store.",
+      "exampleKo": "내가 좋아하던 서점이 편의점으로 바뀌어 버렸어.",
+      "keywords": ["replaced by", "replaced with"]
+    },
+    {
+      "id": 3,
+      "badge": "표현 3",
+      "isFiller": false,
+      "expression": "be tucked away",
+      "speakExpr": "be tucked away",
+      "meaning": "(조용한 골목·구석에) 아늑하게 숨어 있다, 자리 잡고 있다",
+      "example": "There's a cozy whiskey bar tucked away in a quiet alley.",
+      "exampleKo": "조용한 골목 안에 아늑하게 숨어 있는 위스키 바가 하나 있어.",
+      "keywords": ["tucked away"]
+    },
+    {
+      "id": 4,
+      "badge": "표현 4",
+      "isFiller": false,
+      "expression": "be surrounded by",
+      "speakExpr": "be surrounded by",
+      "meaning": "~로 둘러싸여 있다 (자연, 나무, 식당, 건물 등)",
+      "example": "My neighborhood is surrounded by parks and nice walking trails.",
+      "exampleKo": "우리 동네는 공원이랑 좋은 산책로로 둘러싸여 있어.",
+      "keywords": ["surrounded by"]
+    },
+    {
+      "id": 5,
+      "badge": "필러 (시간 벌기)",
+      "isFiller": true,
+      "expression": "Apparently,",
+      "speakExpr": "Apparently",
+      "meaning": "듣기로는, 보니까 ~라더라 (동네 소문이나 새로 알게 된 변화를 말할 때)",
+      "example": "Apparently, a new brunch spot has just opened near the station.",
+      "exampleKo": "듣기로는 역 근처에 새 브런치 가게가 방금 문을 열었대.",
+      "keywords": ["apparently"]
+    }
+  ],
+  "grammar": {
+    "comparisons": [
+      {
+        "tag": "과거 수동태 (was p.p.)",
+        "highlight": false,
+        "phrase": "The park was renovated in 2020.",
+        "speakText": "The park was renovated in 2020.",
+        "explanation": "특정 과거 연도에 리모델링되었다는 과거 사실입니다."
+      },
+      {
+        "tag": "현재완료 수동태 (has been p.p.) ✅",
+        "highlight": true,
+        "phrase": "The park has been completely renovated lately!",
+        "speakText": "The park has been completely renovated lately.",
+        "explanation": "최근에 <strong>새롭게 바뀌어서 지금도 그 모습인 상태</strong>를 말할 때 <code>has/have been + p.p.</code>를 쓰면 OPIc 동네 변화 문제에서 만점급 문장이 됩니다!"
+      }
+    ],
+    "formulas": [
+      {
+        "type": "최근 리모델링",
+        "color": "indigo",
+        "formula": "[장소] has recently been renovated.",
+        "meaning": "[장소]가 최근에 새 단장됐어.",
+        "example": "Our local library has recently been renovated."
+      },
+      {
+        "type": "가게 교체",
+        "color": "rose",
+        "formula": "[옛날 가게] has been replaced by [새 가게].",
+        "meaning": "[옛날 가게]가 [새 가게]로 바뀌었어.",
+        "example": "A lot of old shops have been replaced by trendy cafes."
+      },
+      {
+        "type": "분위기 묘사",
+        "color": "emerald",
+        "formula": "It's tucked away in [골목] / surrounded by [배경].",
+        "meaning": "[골목]에 아늑하게 숨어 있어 / [배경]으로 둘러싸여 있어.",
+        "example": "The cafe is tucked away in a quiet alley and surrounded by trees."
+      }
+    ],
+    "proTip": "IH 탈출 포인트: OPIc에서 '너희 동네가 예전과 어떻게 달라졌어?'는 초빈출 질문입니다! <strong>has been renovated + has been replaced by</strong> 조합을 쓰면 단번에 IH 시제·수동태 점수를 휩쓸 수 있습니다."
+  },
+  "drills": [
+    {
+      "id": 1,
+      "prompt": "우리 동네 공원이 최근에 완전히 새 단장됐어.",
+      "hint": "neighborhood park has recently been completely renovated",
+      "modelAnswer": "Our neighborhood park has recently been completely renovated.",
+      "altAnswer": "The park in my neighborhood has been totally renovated lately."
+    },
+    {
+      "id": 2,
+      "prompt": "내가 자주 가던 옛날 카페가 새 베이커리로 바뀌어 버렸어.",
+      "hint": "old cafe I used to go to has been replaced by a new bakery",
+      "modelAnswer": "The old cafe I used to visit has been replaced by a new bakery.",
+      "altAnswer": "My old go-to cafe was replaced by a trendy bakery."
+    },
+    {
+      "id": 3,
+      "prompt": "조용한 골목 안에 아늑하게 숨어 있는 맛집이 하나 있어.",
+      "hint": "great restaurant tucked away in a quiet alley",
+      "modelAnswer": "There's a great restaurant tucked away in a quiet alley.",
+      "altAnswer": "A hidden gem of a restaurant is tucked away in a quiet backstreet."
+    },
+    {
+      "id": 4,
+      "prompt": "우리 동네는 나무랑 산책로로 둘러싸여 있어서 공기가 좋아.",
+      "hint": "neighborhood is surrounded by trees and walking trails",
+      "modelAnswer": "My neighborhood is surrounded by trees and walking trails, so the air feels fresh.",
+      "altAnswer": "Our area is surrounded by greenery and parks, which makes it super pleasant."
+    },
+    {
+      "id": 5,
+      "prompt": "듣기로는 역 앞 오래된 건물이 대형 서점으로 리모델링되고 있대.",
+      "hint": "Apparently, old building near the station is being renovated into a huge bookstore",
+      "modelAnswer": "Apparently, the old building near the station is being renovated into a huge bookstore.",
+      "altAnswer": "Apparently, that old building has been renovated into a big bookstore."
+    },
+    {
+      "id": 6,
+      "prompt": "지난 몇 년 동안 오래된 가게들이 힙한 카페들로 많이 바뀌었어.",
+      "hint": "many old shops have been replaced by trendy cafes over the past few years",
+      "modelAnswer": "Many old shops have been replaced by trendy cafes over the past few years.",
+      "altAnswer": "Over the last few years, lots of small shops have been replaced by hipster cafes."
+    },
+    {
+      "id": 7,
+      "prompt": "그 호텔은 바다가 한눈에 보이는 언덕에 자리 잡고 있고 소나무로 둘러싸여 있어.",
+      "hint": "surrounded by pine trees, tucked away on a hill",
+      "modelAnswer": "That hotel is tucked away on a quiet hill and surrounded by pine trees.",
+      "altAnswer": "The hotel is surrounded by pine trees and tucked away on a peaceful hill."
+    },
+    {
+      "id": 8,
+      "prompt": "듣기로는 그 동네 맛집이 더 넓은 곳으로 이전했대.",
+      "hint": "Apparently, local restaurant has been moved / moved to a bigger space",
+      "modelAnswer": "Apparently, that local restaurant has moved to a much bigger space.",
+      "altAnswer": "Apparently, the place was renovated and expanded into a larger space."
+    },
+    {
+      "id": 9,
+      "prompt": "우리 아파트 헬스장이 리모델링된 이후로 더 자주 가게 됐어.",
+      "hint": "since our apartment gym was renovated, been going more often",
+      "modelAnswer": "Since our apartment gym was renovated, I've been going there much more often.",
+      "altAnswer": "Our complex gym has been renovated, so I've been working out there more lately."
+    },
+    {
+      "id": 10,
+      "prompt": "도심 한복판인데도 그 정원 카페는 꽃과 나무로 둘러싸여 있어서 힐링돼.",
+      "hint": "surrounded by flowers and trees, right in the middle of the city",
+      "modelAnswer": "Even though it's in the middle of the city, that garden cafe is surrounded by flowers and trees.",
+      "altAnswer": "The garden cafe is tucked away in the city and surrounded by trees and flowers."
+    }
+  ],
+  "freeTalk": {
+    "scenario": "친구에게 우리 동네가 최근 몇 년간 어떻게 변했는지, 그리고 골목에 숨어 있는 나만의 최애 스팟을 소개해 주는 상황입니다.",
+    "goal": "has been renovated / replaced by 등 현재완료 수동태를 써보면서 오늘 표현 5개(be renovated, be replaced by, be tucked away, be surrounded by, Apparently)를 대화에 써보세요!",
+    "starterQuestion": "Has your neighborhood changed a lot over the past few years? Have any old places been renovated or replaced by new shops?",
+    "followUpQuestions": [
+      "Is there a hidden cafe, bar, or restaurant tucked away in your neighborhood that you love?",
+      "What is your neighborhood mostly surrounded by—parks, cafes, apartments, or nature?",
+      "How do you feel when an old favorite shop gets replaced by a trendy new store?",
+      "Apparently, many old neighborhoods are becoming hot spots these days—is there one you've visited recently?",
+      "If you could renovate one place in your neighborhood, what would you change?"
+    ]
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "id": "w02-d06",
+  "week": 2,
+  "day": 6,
+  "date": "2027-01-02",
+  "phase": 1,
+  "correctionStyle": "balanced",
+  "topic": "취미 생활 (드라마·영화·골프·위스키 꾸준히 즐기기)",
+  "grammarTitle": "현재완료 (have p.p.) - 계속 (How long have you...? 질문과 답변)",
+  "summary": "취미를 얼마나 오래 즐겨왔는지 묻고 답하며(How long have you...?), 틈틈이 시간을 내어 정주행하거나 빠져 있는 취미 이야기를 풀어냅니다.",
+  "expressions": [
+    {
+      "id": 1,
+      "badge": "표현 1",
+      "isFiller": false,
+      "expression": "binge-watch",
+      "speakExpr": "binge watch",
+      "meaning": "(드라마·시리즈를) 한 번에 몰아보다, 정주행하다",
+      "example": "I've been binge-watching a great mystery series all weekend.",
+      "exampleKo": "주말 내내 꿀잼 미스터리 시리즈를 정주행하고 있어.",
+      "keywords": ["binge-watch", "binge watch", "binge-watched", "binge-watching", "binge watching"]
+    },
+    {
+      "id": 2,
+      "badge": "표현 2",
+      "isFiller": false,
+      "expression": "hooked on",
+      "speakExpr": "be hooked on",
+      "meaning": "~에 완전히 꽂히다, 중독되다시피 푹 빠지다",
+      "example": "I've been totally hooked on this new game since last Friday.",
+      "exampleKo": "지난주 금요일부터 이 새 게임에 완전히 꽂혔어.",
+      "keywords": ["hooked on"]
+    },
+    {
+      "id": 3,
+      "badge": "표현 3",
+      "isFiller": false,
+      "expression": "on and off",
+      "speakExpr": "on and off",
+      "meaning": "(취미·운동 등을) 했다 안 했다 하면서, 간헐적으로",
+      "example": "I've played golf on and off for about three years.",
+      "exampleKo": "골프는 한 3년 정도 쳤다 안 쳤다 하면서 즐겼어.",
+      "keywords": ["on and off"]
+    },
+    {
+      "id": 4,
+      "badge": "표현 4",
+      "isFiller": false,
+      "expression": "make time for",
+      "speakExpr": "make time for",
+      "meaning": "(바쁜 중에도 일부러) ~할 시간을 내다",
+      "example": "I've tried to make time for reading before bed.",
+      "exampleKo": "자기 전에 책 읽을 시간을 일부러 내려고 노력해 왔어.",
+      "keywords": ["make time for", "made time for", "making time for"]
+    },
+    {
+      "id": 5,
+      "badge": "필러 (시간 벌기)",
+      "isFiller": true,
+      "expression": "Now that I think about it,",
+      "speakExpr": "Now that I think about it",
+      "meaning": "지금 생각해 보니까 (과거부터 지금까지의 기간을 계산하며 시간 벌기)",
+      "example": "Now that I think about it, I've collected whiskey for almost two years.",
+      "exampleKo": "지금 생각해 보니까, 나 위스키 모은 지 거의 2년 됐네.",
+      "keywords": ["now that i think about it"]
+    }
+  ],
+  "grammar": {
+    "comparisons": [
+      {
+        "tag": "어색한 질문 ❌",
+        "highlight": false,
+        "phrase": "How long do you play golf?",
+        "speakText": "How long have you played golf?",
+        "explanation": "“얼마나 오래 해왔어?”를 물을 때 <code>do you</code>를 쓰면 어색합니다."
+      },
+      {
+        "tag": "자연스러운 현재완료 질문 ✅",
+        "highlight": true,
+        "phrase": "How long have you played / been playing golf?",
+        "speakText": "How long have you been playing golf?",
+        "explanation": "기간을 물어볼 때는 무조건 <strong>How long have you + p.p. / been ~ing?</strong>로 질문합니다!"
+      }
+    ],
+    "formulas": [
+      {
+        "type": "기간 질문",
+        "color": "sky",
+        "formula": "How long have you + p.p. / been ~ing?",
+        "meaning": "~한 지 얼마나 됐어?",
+        "example": "How long have you been into whiskey?"
+      },
+      {
+        "type": "간헐적 취미",
+        "color": "indigo",
+        "formula": "I've + p.p. ~ on and off for [기간].",
+        "meaning": "[기간] 동안 했다 안 했다 하며 즐겼어.",
+        "example": "I've played tennis on and off for two years."
+      },
+      {
+        "type": "푹 빠짐",
+        "color": "emerald",
+        "formula": "I've been totally hooked on [명사] lately.",
+        "meaning": "요즘 [명사]에 완전히 꽂혀 있어.",
+        "example": "I've been totally hooked on a Korean drama lately."
+      }
+    ],
+    "proTip": "IH 탈출 포인트: 실제로 우리가 취미를 3년 내내 하루도 안 빠지고 하는 경우는 드물죠! <strong>on and off(했다 안 했다 하며)</strong>를 넣으면 현실감 넘치는 원어민 답변이 됩니다."
+  },
+  "drills": [
+    {
+      "id": 1,
+      "prompt": "너 골프 친 지 얼마나 됐어?",
+      "hint": "How long have you been playing golf",
+      "modelAnswer": "How long have you been playing golf?",
+      "altAnswer": "How long have you played golf?"
+    },
+    {
+      "id": 2,
+      "prompt": "골프는 한 2년 정도 쳤다 안 쳤다 하면서 즐겼어.",
+      "hint": "I've played golf on and off for about two years",
+      "modelAnswer": "I've played golf on and off for about two years.",
+      "altAnswer": "I've been playing golf on and off for around two years."
+    },
+    {
+      "id": 3,
+      "prompt": "주말 내내 넷플릭스 새 드라마를 정주행하고 있어.",
+      "hint": "I've been binge-watching a new Netflix drama all weekend",
+      "modelAnswer": "I've been binge-watching a new Netflix drama all weekend.",
+      "altAnswer": "I've been binge-watching this new series on Netflix all weekend."
+    },
+    {
+      "id": 4,
+      "prompt": "지난주부터 이 게임에 완전히 꽂혔어.",
+      "hint": "I've been totally hooked on this game since last week",
+      "modelAnswer": "I've been totally hooked on this game since last week.",
+      "altAnswer": "Since last week, I've been completely hooked on this game."
+    },
+    {
+      "id": 5,
+      "prompt": "지금 생각해 보니까, 나 위스키에 관심 가진 지 벌써 3년 됐네.",
+      "hint": "Now that I think about it, been into whiskey for three years already",
+      "modelAnswer": "Now that I think about it, I've been into whiskey for three years already.",
+      "altAnswer": "Now that I think about it, it's already been three years since I got into whiskey."
+    },
+    {
+      "id": 6,
+      "prompt": "아무리 바빠도 주말엔 내 취미 생활 할 시간을 일부러 내고 있어.",
+      "hint": "no matter how busy, been making time for my hobbies on weekends",
+      "modelAnswer": "No matter how busy I get, I've been making time for my hobbies on weekends.",
+      "altAnswer": "Even when I'm busy, I've tried to make time for my hobbies every weekend."
+    },
+    {
+      "id": 7,
+      "prompt": "너 그 시리즈 이미 다 정주행 끝냈어?",
+      "hint": "Have you already finished binge-watching that series",
+      "modelAnswer": "Have you already finished binge-watching that series?",
+      "altAnswer": "Have you already binge-watched the whole season?"
+    },
+    {
+      "id": 8,
+      "prompt": "요즘 영화 볼 시간을 거의 못 냈어.",
+      "hint": "haven't really made time for watching movies lately",
+      "modelAnswer": "I haven't really made time for watching movies lately.",
+      "altAnswer": "Lately, I haven't had much time to watch movies."
+    },
+    {
+      "id": 9,
+      "prompt": "지금 생각해 보니까, 나 영어 스피킹 공부 꾸준히 한 지 벌써 2주째야.",
+      "hint": "Now that I think about it, been practicing English speaking for two weeks",
+      "modelAnswer": "Now that I think about it, I've been practicing English speaking for two weeks already.",
+      "altAnswer": "Now that I think about it, I've kept up with my English speaking practice for two weeks."
+    },
+    {
+      "id": 10,
+      "prompt": "요즘 요리 유튜브 채널에 완전히 꽂혀서 매일 보고 있어.",
+      "hint": "I've been hooked on a cooking YouTube channel lately, watching it every day",
+      "modelAnswer": "I've been totally hooked on a cooking YouTube channel lately, so I watch it every day.",
+      "altAnswer": "Lately, I've been hooked on cooking videos on YouTube."
+    }
+  ],
+  "freeTalk": {
+    "scenario": "주말 오후, 친구와 요즘 꽂혀서 정주행 중인 콘텐츠나 오래 해온 취미(골프·위스키·게임·영화 등)에 대해 수다 떠는 상황입니다.",
+    "goal": "'How long have you...?'와 'on and off / hooked on'을 활용하고 오늘 표현 5개(binge-watch, hooked on, on and off, make time for, Now that I think about it)를 대화에 써보세요!",
+    "starterQuestion": "Hey! What have you been hooked on lately—any shows you've been binge-watching or hobbies you've been making time for?",
+    "followUpQuestions": [
+      "How long have you been enjoying your favorite hobby?",
+      "Is there a hobby you've done on and off for a few years?",
+      "Have you binge-watched any great series or movies recently?",
+      "How do you usually make time for your hobbies during a busy week?",
+      "Now that you think about it, what's a hobby you've stuck to longer than you expected?"
+    ]
+  }
+}

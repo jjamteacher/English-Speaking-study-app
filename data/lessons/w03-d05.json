@@ -1,0 +1,194 @@
+{
+  "id": "w03-d05",
+  "week": 3,
+  "day": 5,
+  "date": "2027-01-08",
+  "phase": 1,
+  "correctionStyle": "balanced",
+  "topic": "친구·가족 초대 & 파티·모임 에피소드",
+  "grammarTitle": "수동태 (be p.p.) - 초대·개최·장식 & 모임 이야기",
+  "summary": "집들이, 생일 파티, 주말 모임에 초대받거나 행사가 열린 이야기를 수동태(be invited to, be held, be decorated with)로 자연스럽게 풀어냅니다.",
+  "expressions": [
+    {
+      "id": 1,
+      "badge": "표현 1",
+      "isFiller": false,
+      "expression": "be invited to",
+      "speakExpr": "be invited to a party",
+      "meaning": "(모임·집들이·결혼식 등에) 초대받다",
+      "example": "I was invited to my friend's housewarming party last Saturday.",
+      "exampleKo": "지난 토요일에 친구 집들이 파티에 초대받았어.",
+      "keywords": ["invited to"]
+    },
+    {
+      "id": 2,
+      "badge": "표현 2",
+      "isFiller": false,
+      "expression": "be held (at / in)",
+      "speakExpr": "be held at",
+      "meaning": "(행사·파티·페스티벌이 특정 장소/시간에) 열리다, 개최되다",
+      "example": "The outdoor music festival was held at the riverside park.",
+      "exampleKo": "야외 음악 페스티벌이 한강 공원에서 열렸어.",
+      "keywords": ["was held", "is held", "be held", "been held"]
+    },
+    {
+      "id": 3,
+      "badge": "표현 3",
+      "isFiller": false,
+      "expression": "be decorated with",
+      "speakExpr": "be decorated with",
+      "meaning": "~로 꾸며져 있다, 장식되어 있다",
+      "example": "The living room was decorated with warm fairy lights.",
+      "exampleKo": "거실이 따뜻한 전구 조명으로 꾸며져 있었어.",
+      "keywords": ["decorated with"]
+    },
+    {
+      "id": 4,
+      "badge": "표현 4",
+      "isFiller": false,
+      "expression": "get caught up in",
+      "speakExpr": "get caught up in",
+      "meaning": "(분위기·수다·일 등에) 푹 빠져들다, 휘말려 정신없다",
+      "example": "We got so caught up in talking that we forgot to take photos.",
+      "exampleKo": "수다에 너무 빠져들어서 사진 찍는 것도 깜빡했어.",
+      "keywords": ["caught up in"]
+    },
+    {
+      "id": 5,
+      "badge": "필러 (시간 벌기)",
+      "isFiller": true,
+      "expression": "By the way,",
+      "speakExpr": "By the way",
+      "meaning": "그런데 말이야 (자연스럽게 관련된 다른 에피소드나 질문으로 화제를 전환할 때)",
+      "example": "By the way, where was your friend's wedding held?",
+      "exampleKo": "그런데 말이야, 네 친구 결혼식은 어디서 열렸어?",
+      "keywords": ["by the way"]
+    }
+  ],
+  "grammar": {
+    "comparisons": [
+      {
+        "tag": "한국어식 직역 ❌",
+        "highlight": false,
+        "phrase": "The festival opened at the park. My friend invited me.",
+        "speakText": "The festival was held at the park.",
+        "explanation": "행사가 '열리다'를 <code>open</code>으로 쓰면 어색합니다! (가게 문 여는 건 open, 행사 개최는 <strong>be held</strong>)"
+      },
+      {
+        "tag": "원어민 모임/행사 수동태 ✅",
+        "highlight": true,
+        "phrase": "I was invited to a party that was held at a rooftop bar.",
+        "speakText": "I was invited to a party that was held at a rooftop bar.",
+        "explanation": "<strong>내가 초대받았다(I was invited)</strong> + <strong>어디서 열렸다(was held at)</strong>를 쓰면 모임 에피소드가 훨씬 세련돼집니다!"
+      }
+    ],
+    "formulas": [
+      {
+        "type": "초대받음",
+        "color": "indigo",
+        "formula": "I was invited to [모임/집들이] last weekend.",
+        "meaning": "지난 주말에 [모임]에 초대받았어.",
+        "example": "I was invited to a cozy dinner party last weekend."
+      },
+      {
+        "type": "개최 장소",
+        "color": "emerald",
+        "formula": "[행사/모임] was held at [장소].",
+        "meaning": "[행사]가 [장소]에서 열렸어.",
+        "example": "The family gathering was held at a traditional Korean restaurant."
+      },
+      {
+        "type": "분위기 장식",
+        "color": "amber",
+        "formula": "[공간] was decorated with [소품/조명].",
+        "meaning": "[공간]이 [소품]으로 꾸며져 있었어.",
+        "example": "The cafe was decorated with winter ornaments and candles."
+      }
+    ],
+    "proTip": "IH 탈출 포인트: OPIc 파티·페스티벌·명절 질문에서 <strong>was held at + was decorated with</strong> 콤보는 공간의 그림을 머릿속에 그려주는 최고의 묘사 도구입니다!"
+  },
+  "drills": [
+    {
+      "id": 1,
+      "prompt": "지난 주말에 친한 친구 집들이 파티에 초대받았어.",
+      "hint": "was invited to my close friend's housewarming party last weekend",
+      "modelAnswer": "I was invited to my close friend's housewarming party last weekend.",
+      "altAnswer": "Last weekend, I got invited to a close friend's housewarming."
+    },
+    {
+      "id": 2,
+      "prompt": "그 와인 페스티벌은 강변 공원에서 열렸어.",
+      "hint": "wine festival was held at the riverside park",
+      "modelAnswer": "That wine festival was held at the riverside park.",
+      "altAnswer": "The wine festival was held outdoors at a park by the river."
+    },
+    {
+      "id": 3,
+      "prompt": "식당 안이 따뜻한 조명과 예쁜 꽃들로 꾸며져 있었어.",
+      "hint": "restaurant was decorated with warm lights and pretty flowers",
+      "modelAnswer": "The restaurant was decorated with warm lights and pretty flowers.",
+      "altAnswer": "Inside, the place was beautifully decorated with soft lighting and flowers."
+    },
+    {
+      "id": 4,
+      "prompt": "옛날 얘기하느라 너무 빠져들어서 막차 시간을 놓칠 뻔했어.",
+      "hint": "got so caught up in talking about old memories, almost missed the last train",
+      "modelAnswer": "We got so caught up in talking about old memories that I almost missed the last train.",
+      "altAnswer": "I got caught up in chatting with everyone and nearly missed my last subway."
+    },
+    {
+      "id": 5,
+      "prompt": "그런데 말이야, 너 최근에 기억에 남는 파티나 모임에 초대받은 적 있어?",
+      "hint": "By the way, have you been invited to any memorable party or gathering lately",
+      "modelAnswer": "By the way, have you been invited to any memorable party or gathering lately?",
+      "altAnswer": "By the way, have you gotten invited to any fun gatherings recently?"
+    },
+    {
+      "id": 6,
+      "prompt": "우리 가족 송년 모임은 매년 할머니 댁에서 열려.",
+      "hint": "family year-end gathering is held at my grandmother's house every year",
+      "modelAnswer": "Our family year-end gathering is held at my grandmother's house every year.",
+      "altAnswer": "Every year, our family gathering is held at my grandma's place."
+    },
+    {
+      "id": 7,
+      "prompt": "친구 집 거실이 센스 있는 포스터랑 식물들로 꾸며져 있더라.",
+      "hint": "living room was decorated with stylish posters and plants",
+      "modelAnswer": "My friend's living room was decorated with stylish posters and plants.",
+      "altAnswer": "The living room was nicely decorated with cool posters and lots of plants."
+    },
+    {
+      "id": 8,
+      "prompt": "파티 분위기에 푹 빠져들어서 시간 가는 줄 몰랐어.",
+      "hint": "got caught up in the party vibe, lost track of time",
+      "modelAnswer": "I got completely caught up in the party vibe and lost track of time.",
+      "altAnswer": "We got so caught up in the atmosphere that we lost track of time."
+    },
+    {
+      "id": 9,
+      "prompt": "그 야외 콘서트는 비가 와서 실내 공연장으로 옮겨져 열렸어.",
+      "hint": "outdoor concert was held indoors instead because of the rain",
+      "modelAnswer": "Because of the rain, the concert was held at an indoor venue instead.",
+      "altAnswer": "The concert had to be held indoors due to the rain."
+    },
+    {
+      "id": 10,
+      "prompt": "그런데 말이야, 집들이에 초대받으면 보통 무슨 선물을 챙겨가?",
+      "hint": "By the way, when you're invited to a housewarming, what gift",
+      "modelAnswer": "By the way, when you're invited to a housewarming party, what gift do you usually bring?",
+      "altAnswer": "By the way, what do you usually pick up when you get invited to a housewarming?"
+    }
+  ],
+  "freeTalk": {
+    "scenario": "친구와 최근 초대받았던 집들이·생일 모임·페스티벌 분위기, 공간 장식, 그리고 재미있었던 에피소드를 나누는 상황입니다.",
+    "goal": "be invited to / be held / be decorated with 수동태로 공간과 상황을 묘사하고, 오늘 표현 5개(be invited to, be held, be decorated with, get caught up in, By the way)를 써보세요!",
+    "starterQuestion": "Have you been invited to any fun housewarming parties, weddings, or gatherings recently? Where was it held?",
+    "followUpQuestions": [
+      "What's the most memorable festival or party you've ever been to, and how was it decorated?",
+      "When you're invited to a friend's place for dinner, what do you usually bring as a gift?",
+      "Have you ever gotten so caught up in a conversation or game at a party that you stayed way later than planned?",
+      "By the way, do you enjoy hosting people at your home, or do you prefer being invited?",
+      "Where are your family holiday gatherings usually held?"
+    ]
+  }
+}

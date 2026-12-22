@@ -1,0 +1,194 @@
+{
+  "id": "w03-d02",
+  "week": 3,
+  "day": 2,
+  "date": "2027-01-05",
+  "phase": 1,
+  "correctionStyle": "balanced",
+  "topic": "여행 일정 & 교통·날씨 변수",
+  "grammarTitle": "구어체 수동태 (get + p.p.) - 갑작스러운 취소·연기·변수",
+  "summary": "원어민 일상 회화에서 '갑자기 취소됐다/미뤄졌다/갇혔다' 같은 예상치 못한 사건을 말할 때 be p.p.보다 훨씬 생생한 get + p.p. 수동태를 익힙니다.",
+  "expressions": [
+    {
+      "id": 1,
+      "badge": "표현 1",
+      "isFiller": false,
+      "expression": "get pushed back",
+      "speakExpr": "get pushed back",
+      "meaning": "(일정·비행기·예약 시간이) 뒤로 미뤄지다, 연기되다",
+      "example": "Our flight got pushed back by two hours because of the storm.",
+      "exampleKo": "폭풍 때문에 우리 비행기가 두 시간이나 미뤄졌어.",
+      "keywords": ["pushed back"]
+    },
+    {
+      "id": 2,
+      "badge": "표현 2",
+      "isFiller": false,
+      "expression": "get canceled",
+      "speakExpr": "get canceled",
+      "meaning": "(여행·공연·골프 라운딩 등이) 갑자기 취소되다",
+      "example": "Our outdoor golf round got canceled due to heavy rain.",
+      "exampleKo": "폭우 때문에 우리 야외 골프 라운딩이 취소됐어.",
+      "keywords": ["canceled", "cancelled"]
+    },
+    {
+      "id": 3,
+      "badge": "표현 3",
+      "isFiller": false,
+      "expression": "be stuck in",
+      "speakExpr": "be stuck in traffic",
+      "meaning": "(교통체증·공항·긴 줄 등에) 꼼짝 못 하고 갇히다",
+      "example": "We were stuck in traffic for almost two hours on our way back.",
+      "exampleKo": "돌아오는 길에 교통체증에 거의 두 시간이나 갇혀 있었어.",
+      "keywords": ["stuck in"]
+    },
+    {
+      "id": 4,
+      "badge": "표현 4",
+      "isFiller": false,
+      "expression": "be packed with",
+      "speakExpr": "be packed with people",
+      "meaning": "(사람·관광객으로) 발 디딜 틈 없이 꽉 차다, 북적이다",
+      "example": "The airport terminal was packed with holiday travelers.",
+      "exampleKo": "공항 터미널이 연휴 여행객들로 발 디딜 틈 없이 꽉 찼더라.",
+      "keywords": ["packed with", "was packed", "is packed"]
+    },
+    {
+      "id": 5,
+      "badge": "필러 (시간 벌기)",
+      "isFiller": true,
+      "expression": "The thing is,",
+      "speakExpr": "The thing is",
+      "meaning": "문제는 말이야, 중요한 건 (갑작스러운 변수나 속사정을 설명할 때)",
+      "example": "The thing is, our ferry got canceled right before boarding.",
+      "exampleKo": "문제는 말이야, 탑승 직전에 배가 취소돼 버린 거야.",
+      "keywords": ["the thing is"]
+    }
+  ],
+  "grammar": {
+    "comparisons": [
+      {
+        "tag": "차분한 사실 (be p.p.)",
+        "highlight": false,
+        "phrase": "Our flight was delayed.",
+        "speakText": "Our flight was delayed.",
+        "explanation": "뉴스나 안내 방송처럼 객관적인 사실을 차분히 말할 때 씁니다."
+      },
+      {
+        "tag": "생생한 구어체 사건 (get p.p.) ✅",
+        "highlight": true,
+        "phrase": "Our flight got pushed back / got canceled!",
+        "speakText": "Our flight got pushed back by two hours.",
+        "explanation": "회화에서는 예상치 못한 변화·당황스러운 사건에 <strong>get + p.p.</strong>를 쓰면 “갑자기 ~돼 버렸어!”라는 현장감이 확 살아납니다!"
+      }
+    ],
+    "formulas": [
+      {
+        "type": "일정 연기",
+        "color": "amber",
+        "formula": "[일정/비행기] got pushed back by [시간].",
+        "meaning": "[일정]이 [시간]만큼 뒤로 미뤄졌어.",
+        "example": "Our dinner reservation got pushed back by 30 minutes."
+      },
+      {
+        "type": "갑작스러운 취소",
+        "color": "rose",
+        "formula": "[계획] got canceled because of [원인].",
+        "meaning": "[원인] 때문에 [계획]이 취소돼 버렸어.",
+        "example": "The outdoor concert got canceled because of the rain."
+      },
+      {
+        "type": "혼잡/정체 상태",
+        "color": "indigo",
+        "formula": "We were stuck in traffic / The place was packed with [사람들].",
+        "meaning": "교통체증에 갇혔어 / [사람들]로 꽉 찼어.",
+        "example": "The highway was packed with cars, so we got stuck in traffic."
+      }
+    ],
+    "proTip": "IH 탈출 포인트: OPIc 돌발/여행 문제에서 <strong>got pushed back, got canceled, got stuck in traffic</strong> 세 개만 입에 붙여두면 어떤 여행 트러블 에피소드도 막힘없이 술술 말할 수 있습니다!"
+  },
+  "drills": [
+    {
+      "id": 1,
+      "prompt": "폭설 때문에 우리 비행기가 세 시간이나 뒤로 미뤄졌어.",
+      "hint": "flight got pushed back by three hours because of heavy snow",
+      "modelAnswer": "Our flight got pushed back by three hours because of heavy snow.",
+      "altAnswer": "Because of the heavy snow, our flight got pushed back three hours."
+    },
+    {
+      "id": 2,
+      "prompt": "주말에 가기로 한 골프 라운딩이 비 때문에 취소돼 버렸어.",
+      "hint": "weekend golf round got canceled because of the rain",
+      "modelAnswer": "Our weekend golf round got canceled because of the rain.",
+      "altAnswer": "The golf outing we planned for the weekend got canceled due to rain."
+    },
+    {
+      "id": 3,
+      "prompt": "집에 돌아오는 길에 고속도로 교통체증에 두 시간이나 갇혀 있었어.",
+      "hint": "were stuck in highway traffic for two hours on the way home",
+      "modelAnswer": "We were stuck in highway traffic for two hours on the way home.",
+      "altAnswer": "On our way back home, we got stuck in traffic for two hours."
+    },
+    {
+      "id": 4,
+      "prompt": "연휴라서 공항이 여행객들로 발 디딜 틈 없이 꽉 찼더라.",
+      "hint": "airport was packed with travelers because of the holiday",
+      "modelAnswer": "Because it was a holiday, the airport was packed with travelers.",
+      "altAnswer": "The airport was totally packed with holiday travelers."
+    },
+    {
+      "id": 5,
+      "prompt": "문제는 말이야, 호텔 체크인 시간이 갑자기 한 시간 미뤄진 거야.",
+      "hint": "The thing is, hotel check-in time got pushed back by an hour",
+      "modelAnswer": "The thing is, our hotel check-in time suddenly got pushed back by an hour.",
+      "altAnswer": "The thing is, check-in at the hotel got pushed back an hour."
+    },
+    {
+      "id": 6,
+      "prompt": "강풍 때문에 제주도 가는 배편이 취소된 적 있어?",
+      "hint": "Has your ferry to Jeju ever gotten canceled because of strong winds",
+      "modelAnswer": "Has your ferry to Jeju ever gotten canceled because of strong winds?",
+      "altAnswer": "Have you ever had a ferry to Jeju get canceled due to strong wind?"
+    },
+    {
+      "id": 7,
+      "prompt": "그 야시장은 금요일 밤마다 관광객들로 엄청 북적여.",
+      "hint": "night market is packed with tourists every Friday night",
+      "modelAnswer": "That night market is packed with tourists every Friday night.",
+      "altAnswer": "Every Friday night, that night market gets packed with visitors."
+    },
+    {
+      "id": 8,
+      "prompt": "교통체증에 갇혀서 영화 시작 부분을 놓쳐버렸어.",
+      "hint": "got stuck in traffic, missed the beginning of the movie",
+      "modelAnswer": "We got stuck in traffic, so we missed the beginning of the movie.",
+      "altAnswer": "Because we were stuck in traffic, we missed out on the start of the movie."
+    },
+    {
+      "id": 9,
+      "prompt": "문제는, 원래 예약한 투어가 취소돼서 계획을 다 바꿔야 했던 거야.",
+      "hint": "The thing is, tour we booked got canceled, had to change all our plans",
+      "modelAnswer": "The thing is, the tour we booked got canceled, so we had to change all our plans.",
+      "altAnswer": "The thing is, our tour got canceled and we ended up changing our whole schedule."
+    },
+    {
+      "id": 10,
+      "prompt": "다행히 저녁 약속이 30분 미뤄져서 제시간에 도착할 수 있었어.",
+      "hint": "dinner plan got pushed back by 30 minutes, arrived on time",
+      "modelAnswer": "Luckily, our dinner plan got pushed back by 30 minutes, so I made it on time.",
+      "altAnswer": "Thankfully, dinner got pushed back half an hour, so I wasn't late."
+    }
+  ],
+  "freeTalk": {
+    "scenario": "여행이나 외출 중에 비행기 연착, 갑작스러운 취소, 극심한 교통체증 같은 변수를 겪었던 에피소드를 친구에게 생생하게 들려주는 상황입니다.",
+    "goal": "get + p.p. 수동태를 적극 활용하면서 오늘 표현 5개(get pushed back, get canceled, be stuck in, be packed with, The thing is)를 대화 속에서 써보세요!",
+    "starterQuestion": "Have you ever had a trip or weekend plan suddenly get canceled or pushed back? What happened?",
+    "followUpQuestions": [
+      "What's the worst traffic jam you've ever been stuck in on a weekend or holiday?",
+      "How do you usually pass the time if your flight or train gets pushed back?",
+      "Do you enjoy lively places that are packed with people, or do you prefer quiet spots?",
+      "The thing is, when outdoor plans get canceled because of rain, what's your go-to backup plan?",
+      "Have you ever visited a famous tourist spot that was way more packed than you expected?"
+    ]
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "id": "w04-d05",
+  "week": 4,
+  "day": 5,
+  "date": "2027-01-15",
+  "phase": 1,
+  "correctionStyle": "balanced",
+  "topic": "지나간 작은 후회 & 여행·쇼핑 교훈",
+  "grammarTitle": "조동사 + have p.p. 입문 (should have p.p. / could have p.p.)",
+  "summary": "과거에 '~했어야 했는데(후회: should have p.p.)', '~할 수도 있었는데(아쉬움: could have p.p.)'라는 가장 원어민다운 후회·아쉬움 뉘앙스를 익힙니다.",
+  "expressions": [
+    {
+      "id": 1,
+      "badge": "표현 1",
+      "isFiller": false,
+      "expression": "should have known",
+      "speakExpr": "I should have known",
+      "meaning": "진작에 알았어야 했는데, 그럴 줄 알았어야 했는데!",
+      "example": "I should have known the beach would be freezing in January.",
+      "exampleKo": "1월에 바닷가가 엄청 추울 거라는 걸 진작에 알았어야 했는데!",
+      "keywords": ["should have known", "should've known"]
+    },
+    {
+      "id": 2,
+      "badge": "표현 2",
+      "isFiller": false,
+      "expression": "in hindsight",
+      "speakExpr": "In hindsight",
+      "meaning": "돌이켜 생각해 보면, 지나고 나서 보니",
+      "example": "In hindsight, I should have booked the earlier flight.",
+      "exampleKo": "지나고 나서 보니 더 이른 비행기를 예약했어야 했어.",
+      "keywords": ["in hindsight"]
+    },
+    {
+      "id": 3,
+      "badge": "표현 3",
+      "isFiller": false,
+      "expression": "second-guess",
+      "speakExpr": "second guess myself",
+      "meaning": "(이미 내린 결정을) 뒤늦게 의심하다, 갈팡질팡 후회하다",
+      "example": "I kept second-guessing my choice of hotel, but it turned out fine.",
+      "exampleKo": "호텔 선택을 계속 뒤늦게 의심했는데, 알고 보니 괜찮았어.",
+      "keywords": ["second-guess", "second guess", "second-guessing", "second guessing"]
+    },
+    {
+      "id": 4,
+      "badge": "표현 4",
+      "isFiller": false,
+      "expression": "learn the hard way",
+      "speakExpr": "learn the hard way",
+      "meaning": "직접 고생해 보고 뼈저리게 배우다",
+      "example": "I learned the hard way that I should always check reviews first.",
+      "exampleKo": "리뷰를 꼭 먼저 확인해야 한다는 걸 직접 당해보고 뼈저리게 배웠어.",
+      "keywords": ["learn the hard way", "learned the hard way", "learnt the hard way"]
+    },
+    {
+      "id": 5,
+      "badge": "필러 (시간 벌기)",
+      "isFiller": true,
+      "expression": "Looking back,",
+      "speakExpr": "Looking back",
+      "meaning": "돌아보면, 예전 일을 생각해 보면 (후회나 성장 에피소드를 꺼낼 때)",
+      "example": "Looking back, we could have saved so much time by taking the train.",
+      "exampleKo": "돌아보면 기차를 탔으면 시간을 엄청 아낄 수 있었을 텐데.",
+      "keywords": ["looking back"]
+    }
+  ],
+  "grammar": {
+    "comparisons": [
+      {
+        "tag": "현재 조언 (should + 동사원형)",
+        "highlight": false,
+        "phrase": "I should bring an umbrella.",
+        "speakText": "I should bring an umbrella.",
+        "explanation": "지금/앞으로 우산을 챙겨야 한다는 <strong>현재·미래의 판단</strong>입니다."
+      },
+      {
+        "tag": "과거 후회 (should have + p.p.) ✅",
+        "highlight": true,
+        "phrase": "I should've brought an umbrella! (안 챙겨서 비 맞음)",
+        "speakText": "I should have brought an umbrella.",
+        "explanation": "조동사 뒤에 <strong>have + p.p.</strong>를 붙이면 타임머신을 타고 과거로 가서 <strong>“~했어야 했는데(안 함)” / “~할 수도 있었는데(아쉬움)”</strong>가 됩니다!"
+      }
+    ],
+    "formulas": [
+      {
+        "type": "안 해서 후회",
+        "color": "rose",
+        "formula": "I should've (should have) + p.p. ~.",
+        "meaning": "~했어야 했는데 (안 해서 후회돼).",
+        "example": "I should've packed a warmer coat for the trip."
+      },
+      {
+        "type": "해서 후회",
+        "color": "amber",
+        "formula": "I shouldn't have + p.p. ~.",
+        "meaning": "~하지 말았어야 했는데 (해버려서 후회돼).",
+        "example": "I shouldn't have drunk coffee at 9 p.m."
+      },
+      {
+        "type": "아쉬운 가능성",
+        "color": "indigo",
+        "formula": "We could've (could have) + p.p. ~.",
+        "meaning": "우리 ~할 수도 있었는데 (아쉽다).",
+        "example": "We could've avoided the crowd if we'd left earlier."
+      }
+    ],
+    "proTip": "IH 탈출 포인트: 원어민은 'should have'를 <strong>should've(슈더브)</strong>로 부드럽게 줄여 발음합니다! 'I should've checked first', 'I shouldn't have bought it' 두 문장만 입에 익혀도 엄청 고급스러워집니다."
+  },
+  "drills": [
+    {
+      "id": 1,
+      "prompt": "지나고 나서 보니 우산을 챙겼어야 했어.",
+      "hint": "In hindsight, I should've brought an umbrella",
+      "modelAnswer": "In hindsight, I should've brought an umbrella.",
+      "altAnswer": "In hindsight, I really should have packed an umbrella."
+    },
+    {
+      "id": 2,
+      "prompt": "밤 10시에 커피를 마시지 말았어야 했는데, 잠을 못 잤어.",
+      "hint": "I shouldn't have drunk coffee at 10 p.m., couldn't sleep",
+      "modelAnswer": "I shouldn't have drunk coffee at 10 p.m.—I couldn't sleep at all.",
+      "altAnswer": "I shouldn't have had coffee so late at night."
+    },
+    {
+      "id": 3,
+      "prompt": "주말에 그 인기 카페가 붐빌 거라는 걸 진작에 알았어야 했는데!",
+      "hint": "I should've known that popular cafe would be crowded on the weekend",
+      "modelAnswer": "I should've known that popular cafe would be packed on the weekend!",
+      "altAnswer": "I should have known it would be crowded on a Saturday."
+    },
+    {
+      "id": 4,
+      "prompt": "돌아보면, 우리 30분만 일찍 출발했으면 줄을 안 설 수도 있었을 텐데.",
+      "hint": "Looking back, we could've avoided the line",
+      "modelAnswer": "Looking back, we could've avoided the line by leaving 30 minutes earlier.",
+      "altAnswer": "Looking back, we could have skipped the wait if we left earlier."
+    },
+    {
+      "id": 5,
+      "prompt": "충동구매는 후회한다는 걸 직접 당해보고 뼈저리게 배웠어.",
+      "hint": "learned the hard way not to buy things on impulse",
+      "modelAnswer": "I learned the hard way that I shouldn't buy expensive things on impulse.",
+      "altAnswer": "I learned the hard way about impulse shopping."
+    },
+    {
+      "id": 6,
+      "prompt": "이미 예약해 놓고 호텔 선택을 계속 뒤늦게 의심했어.",
+      "hint": "kept second-guessing my hotel choice after booking",
+      "modelAnswer": "Even after booking, I kept second-guessing my hotel choice.",
+      "altAnswer": "I kept second-guessing whether I picked the right hotel."
+    },
+    {
+      "id": 7,
+      "prompt": "지나고 나서 보니 그 한정판 신발을 세일할 때 샀어야 했어!",
+      "hint": "In hindsight, I should've bought those sneakers while they were on sale",
+      "modelAnswer": "In hindsight, I should've bought those limited sneakers while they were on sale!",
+      "altAnswer": "In hindsight, I should have picked up those shoes on sale."
+    },
+    {
+      "id": 8,
+      "prompt": "너 여행 가기 전에 날씨를 확인했어야 했는데, 너무 얇게 입었더라.",
+      "hint": "should've checked the weather before the trip, dressed too lightly",
+      "modelAnswer": "I should've checked the weather before the trip—I dressed way too lightly.",
+      "altAnswer": "I should have checked the forecast because my jacket was too thin."
+    },
+    {
+      "id": 9,
+      "prompt": "돌아보면, 그때 혼자서라도 그 콘서트에 갈 수도 있었을 텐데 아쉽네.",
+      "hint": "Looking back, I could've gone to that concert even by myself",
+      "modelAnswer": "Looking back, I could've gone to that concert even by myself.",
+      "altAnswer": "Looking back, I should've just gone to the concert alone."
+    },
+    {
+      "id": 10,
+      "prompt": "맛집 브레이크 타임을 꼭 확인해야 한다는 걸 뼈저리게 배웠어.",
+      "hint": "learned the hard way to always check restaurant break times",
+      "modelAnswer": "I learned the hard way that you should always check restaurant break times first.",
+      "altAnswer": "I learned the hard way to check opening hours before going to a restaurant."
+    }
+  ],
+  "freeTalk": {
+    "scenario": "친구와 여행·쇼핑·일상에서 '아, 그때 그럴 걸!' 했던 소소한 후회와 직접 겪고 배운 교훈을 웃으며 나누는 상황입니다.",
+    "goal": "should've / shouldn't have / could've p.p. 패턴을 적극 써보고, 오늘 표현 5개(should have known, in hindsight, second-guess, learn the hard way, Looking back)를 대화에 녹여보세요!",
+    "starterQuestion": "Looking back on your recent trips or purchases, is there anything you think 'In hindsight, I should've done that differently'?",
+    "followUpQuestions": [
+      "Have you ever learned something the hard way while traveling or cooking?",
+      "Is there something you shouldn't have bought, or something you should've bought when you had the chance?",
+      "Do you tend to second-guess your decisions after making a big purchase or reservation?",
+      "Tell me about a funny time you thought 'I should have known!'",
+      "Looking back, what's a small daily habit you wish you could've started a year earlier?"
+    ]
+  }
+}

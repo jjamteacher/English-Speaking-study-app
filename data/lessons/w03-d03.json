@@ -1,0 +1,194 @@
+{
+  "id": "w03-d03",
+  "week": 3,
+  "day": 3,
+  "date": "2027-01-06",
+  "phase": 1,
+  "correctionStyle": "balanced",
+  "topic": "온라인 쇼핑·택배 & 교환/환불 해프닝",
+  "grammarTitle": "수동태 (be / get p.p.) - 배송·파손·포함 여부 말하기",
+  "summary": "택배가 도착하거나 파손되고, 옵션이 포함되거나 품절되는 일상 쇼핑 상황을 사물 주어 수동태로 정확하게 표현하는 연습입니다.",
+  "expressions": [
+    {
+      "id": 1,
+      "badge": "표현 1",
+      "isFiller": false,
+      "expression": "be delivered",
+      "speakExpr": "be delivered",
+      "meaning": "(택배·음식이) 배송되다, 배달되다",
+      "example": "My package was delivered to the wrong address!",
+      "exampleKo": "내 택배가 엉뚱한 주소로 배송돼 버렸어!",
+      "keywords": ["delivered"]
+    },
+    {
+      "id": 2,
+      "badge": "표현 2",
+      "isFiller": false,
+      "expression": "be out of stock",
+      "speakExpr": "be out of stock",
+      "meaning": "(온라인·매장에서) 재고가 없다, 일시 품절 상태다",
+      "example": "My size was out of stock everywhere online.",
+      "exampleKo": "내 사이즈는 온라인 어디서나 다 재고가 없더라.",
+      "keywords": ["out of stock"]
+    },
+    {
+      "id": 3,
+      "badge": "표현 3",
+      "isFiller": false,
+      "expression": "be included",
+      "speakExpr": "be included",
+      "meaning": "(조식·배송비·구성품 등이) 포함되어 있다",
+      "example": "Free breakfast was included in the hotel price.",
+      "exampleKo": "호텔 가격에 무료 조식이 포함되어 있었어.",
+      "keywords": ["included"]
+    },
+    {
+      "id": 4,
+      "badge": "표현 4",
+      "isFiller": false,
+      "expression": "get damaged",
+      "speakExpr": "get damaged",
+      "meaning": "(배송·이동 중 물건이) 파손되다, 손상되다",
+      "example": "The glass mug got damaged during shipping.",
+      "exampleKo": "유리 머그컵이 배송 중에 깨져 버렸어.",
+      "keywords": ["damaged"]
+    },
+    {
+      "id": 5,
+      "badge": "필러 (시간 벌기)",
+      "isFiller": true,
+      "expression": "On top of that,",
+      "speakExpr": "On top of that",
+      "meaning": "게다가, 설상가상으로 (불편한 점이나 좋은 점을 하나 더 얹을 때)",
+      "example": "The box arrived late, and on top of that, the item got damaged.",
+      "exampleKo": "택배가 늦게 왔는데, 설상가상으로 물건까지 파손돼 있었어.",
+      "keywords": ["on top of that"]
+    }
+  ],
+  "grammar": {
+    "comparisons": [
+      {
+        "tag": "어색한 직역 ❌",
+        "highlight": false,
+        "phrase": "The delivery man damaged my box. The price includes tax.",
+        "speakText": "My box got damaged during shipping.",
+        "explanation": "누가 파손시켰는지 모르는 배송 사고나 구성품 설명에 사람을 주어로 쓰면 부자연스럽습니다."
+      },
+      {
+        "tag": "자연스러운 쇼핑 수동태 ✅",
+        "highlight": true,
+        "phrase": "My box got damaged. Shipping is included!",
+        "speakText": "My box got damaged, and shipping was included.",
+        "explanation": "<strong>물건·배송·가격</strong>을 주어로 놓고 <code>was delivered / got damaged / is included</code>를 쓰면 클레임이나 후기 설명이 엄청 깔끔해집니다!"
+      }
+    ],
+    "formulas": [
+      {
+        "type": "배송 완료/오배송",
+        "color": "indigo",
+        "formula": "My order was delivered (early / late / to the wrong place).",
+        "meaning": "내 주문이 (일찍 / 늦게 / 엉뚱한 곳으로) 배송됐어.",
+        "example": "My groceries were delivered right to my front door."
+      },
+      {
+        "type": "파손 사고",
+        "color": "rose",
+        "formula": "[물건] got damaged during shipping / on the way.",
+        "meaning": "[물건]이 배송 중에 파손됐어.",
+        "example": "The wine glass got damaged during delivery."
+      },
+      {
+        "type": "포함 여부",
+        "color": "emerald",
+        "formula": "Is [항목] included in the price?",
+        "meaning": "가격에 [항목]이 포함되어 있나요?",
+        "example": "Shipping is included if you spend over 50 dollars."
+      }
+    ],
+    "proTip": "IH 탈출 포인트: <strong>On top of that(게다가)</strong>은 좋은 일과 나쁜 일 둘 다에 쓸 수 있는 최고급 연결 필러입니다! 문장을 2개 이어 붙일 때 'And also' 대신 꼭 써보세요."
+  },
+  "drills": [
+    {
+      "id": 1,
+      "prompt": "내가 주문한 택배가 어제 새벽에 문 앞으로 배송됐어.",
+      "hint": "package I ordered was delivered to my front door early yesterday",
+      "modelAnswer": "The package I ordered was delivered to my front door early yesterday morning.",
+      "altAnswer": "My order was delivered right to my door yesterday morning."
+    },
+    {
+      "id": 2,
+      "prompt": "유리 컵을 주문했는데 배송 중에 깨져 버렸어.",
+      "hint": "ordered a glass cup, got damaged during shipping",
+      "modelAnswer": "I ordered a glass cup, and it got damaged during shipping.",
+      "altAnswer": "The glass cup I bought online got damaged during delivery."
+    },
+    {
+      "id": 3,
+      "prompt": "마음에 드는 신발을 찾았는데 내 사이즈가 재고가 없더라.",
+      "hint": "found shoes I liked, my size was out of stock",
+      "modelAnswer": "I found a pair of shoes I really liked, but my size was out of stock.",
+      "altAnswer": "I wanted to buy those shoes, yet my size was completely out of stock."
+    },
+    {
+      "id": 4,
+      "prompt": "이 가격에 배송비도 포함되어 있나요?",
+      "hint": "Is shipping included in this price",
+      "modelAnswer": "Is shipping included in this price?",
+      "altAnswer": "Does this price mean delivery is included?"
+    },
+    {
+      "id": 5,
+      "prompt": "배달이 30분이나 늦었는데, 설상가상으로 음식이 다 식어 있었어.",
+      "hint": "delivery was 30 minutes late, On top of that, food was cold",
+      "modelAnswer": "The delivery was 30 minutes late, and on top of that, the food was completely cold.",
+      "altAnswer": "Our food was delivered late, and on top of that, it arrived cold."
+    },
+    {
+      "id": 6,
+      "prompt": "너 택배가 엉뚱한 집으로 잘못 배송된 적 있어?",
+      "hint": "Has your package ever been delivered to the wrong address",
+      "modelAnswer": "Has your package ever been delivered to the wrong address?",
+      "altAnswer": "Have you ever had a package delivered to the wrong house?"
+    },
+    {
+      "id": 7,
+      "prompt": "다행히 고객센터에 연락했더니 바로 새 제품으로 교환해 줬어.",
+      "hint": "contacted customer service, it was replaced right away",
+      "modelAnswer": "Thankfully, I contacted customer service, and it was replaced with a new one right away.",
+      "altAnswer": "I called customer service, and my damaged item got exchanged immediately."
+    },
+    {
+      "id": 8,
+      "prompt": "그 호텔은 위치도 좋았고, 게다가 무료 조식까지 포함되어 있었어.",
+      "hint": "great location, on top of that, free breakfast was included",
+      "modelAnswer": "The hotel had a great location, and on top of that, free breakfast was included.",
+      "altAnswer": "The hotel was in an awesome spot, and on top of that, breakfast was included."
+    },
+    {
+      "id": 9,
+      "prompt": "인기 있는 컬러는 벌써 다 재고가 소진됐더라.",
+      "hint": "popular colors were already out of stock",
+      "modelAnswer": "All the popular colors were already out of stock.",
+      "altAnswer": "The most popular colors are already out of stock."
+    },
+    {
+      "id": 10,
+      "prompt": "포장이 꼼꼼하게 되어 있어서 깨지지 않고 안전하게 배송됐어.",
+      "hint": "packed carefully, delivered safely without getting damaged",
+      "modelAnswer": "It was packed really carefully, so it was delivered safely without getting damaged.",
+      "altAnswer": "Because it was wrapped well, it got delivered safely and didn't get damaged."
+    }
+  ],
+  "freeTalk": {
+    "scenario": "온라인 쇼핑이나 음식 배달에서 겪은 오배송·파손·품절 해프닝, 또는 반대로 엄청 만족했던 배송 경험에 대해 이야기하는 상황입니다.",
+    "goal": "물건을 주어로 둔 수동태(was delivered, got damaged, is included)와 오늘 표현 5개(be delivered, be out of stock, be included, get damaged, On top of that)를 자연스럽게 써보세요!",
+    "starterQuestion": "Do you shop online often? Have you ever received a package that got damaged or was delivered to the wrong place?",
+    "followUpQuestions": [
+      "What do you usually do when an item you really want is out of stock?",
+      "Have you ever had a food delivery arrive super late—and on top of that, something was missing?",
+      "When you book a hotel or buy something online, what extras do you love seeing included?",
+      "Do you prefer getting groceries delivered to your door or picking them up in person?",
+      "Tell me about a time customer service solved a delivery problem really well for you."
+    ]
+  }
+}

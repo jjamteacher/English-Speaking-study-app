@@ -1,0 +1,194 @@
+{
+  "id": "w02-d04",
+  "week": 2,
+  "day": 4,
+  "date": "2026-12-31",
+  "phase": 1,
+  "correctionStyle": "balanced",
+  "topic": "운동·건강 & 새해 다짐",
+  "grammarTitle": "현재완료 (have p.p.) - 계속 (since + 과거 절 & 변화 표현)",
+  "summary": "건강 관리, 운동 루틴, 새해 다짐을 얼마나 꾸준히 지켜왔는지 'since + 과거 문장' 구조와 함께 생생하게 표현하는 훈련입니다.",
+  "expressions": [
+    {
+      "id": 1,
+      "badge": "표현 1",
+      "isFiller": false,
+      "expression": "work out",
+      "speakExpr": "work out",
+      "meaning": "운동하다 (헬스, 홈트, 웨이트 등 전반적인 운동)",
+      "example": "I've been working out three times a week since January.",
+      "exampleKo": "1월부터 일주일에 세 번씩 쭉 운동하고 있어.",
+      "keywords": ["work out", "worked out", "working out"]
+    },
+    {
+      "id": 2,
+      "badge": "표현 2",
+      "isFiller": false,
+      "expression": "in shape",
+      "speakExpr": "stay in shape",
+      "meaning": "건강한 몸 상태인, 체력이 좋은 (stay in shape / get in shape)",
+      "example": "I've been swimming to stay in shape.",
+      "exampleKo": "체력을 유지하려고 계속 수영을 다니고 있어.",
+      "keywords": ["in shape"]
+    },
+    {
+      "id": 3,
+      "badge": "표현 3",
+      "isFiller": false,
+      "expression": "keep up with",
+      "speakExpr": "keep up with",
+      "meaning": "(목표·페이스·일정 등을) 뒤처지지 않고 꾸준히 따라가다",
+      "example": "It's been hard to keep up with my running goal in the cold.",
+      "exampleKo": "추운 날씨에 러닝 목표를 꾸준히 따라가기가 쉽지 않았어.",
+      "keywords": ["keep up with", "kept up with", "keeping up with"]
+    },
+    {
+      "id": 4,
+      "badge": "표현 4",
+      "isFiller": false,
+      "expression": "sleep in",
+      "speakExpr": "sleep in",
+      "meaning": "(주말·휴일에) 늦잠 자다",
+      "example": "I haven't slept in on a Sunday for over a month.",
+      "exampleKo": "한 달 넘게 일요일에 늦잠을 못 자봤어.",
+      "keywords": ["sleep in", "slept in", "sleeping in"]
+    },
+    {
+      "id": 5,
+      "badge": "필러 (시간 벌기)",
+      "isFiller": true,
+      "expression": "So far,",
+      "speakExpr": "So far",
+      "meaning": "지금까지는 (현재완료와 최강 궁합! 지금까지의 경과를 말할 때)",
+      "example": "So far, I've kept up with my stretching routine every night.",
+      "exampleKo": "지금까지는 매일 밤 스트레칭 루틴을 잘 지켜오고 있어.",
+      "keywords": ["so far"]
+    }
+  ],
+  "grammar": {
+    "comparisons": [
+      {
+        "tag": "기본 since (단어)",
+        "highlight": false,
+        "phrase": "since last month / since 2025",
+        "speakText": "I have been working out since last month.",
+        "explanation": "단순한 시점 명사만 붙이는 기초 패턴입니다."
+      },
+      {
+        "tag": "IH 확장 since + 주어 + 과거동사 ✅",
+        "highlight": true,
+        "phrase": "I've felt much better since I started working out.",
+        "speakText": "I have felt much better since I started working out.",
+        "explanation": "<code>since + 주어 + 과거동사</code>를 붙이면 “내가 운동을 시작한 이후로 쭉 ~해졌어”처럼 <strong>자연스러운 복문</strong>이 됩니다!"
+      }
+    ],
+    "formulas": [
+      {
+        "type": "since + 과거 절",
+        "color": "indigo",
+        "formula": "I've + p.p. ~ since I [과거동사] ~.",
+        "meaning": "내가 ~한 이후로 쭉 ...해왔어.",
+        "example": "I've slept much better since I started working out."
+      },
+      {
+        "type": "지금까지 성과",
+        "color": "emerald",
+        "formula": "So far, I've + p.p. ~.",
+        "meaning": "지금까지는 ~해왔어.",
+        "example": "So far, I've gone to the gym twelve times this month."
+      },
+      {
+        "type": "체력 유지 목적",
+        "color": "sky",
+        "formula": "I've been + ~ing to stay in shape.",
+        "meaning": "건강/체력을 유지하려고 쭉 ~하고 있어.",
+        "example": "I've been playing golf and walking to stay in shape."
+      }
+    ],
+    "proTip": "IH 탈출 포인트: <strong>since 뒤에는 반드시 단순 과거</strong>(since I started), <strong>앞 문장은 현재완료</strong>(I've felt)가 옵니다! 이 시제 짝꿍만 정확히 지켜도 문법 점수가 확 올라갑니다."
+  },
+  "drills": [
+    {
+      "id": 1,
+      "prompt": "운동을 시작한 이후로 잠을 훨씬 더 잘 자고 있어.",
+      "hint": "I've slept much better since I started working out",
+      "modelAnswer": "I've slept much better since I started working out.",
+      "altAnswer": "I've been sleeping so much better since I began working out."
+    },
+    {
+      "id": 2,
+      "prompt": "지금까지는 주 3회 운동 목표를 잘 따라가고 있어.",
+      "hint": "So far, I've kept up with my goal of working out three times a week",
+      "modelAnswer": "So far, I've kept up with my goal of working out three times a week.",
+      "altAnswer": "So far, I've managed to keep up with working out three times a week."
+    },
+    {
+      "id": 3,
+      "prompt": "건강을 유지하려고 몇 달째 꾸준히 걷고 있어.",
+      "hint": "I've been walking regularly for a few months to stay in shape",
+      "modelAnswer": "I've been walking regularly for a few months to stay in shape.",
+      "altAnswer": "To stay in shape, I've been going on walks for several months."
+    },
+    {
+      "id": 4,
+      "prompt": "한 달 넘게 주말에 늦잠을 한 번도 못 자봤어.",
+      "hint": "I haven't slept in on the weekend for over a month",
+      "modelAnswer": "I haven't slept in on the weekend for over a month.",
+      "altAnswer": "I haven't been able to sleep in on weekends for more than a month."
+    },
+    {
+      "id": 5,
+      "prompt": "겨울이 온 이후로 야외 운동을 꾸준히 이어가기가 힘들었어.",
+      "hint": "hard to keep up with outdoor workouts since winter started",
+      "modelAnswer": "It's been hard to keep up with outdoor workouts since winter started.",
+      "altAnswer": "I've struggled to keep up with exercising outside since it got cold."
+    },
+    {
+      "id": 6,
+      "prompt": "새해가 시작된 이후로 매일 스트레칭을 하고 있어.",
+      "hint": "I've been stretching every day since the new year began",
+      "modelAnswer": "I've been stretching every day since the new year began.",
+      "altAnswer": "Since the new year started, I've done stretching every single day."
+    },
+    {
+      "id": 7,
+      "prompt": "지금까지는 이번 주에 패스트푸드를 한 번도 안 먹었어.",
+      "hint": "So far, I haven't eaten fast food at all this week",
+      "modelAnswer": "So far, I haven't eaten fast food at all this week.",
+      "altAnswer": "So far this week, I haven't had any fast food."
+    },
+    {
+      "id": 8,
+      "prompt": "야식을 끊은 이후로 아침에 훨씬 가볍게 일어나고 있어.",
+      "hint": "felt much lighter in the morning since I stopped eating late",
+      "modelAnswer": "I've felt much lighter in the mornings since I stopped eating late at night.",
+      "altAnswer": "Since I quit late-night snacks, I've been waking up feeling much better."
+    },
+    {
+      "id": 9,
+      "prompt": "이번 일요일에는 알람 끄고 푹 늦잠 자고 싶어.",
+      "hint": "turn off my alarm and sleep in this Sunday",
+      "modelAnswer": "This Sunday, I really want to turn off my alarm and sleep in.",
+      "altAnswer": "I'm looking forward to turning off my alarm and sleeping in this Sunday."
+    },
+    {
+      "id": 10,
+      "prompt": "지금까지 건강 관리하면서 체력이 진짜 많이 좋아졌어.",
+      "hint": "So far, gotten in much better shape",
+      "modelAnswer": "So far, I've gotten in much better shape by taking care of my health.",
+      "altAnswer": "So far, my stamina has really improved since I started staying in shape."
+    }
+  ],
+  "freeTalk": {
+    "scenario": "연말·새해를 맞아 친구와 건강 관리, 운동 습관, 그리고 올해 잘 지켜온 루틴에 대해 이야기하는 상황입니다.",
+    "goal": "'since + 과거 절'과 'So far, I've...' 패턴을 사용해 보고, 오늘 표현 5개(work out, in shape, keep up with, sleep in, So far)를 자연스럽게 녹여보세요!",
+    "starterQuestion": "Happy almost New Year! Have you been working out or doing anything special to stay in shape lately?",
+    "followUpQuestions": [
+      "Have you noticed any positive changes since you started a healthy habit?",
+      "So far this year, what's one habit you've successfully kept up with?",
+      "Do you like to sleep in on weekends, or do you stick to the same wake-up time?",
+      "What makes it hard to keep up with working out when the weather gets cold?",
+      "What's one health or lifestyle goal you want to stick to in the new year?"
+    ]
+  }
+}

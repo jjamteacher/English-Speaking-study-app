@@ -1,0 +1,194 @@
+{
+  "id": "w04-d06",
+  "week": 4,
+  "day": 6,
+  "date": "2027-01-16",
+  "phase": 1,
+  "correctionStyle": "balanced",
+  "topic": "취미·여가 취향 & 완곡하고 세련된 거절",
+  "grammarTitle": "조동사 뉘앙스 (would love to / might not be) - 정중한 수락과 완곡한 거절",
+  "summary": "초대를 기쁘게 수락할 때(I'd love to!)와 내 취향이 아니거나 쉬고 싶을 때 기분 상하지 않게 완곡히 거절하는 원어민 화법을 익힙니다.",
+  "expressions": [
+    {
+      "id": 1,
+      "badge": "표현 1",
+      "isFiller": false,
+      "expression": "not my cup of tea",
+      "speakExpr": "not really my cup of tea",
+      "meaning": "내 취향은 아니다 (직설적으로 '싫어' 대신 부드럽게 말할 때)",
+      "example": "Horror movies might be exciting, but they're not really my cup of tea.",
+      "exampleKo": "공포 영화가 스릴 있긴 하겠지만, 내 취향은 별로 아니야.",
+      "keywords": ["cup of tea"]
+    },
+    {
+      "id": 2,
+      "badge": "표현 2",
+      "isFiller": false,
+      "expression": "up for",
+      "speakExpr": "be up for",
+      "meaning": "(제안에) ~할 마음이 있다, 좋다·콜이다",
+      "example": "I'm always up for a good round of golf or a glass of whiskey.",
+      "exampleKo": "골프 한 라운드나 위스키 한 잔은 언제든 환영이지!",
+      "keywords": ["up for"]
+    },
+    {
+      "id": 3,
+      "badge": "표현 3",
+      "isFiller": false,
+      "expression": "pass on",
+      "speakExpr": "pass on that",
+      "meaning": "(초대·음식·제안을) 정중히 사양하다, 이번엔 패스하다",
+      "example": "I think I'll pass on dessert tonight—I'm completely full.",
+      "exampleKo": "오늘 밤 디저트는 패스할게, 배가 너무 불러.",
+      "keywords": ["pass on", "passed on"]
+    },
+    {
+      "id": 4,
+      "badge": "표현 4",
+      "isFiller": false,
+      "expression": "take it easy",
+      "speakExpr": "take it easy",
+      "meaning": "무리하지 않고 편하게 쉬다, 여유롭게 보내다",
+      "example": "I'd love to hang out, but I might just take it easy at home this Sunday.",
+      "exampleKo": "놀고 싶긴 한데 이번 일요일엔 그냥 집에서 편하게 쉴까 봐.",
+      "keywords": ["take it easy", "taking it easy"]
+    },
+    {
+      "id": 5,
+      "badge": "필러 (시간 벌기)",
+      "isFiller": true,
+      "expression": "Don't get me wrong,",
+      "speakExpr": "Don't get me wrong",
+      "meaning": "오해하지 마, ~가 싫다는 건 아닌데 (부드럽게 반대 의견·취향 차이를 말할 때)",
+      "example": "Don't get me wrong, I love traveling, but crowded beaches aren't my cup of tea.",
+      "exampleKo": "오해하지 마, 여행은 좋아하는데 사람 바글거리는 해변은 내 취향이 아니야.",
+      "keywords": ["don't get me wrong"]
+    }
+  ],
+  "grammar": {
+    "comparisons": [
+      {
+        "tag": "딱딱한 거절 ❌",
+        "highlight": false,
+        "phrase": "I don't like horror movies. No, I won't go.",
+        "speakText": "I would love to, but I think I will pass this time.",
+        "explanation": "친구나 외국인에게 'I don't like / No'만 말하면 차갑고 무뚝뚝하게 들립니다."
+      },
+      {
+        "tag": "세련된 원어민 수락/거절 ✅",
+        "highlight": true,
+        "phrase": "I'd love to join, but I might just take it easy tonight—I'll pass this time!",
+        "speakText": "I would love to join, but I might just take it easy tonight.",
+        "explanation": "<strong>I'd love to(마음은 굴뚝같은데)</strong> + <strong>might / think I'll pass</strong>를 결합하면 상대 기분을 전혀 상하지 않게 거절할 수 있습니다!"
+      }
+    ],
+    "formulas": [
+      {
+        "type": "기쁜 수락",
+        "color": "emerald",
+        "formula": "I'd love to! I'm always up for [활동].",
+        "meaning": "너무 좋지! [활동]은 언제든 콜이야.",
+        "example": "I'd love to! I'm always up for grabbing coffee."
+      },
+      {
+        "type": "완곡한 취향 차이",
+        "color": "sky",
+        "formula": "Don't get me wrong, [칭찬], but it's not really my cup of tea.",
+        "meaning": "오해하지 마, [칭찬]이긴 한데 내 취향은 아니야.",
+        "example": "Don't get me wrong, camping sounds cozy, but it's not my cup of tea."
+      },
+      {
+        "type": "부드러운 거절",
+        "color": "amber",
+        "formula": "I'd love to, but I think I'll pass on [제안] and take it easy.",
+        "meaning": "가고 싶지만 [제안]은 패스하고 푹 쉴래.",
+        "example": "I'd love to go, but I think I'll pass on drinks tonight and take it easy."
+      }
+    ],
+    "proTip": "IH 탈출 포인트: <strong>Don't get me wrong, ~</strong>(오해하지 마, ~긴 한데)은 OPIc에서 어떤 주제에 대해 양면적인 의견(장단점)을 자연스럽게 펼쳐 보일 때 점수를 확 올려주는 고급 담화 표지입니다!"
+  },
+  "drills": [
+    {
+      "id": 1,
+      "prompt": "공포 영화는 내 취향이 별로 아니야.",
+      "hint": "Horror movies are not really my cup of tea",
+      "modelAnswer": "Horror movies aren't really my cup of tea.",
+      "altAnswer": "To be honest, horror movies are not my cup of tea."
+    },
+    {
+      "id": 2,
+      "prompt": "이번 토요일에 브런치 먹으러 갈래? — 너무 좋지, 언제든 콜이야!",
+      "hint": "Would you be up for brunch, I'd love to, always up for",
+      "modelAnswer": "I'd love to! I'm always up for a good brunch on Saturday.",
+      "altAnswer": "Sure, I'd love to! I'm definitely up for brunch this Saturday."
+    },
+    {
+      "id": 3,
+      "prompt": "오해하지 마, 캠핑도 멋지긴 한데 나는 편한 호텔이 더 좋아.",
+      "hint": "Don't get me wrong, camping is cool, would rather stay at a comfy hotel",
+      "modelAnswer": "Don't get me wrong, camping is cool, but I'd rather stay at a comfortable hotel.",
+      "altAnswer": "Don't get me wrong, camping sounds fun, yet it's not really my cup of tea."
+    },
+    {
+      "id": 4,
+      "prompt": "오늘 밤엔 술자리는 패스하고 그냥 집에서 편하게 쉴까 봐.",
+      "hint": "think I'll pass on drinks tonight and just take it easy at home",
+      "modelAnswer": "I think I'll pass on drinks tonight and just take it easy at home.",
+      "altAnswer": "I'd love to join, but I might pass tonight and take it easy at home."
+    },
+    {
+      "id": 5,
+      "prompt": "너 주말에 가볍게 산책하거나 커피 마실 마음 있어?",
+      "hint": "Would you be up for a walk or grabbing coffee this weekend",
+      "modelAnswer": "Would you be up for going for a walk or grabbing coffee this weekend?",
+      "altAnswer": "Are you up for a quick walk and some coffee this weekend?"
+    },
+    {
+      "id": 6,
+      "prompt": "배가 너무 불러서 디저트는 이번엔 정중히 사양할게.",
+      "hint": "too full, think I'll pass on dessert this time",
+      "modelAnswer": "I'm completely full, so I think I'll pass on dessert this time.",
+      "altAnswer": "It looks amazing, but I'll pass on dessert tonight because I'm stuffed."
+    },
+    {
+      "id": 7,
+      "prompt": "이번 주에 너무 바빴어서 일요일엔 아무것도 안 하고 푹 쉴래.",
+      "hint": "so busy this week, just want to take it easy on Sunday",
+      "modelAnswer": "I've been so busy this week that I just want to take it easy on Sunday.",
+      "altAnswer": "After such a busy week, I might just take it easy all Sunday."
+    },
+    {
+      "id": 8,
+      "prompt": "오해하지 마, 달달한 커피도 가끔은 괜찮은데 매일 마시기엔 내 취향이 아니야.",
+      "hint": "Don't get me wrong, sweet coffee is fine sometimes, not my cup of tea every day",
+      "modelAnswer": "Don't get me wrong, sweet coffee is nice occasionally, but it's not my cup of tea every day.",
+      "altAnswer": "Don't get me wrong, I don't hate sweet lattes, they're just not my cup of tea."
+    },
+    {
+      "id": 9,
+      "prompt": "기회만 되면 스코틀랜드 위스키 증류소 투어는 꼭 가보고 싶어!",
+      "hint": "would love to go on a whiskey distillery tour in Scotland",
+      "modelAnswer": "I would love to go on a whiskey distillery tour in Scotland if I get the chance!",
+      "altAnswer": "I'd definitely be up for a whiskey distillery tour in Scotland someday!"
+    },
+    {
+      "id": 10,
+      "prompt": "너무 시끄러운 클럽 같은 곳은 내 취향이 아니라서 보통 패스해.",
+      "hint": "loud clubs aren't my cup of tea, usually pass on them",
+      "modelAnswer": "Super loud clubs aren't really my cup of tea, so I usually pass on them.",
+      "altAnswer": "I usually pass on noisy clubs because they're just not my cup of tea."
+    }
+  ],
+  "freeTalk": {
+    "scenario": "주말을 앞두고 친구와 서로 취향이 맞는 활동(up for)과 맞지 않는 활동(not my cup of tea), 그리고 푹 쉬고 싶을 때 어떻게 보내는지 수다 떠는 상황입니다.",
+    "goal": "'would love to / might just'의 완곡한 톤을 살리고 오늘 표현 5개(not my cup of tea, up for, pass on, take it easy, Don't get me wrong)를 대화에 써보세요!",
+    "starterQuestion": "What kind of weekend plans are you always up for, and what kind of activities are just not your cup of tea?",
+    "followUpQuestions": [
+      "When you've had a tiring week and want to take it easy, how do you politely pass on social invitations?",
+      "Is there a popular movie genre, food, or hobby that everyone loves, but isn't really your cup of tea?",
+      "Don't get me wrong, staying home is great—what's your favorite way to take it easy on a lazy Sunday?",
+      "If a friend suddenly texted 'Are you up for a spontaneous dinner tonight?', would you say yes or pass?",
+      "What's one dream activity or trip you would love to try someday?"
+    ]
+  }
+}

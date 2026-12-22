@@ -1,0 +1,194 @@
+{
+  "id": "w03-d01",
+  "week": 3,
+  "day": 1,
+  "date": "2027-01-04",
+  "phase": 1,
+  "correctionStyle": "balanced",
+  "topic": "맛집·카페 예약 & 웨이팅 에피소드",
+  "grammarTitle": "수동태 (be p.p.) - 예약·품절·상태 묘사의 기본 감각",
+  "summary": "'자리가 다 찼어(booked up)', '품절됐어(sold out)', '유명해(known for)'처럼 내가 한 게 아니라 '그렇게 되어 있는 상태'를 수동태로 자연스럽게 말하는 3주차 첫 세션입니다.",
+  "expressions": [
+    {
+      "id": 1,
+      "badge": "표현 1",
+      "isFiller": false,
+      "expression": "booked up",
+      "speakExpr": "completely booked up",
+      "meaning": "예약이 꽉 차다, 매진되다",
+      "example": "That popular restaurant was completely booked up for Saturday.",
+      "exampleKo": "그 인기 식당은 토요일 예약이 완전히 꽉 찼더라.",
+      "keywords": ["booked up", "booked solid"]
+    },
+    {
+      "id": 2,
+      "badge": "표현 2",
+      "isFiller": false,
+      "expression": "sold out",
+      "speakExpr": "sold out",
+      "meaning": "(인기 메뉴·빵·티켓 등이) 품절되다, 다 팔리다",
+      "example": "Their signature croissant was already sold out by noon.",
+      "exampleKo": "거기 시그니처 크루아상은 정오쯤 이미 품절됐더라.",
+      "keywords": ["sold out"]
+    },
+    {
+      "id": 3,
+      "badge": "표현 3",
+      "isFiller": false,
+      "expression": "get seated",
+      "speakExpr": "get seated",
+      "meaning": "(식당에서 안내받아) 자리에 앉다, 착석하다",
+      "example": "We waited 30 minutes before we finally got seated.",
+      "exampleKo": "30분 기다린 끝에 드디어 자리에 앉았어.",
+      "keywords": ["get seated", "got seated", "getting seated"]
+    },
+    {
+      "id": 4,
+      "badge": "표현 4",
+      "isFiller": false,
+      "expression": "be known for",
+      "speakExpr": "be known for",
+      "meaning": "~로 유명하다, ~로 잘 알려져 있다",
+      "example": "This cafe is known for its handmade tiramisu.",
+      "exampleKo": "이 카페는 수제 티라미수로 유명해.",
+      "keywords": ["known for"]
+    },
+    {
+      "id": 5,
+      "badge": "필러 (시간 벌기)",
+      "isFiller": true,
+      "expression": "Believe it or not,",
+      "speakExpr": "Believe it or not",
+      "meaning": "믿기 어렵겠지만, 놀랍게도 (에피소드의 반전이나 놀라운 상황을 강조할 때)",
+      "example": "Believe it or not, all the tables were booked up a month in advance.",
+      "exampleKo": "믿기 어렵겠지만, 한 달 전부터 모든 자리가 예약 마감됐더라.",
+      "keywords": ["believe it or not"]
+    }
+  ],
+  "grammar": {
+    "comparisons": [
+      {
+        "tag": "어색한 능동 번역 ❌",
+        "highlight": false,
+        "phrase": "People reserved all tables. The bread finished.",
+        "speakText": "All the tables were booked up.",
+        "explanation": "누가 예약했는지, 누가 다 샀는지 굳이 'People'을 주어로 쓰면 한국어 직역 느낌이 강해집니다."
+      },
+      {
+        "tag": "원어민 수동태 (사물 주어 + be p.p.) ✅",
+        "highlight": true,
+        "phrase": "The restaurant was booked up. The bread was sold out.",
+        "speakText": "The restaurant was booked up, and the bread was sold out.",
+        "explanation": "<strong>'누가'보다 '그 식당/빵이 어떤 상태인가'</strong>가 중요할 때 사물을 주어로 세우고 <code>be + p.p.</code>를 쓰면 100% 원어민 문장이 됩니다!"
+      }
+    ],
+    "formulas": [
+      {
+        "type": "상태 묘사",
+        "color": "indigo",
+        "formula": "[장소/메뉴] is / was + p.p. (booked up / sold out).",
+        "meaning": "[장소/메뉴]가 ~된 상태야 / 상태였어.",
+        "example": "The window seats were all booked up."
+      },
+      {
+        "type": "구어체 행동 수동",
+        "color": "emerald",
+        "formula": "We got seated (right away / after 20 minutes).",
+        "meaning": "우리 (바로 / 20분 뒤에) 자리에 안내받아 앉았어.",
+        "example": "Thankfully, we got seated right away."
+      },
+      {
+        "type": "명성/특징",
+        "color": "sky",
+        "formula": "[장소] is known for [특징/대표 메뉴].",
+        "meaning": "[장소]는 [메뉴]로 유명해.",
+        "example": "That spot is known for its cozy vibe and great espresso."
+      }
+    ],
+    "proTip": "IH 탈출 포인트: 한국어에서 '품절됐다', '예약 찼다', '자리 안내받았다'처럼 저절로 일어난 듯 보이는 말들이 영어에서는 전부 <strong>be/get + p.p.</strong> 수동태입니다!"
+  },
+  "drills": [
+    {
+      "id": 1,
+      "prompt": "그 인기 파스타 식당은 주말 예약이 완전히 꽉 찼더라.",
+      "hint": "popular pasta restaurant, completely booked up for the weekend",
+      "modelAnswer": "That popular pasta restaurant was completely booked up for the weekend.",
+      "altAnswer": "That trendy pasta place was fully booked up this weekend."
+    },
+    {
+      "id": 2,
+      "prompt": "믿기 어렵겠지만, 정오에 갔는데 시그니처 빵이 이미 품절됐더라.",
+      "hint": "Believe it or not, signature bread was already sold out by noon",
+      "modelAnswer": "Believe it or not, their signature bread was already sold out by noon.",
+      "altAnswer": "Believe it or not, when I got there at noon, the signature bread was sold out."
+    },
+    {
+      "id": 3,
+      "prompt": "다행히 예약해 둬서 기다리지 않고 바로 자리에 앉았어.",
+      "hint": "made a reservation, got seated right away without waiting",
+      "modelAnswer": "Thankfully, we made a reservation, so we got seated right away without waiting.",
+      "altAnswer": "Because we booked ahead, we got seated immediately."
+    },
+    {
+      "id": 4,
+      "prompt": "이 카페는 고소한 라떼랑 수제 케이크로 유명해.",
+      "hint": "This cafe is known for its nutty latte and homemade cakes",
+      "modelAnswer": "This cafe is known for its rich latte and homemade cakes.",
+      "altAnswer": "This place is really well known for its lattes and homemade cakes."
+    },
+    {
+      "id": 5,
+      "prompt": "창가 자리는 이미 다 예약이 차 있었어.",
+      "hint": "window seats were already booked up",
+      "modelAnswer": "The window seats were already completely booked up.",
+      "altAnswer": "All the window tables were already reserved."
+    },
+    {
+      "id": 6,
+      "prompt": "우리 40분이나 기다린 뒤에야 겨우 자리에 앉았어.",
+      "hint": "waited for 40 minutes before we finally got seated",
+      "modelAnswer": "We waited for 40 minutes before we finally got seated.",
+      "altAnswer": "We finally got seated after waiting for 40 minutes."
+    },
+    {
+      "id": 7,
+      "prompt": "그 한정판 디저트는 오픈 30분 만에 품절된대.",
+      "hint": "limited-edition dessert is sold out within 30 minutes of opening",
+      "modelAnswer": "That limited-edition dessert is usually sold out within 30 minutes of opening.",
+      "altAnswer": "Their limited dessert gets sold out in just 30 minutes."
+    },
+    {
+      "id": 8,
+      "prompt": "믿기 어렵겠지만, 그 작은 식당은 몇 달치 예약이 꽉 차 있어.",
+      "hint": "Believe it or not, booked up for months",
+      "modelAnswer": "Believe it or not, that tiny restaurant is booked up for months.",
+      "altAnswer": "Believe it or not, that small place is booked solid for months."
+    },
+    {
+      "id": 9,
+      "prompt": "그 동네는 분위기 좋은 위스키 바가 많기로 유명해.",
+      "hint": "neighborhood is known for its cozy whiskey bars",
+      "modelAnswer": "That neighborhood is known for its cozy whiskey bars.",
+      "altAnswer": "That area is really known for having great whiskey bars."
+    },
+    {
+      "id": 10,
+      "prompt": "원래 먹고 싶던 메뉴가 품절돼서 결국 다른 걸 시켰어.",
+      "hint": "menu I wanted was sold out, ended up ordering something else",
+      "modelAnswer": "The dish I wanted was sold out, so I ended up ordering something else.",
+      "altAnswer": "Because my go-to menu item was sold out, we ended up trying something else."
+    }
+  ],
+  "freeTalk": {
+    "scenario": "맛집 탐방을 좋아하는 친구와 예약 전쟁, 인기 메뉴 품절 해프닝, 그리고 유명한 단골 맛집 이야기를 나누는 상황입니다.",
+    "goal": "사물을 주어로 한 수동태(was booked up, was sold out, is known for)와 get seated를 쓰며 오늘 표현 5개(booked up, sold out, get seated, be known for, Believe it or not)를 대화에 녹여보세요!",
+    "starterQuestion": "Have you ever gone to a cafe or restaurant that was known for a specific menu item, only to find out it was sold out?",
+    "followUpQuestions": [
+      "Do you usually book restaurants in advance, or do you try walking in to see if you can get seated?",
+      "Believe it or not, what's the longest you've waited to get seated at a restaurant?",
+      "Is there a neighborhood in your city that is known for amazing cafes or bars?",
+      "Have you ever tried reserving a hot spot that was booked up for weeks?",
+      "When your first-choice menu is sold out, how do you usually react?"
+    ]
+  }
+}

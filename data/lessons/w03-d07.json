@@ -1,0 +1,194 @@
+{
+  "id": "w03-d07",
+  "week": 3,
+  "day": 7,
+  "date": "2027-01-10",
+  "phase": 1,
+  "correctionStyle": "balanced",
+  "topic": "3주차 총복습 · 예상치 못한 일상 해프닝과 해결 스토리",
+  "grammarTitle": "수동태 (be p.p. / get p.p.) 총정리 & 문제 해결 스토리텔링",
+  "summary": "예약이 꼬이거나 집 문이 잠기는 등 당황스러운 일상 해프닝이 어떻게 깔끔하게 해결(taken care of)되었는지, 3주차 수동태를 총동원해 완주합니다.",
+  "expressions": [
+    {
+      "id": 1,
+      "badge": "표현 1",
+      "isFiller": false,
+      "expression": "get mixed up",
+      "speakExpr": "get mixed up",
+      "meaning": "(주문·예약·날짜 등이) 뒤섞이다, 착오가 생기다",
+      "example": "Our food orders got mixed up at the busy restaurant.",
+      "exampleKo": "바쁜 식당에서 우리 음식 주문이 뒤섞여 버렸어.",
+      "keywords": ["mixed up"]
+    },
+    {
+      "id": 2,
+      "badge": "표현 2",
+      "isFiller": false,
+      "expression": "be taken care of",
+      "speakExpr": "be taken care of",
+      "meaning": "(문제·예약·준비가) 깔끔하게 처리되다, 해결되다",
+      "example": "Don't worry, the hotel reservation has already been taken care of.",
+      "exampleKo": "걱정 마, 호텔 예약은 이미 깔끔하게 처리됐어.",
+      "keywords": ["taken care of"]
+    },
+    {
+      "id": 3,
+      "badge": "표현 3",
+      "isFiller": false,
+      "expression": "be all set",
+      "speakExpr": "be all set",
+      "meaning": "모든 준비가 완벽히 끝나다, 다 됐다",
+      "example": "Our bags are packed and we're all set for the trip!",
+      "exampleKo": "짐 다 쌌고 여행 갈 준비 완벽히 끝났어!",
+      "keywords": ["all set"]
+    },
+    {
+      "id": 4,
+      "badge": "표현 4",
+      "isFiller": false,
+      "expression": "get locked out",
+      "speakExpr": "get locked out",
+      "meaning": "(집·차·방에서 열쇠 없이 나와) 문이 잠겨 못 들어가다",
+      "example": "I once got locked out of my apartment while taking out the trash.",
+      "exampleKo": "나 한 번 쓰레기 버리러 나갔다가 집 문이 잠겨서 못 들어간 적 있어.",
+      "keywords": ["locked out"]
+    },
+    {
+      "id": 5,
+      "badge": "필러 (시간 벌기)",
+      "isFiller": true,
+      "expression": "In the end,",
+      "speakExpr": "In the end",
+      "meaning": "결국에는, 마침내는 (해프닝이 어떻게 마무리됐는지 결론 지을 때)",
+      "example": "In the end, everything was taken care of and we were so relieved.",
+      "exampleKo": "결국에는 모든 게 깔끔하게 해결돼서 완전 안도했어.",
+      "keywords": ["in the end"]
+    }
+  ],
+  "grammar": {
+    "comparisons": [
+      {
+        "tag": "단순 나열 (IM1)",
+        "highlight": false,
+        "phrase": "They made a mistake. Then they fixed it. I was happy.",
+        "speakText": "Our reservation got mixed up, but everything was taken care of.",
+        "explanation": "사건을 'They did ~'로만 말하면 초점도 흐리고 표현이 밋밋합니다."
+      },
+      {
+        "tag": "수동태 스토리텔링 (IH) ✅",
+        "highlight": true,
+        "phrase": "Our reservation got mixed up, but in the end, everything was taken care of and we were all set!",
+        "speakText": "Our reservation got mixed up, but in the end, everything was taken care of.",
+        "explanation": "<strong>문제 발생(got mixed up / got canceled) → 해결(was taken care of) → 완료(all set)</strong> 3단 수동태 공식은 OPIc 11~13번 돌발/해프닝 문제의 필승 공식입니다!"
+      }
+    ],
+    "formulas": [
+      {
+        "type": "착오/꼬임 발생",
+        "color": "rose",
+        "formula": "[주문/예약/일정] got mixed up.",
+        "meaning": "[주문/예약]에 착오가 생겨 뒤섞였어.",
+        "example": "The dates for our trip got mixed up."
+      },
+      {
+        "type": "깔끔한 해결",
+        "color": "emerald",
+        "formula": "Everything was / has been taken care of.",
+        "meaning": "모든 게 깔끔하게 처리됐어.",
+        "example": "The manager stepped in and everything was taken care of quickly."
+      },
+      {
+        "type": "준비 완료",
+        "color": "indigo",
+        "formula": "We're all set (for [행사/여행]).",
+        "meaning": "[여행] 준비 다 끝났어!",
+        "example": "Tickets are booked, so we're all set for Friday."
+      }
+    ],
+    "proTip": "3주차 졸업 미션: 오늘 Step 4의 <strong>⏱️ 60초 원테이크 (OPIc)</strong>에서 실제로 겪었던 황당한 해프닝(주문 착오, 예약 꼬임, 문 잠김 등)을 <strong>got mixed up → was taken care of → In the end</strong> 순서로 60초 완주해 보세요!"
+  },
+  "drills": [
+    {
+      "id": 1,
+      "prompt": "식당이 너무 바빠서 우리 주문이 옆 테이블이랑 뒤섞여 버렸어.",
+      "hint": "restaurant was too busy, our order got mixed up with the next table",
+      "modelAnswer": "The restaurant was so busy that our order got mixed up with the next table's.",
+      "altAnswer": "Because the place was packed, our food orders got mixed up."
+    },
+    {
+      "id": 2,
+      "prompt": "걱정 마, 이번 주말 여행 숙소 예약은 이미 다 처리됐어.",
+      "hint": "Don't worry, hotel reservation has already been taken care of",
+      "modelAnswer": "Don't worry, the hotel reservation for this weekend's trip has already been taken care of.",
+      "altAnswer": "No worries—our weekend hotel booking is already taken care of."
+    },
+    {
+      "id": 3,
+      "prompt": "나 한 번 쓰레기 버리러 나갔다가 현관문이 잠겨서 못 들어간 적 있어.",
+      "hint": "once got locked out of my place while taking out the trash",
+      "modelAnswer": "I once got locked out of my apartment while taking out the trash.",
+      "altAnswer": "I've gotten locked out of my house once when I stepped out to take out the trash."
+    },
+    {
+      "id": 4,
+      "prompt": "짐도 다 쌌고 티켓도 출력해서 이제 여행 갈 준비 완벽히 끝났어!",
+      "hint": "bags are packed, tickets are printed, all set for the trip",
+      "modelAnswer": "My bags are packed and the tickets are ready, so I'm all set for the trip!",
+      "altAnswer": "Everything is packed and booked, so we're all set for our trip!"
+    },
+    {
+      "id": 5,
+      "prompt": "결국에는 매니저가 직접 나서서 모든 게 깔끔하게 해결됐어.",
+      "hint": "In the end, manager stepped in, everything was taken care of",
+      "modelAnswer": "In the end, the manager stepped in and everything was taken care of smoothly.",
+      "altAnswer": "In the end, everything was taken care of thanks to the friendly manager."
+    },
+    {
+      "id": 6,
+      "prompt": "호텔 예약 날짜가 꼬여서 프런트에서 한참 기다려야 했어.",
+      "hint": "hotel reservation dates got mixed up, had to wait at the front desk",
+      "modelAnswer": "Our hotel reservation dates got mixed up, so we had to wait a long time at the front desk.",
+      "altAnswer": "Because our booking got mixed up, we were stuck at the lobby for a while."
+    },
+    {
+      "id": 7,
+      "prompt": "너 여행 중에 방 키를 안에 두고 문이 잠겨본 적 있어?",
+      "hint": "Have you ever gotten locked out of your hotel room while traveling",
+      "modelAnswer": "Have you ever gotten locked out of your hotel room while traveling?",
+      "altAnswer": "Have you ever left your key inside and gotten locked out of your room?"
+    },
+    {
+      "id": 8,
+      "prompt": "파티 음식도 다 배달됐고 장식도 끝나서 손님 맞을 준비 다 됐어.",
+      "hint": "food has been delivered, decorations are done, all set for our guests",
+      "modelAnswer": "The party food has been delivered and the room is decorated, so we're all set for our guests.",
+      "altAnswer": "Everything has been delivered and tidied up, so we're all set to host!"
+    },
+    {
+      "id": 9,
+      "prompt": "택배가 파손돼서 왔는데, 다행히 환불이 아주 빨리 처리됐어.",
+      "hint": "package arrived damaged, refund was taken care of very quickly",
+      "modelAnswer": "The package got damaged during shipping, but thankfully the refund was taken care of very quickly.",
+      "altAnswer": "My order arrived damaged, yet the refund was taken care of right away."
+    },
+    {
+      "id": 10,
+      "prompt": "결국에는 처음엔 좀 당황스러웠지만 엄청 웃긴 추억으로 남았어.",
+      "hint": "In the end, stressful at first, turned into a funny memory",
+      "modelAnswer": "In the end, it was stressful at first, but it turned into a really funny memory.",
+      "altAnswer": "In the end, everything was taken care of and it became a hilarious story to tell."
+    }
+  ],
+  "freeTalk": {
+    "scenario": "3주차 졸업 실전 프리토킹! 주문 착오, 예약 꼬임, 문 잠김, 배송 사고 같은 당황스러운 일상 해프닝과 해결 과정을 친구와 유쾌하게 나누는 시간입니다.",
+    "goal": "be p.p. / get p.p. 수동태를 자유자재로 구사하고 오늘 표현 5개(get mixed up, be taken care of, be all set, get locked out, In the end)와 3주차 표현들을 섞어 써보세요!",
+    "starterQuestion": "We made it to the end of Week 3! Tell me about a funny or stressful time when an order, booking, or plan got mixed up—how was it taken care of in the end?",
+    "followUpQuestions": [
+      "Have you ever gotten locked out of your house, car, or hotel room? What did you do?",
+      "When an order gets mixed up at a cafe or restaurant, do you usually speak up or just go with it?",
+      "Before a big trip or gathering, when do you finally feel like you're 'all set'?",
+      "Tell me about a time a problem was taken care of so well that you were really impressed.",
+      "In the end, do unexpected mix-ups ruin your day, or do they usually become funny stories later?"
+    ]
+  }
+}

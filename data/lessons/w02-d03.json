@@ -1,0 +1,194 @@
+{
+  "id": "w02-d03",
+  "week": 2,
+  "day": 3,
+  "date": "2026-12-30",
+  "phase": 1,
+  "correctionStyle": "balanced",
+  "topic": "카페·커피 & 나만의 단골 습관",
+  "grammarTitle": "현재완료진행 (have been ~ing) - 요즘 쭉 해오고 있는 습관",
+  "summary": "단순한 상태가 아니라 '요즘 계속 ~하는 중이야(have been ~ing)'라는 생생한 진행·반복 느낌을 커피·카페 루틴 주제로 익힙니다.",
+  "expressions": [
+    {
+      "id": 1,
+      "badge": "표현 1",
+      "isFiller": false,
+      "expression": "go-to",
+      "speakExpr": "go to spot",
+      "meaning": "늘 찾는 단골의, 믿고 고르는 최애 (메뉴·장소)",
+      "example": "Iced latte has been my go-to drink for years.",
+      "exampleKo": "아이스 라떼는 몇 년째 내 최애 단골 음료야.",
+      "keywords": ["go-to", "go to"]
+    },
+    {
+      "id": 2,
+      "badge": "표현 2",
+      "isFiller": false,
+      "expression": "switch to",
+      "speakExpr": "switch to",
+      "meaning": "(다른 메뉴·습관으로) 갈아타다, 바꾸다",
+      "example": "I've recently switched to decaf coffee in the afternoon.",
+      "exampleKo": "나 최근에 오후에는 디카페인 커피로 갈아탔어.",
+      "keywords": ["switch to", "switched to", "switching to"]
+    },
+    {
+      "id": 3,
+      "badge": "표현 3",
+      "isFiller": false,
+      "expression": "run out of",
+      "speakExpr": "run out of",
+      "meaning": "(원두·우유·시간 등이) 다 떨어지다, 바닥나다",
+      "example": "I've just run out of coffee beans at home.",
+      "exampleKo": "집에 커피 원두가 방금 다 떨어졌어.",
+      "keywords": ["run out of", "ran out of", "running out of"]
+    },
+    {
+      "id": 4,
+      "badge": "표현 4",
+      "isFiller": false,
+      "expression": "kick off",
+      "speakExpr": "kick off the day",
+      "meaning": "(하루·주말·모임 등을) 산뜻하게 시작하다",
+      "example": "I've been kicking off every morning with hand-drip coffee.",
+      "exampleKo": "요즘 매일 아침을 핸드드립 커피로 시작하고 있어.",
+      "keywords": ["kick off", "kicked off", "kicking off"]
+    },
+    {
+      "id": 5,
+      "badge": "필러 (시간 벌기)",
+      "isFiller": true,
+      "expression": "Basically,",
+      "speakExpr": "Basically",
+      "meaning": "기본적으로, 한마디로 말하면 (내 루틴을 쉽게 요약할 때)",
+      "example": "Basically, I've been visiting the same neighborhood cafe every Saturday.",
+      "exampleKo": "한마디로, 매주 토요일마다 같은 동네 카페를 쭉 가고 있어.",
+      "keywords": ["basically"]
+    }
+  ],
+  "grammar": {
+    "comparisons": [
+      {
+        "tag": "현재완료 (have p.p.)",
+        "highlight": false,
+        "phrase": "I've drunk coffee.",
+        "speakText": "I have already had my coffee.",
+        "explanation": "이미 마셨다는 <strong>완료·결과</strong>에 초점이 있습니다."
+      },
+      {
+        "tag": "현재완료진행 (have been ~ing) ✅",
+        "highlight": true,
+        "phrase": "I've been drinking decaf coffee lately.",
+        "speakText": "I have been drinking decaf coffee lately.",
+        "explanation": "최근 며칠/몇 주 동안 <strong>계속 반복해서 ~하고 있는 중</strong>이라는 생동감을 줄 때 <code>have been ~ing</code>를 씁니다!"
+      }
+    ],
+    "formulas": [
+      {
+        "type": "요즘 반복 습관",
+        "color": "indigo",
+        "formula": "I've been + ~ing (lately / every morning).",
+        "meaning": "요즘 쭉 ~하고 있어.",
+        "example": "I've been making iced coffee at home every morning."
+      },
+      {
+        "type": "습관 변화",
+        "color": "emerald",
+        "formula": "I've switched from [A] to [B].",
+        "meaning": "[A]에서 [B]로 갈아탔어.",
+        "example": "I've switched from sweet lattes to black coffee."
+      },
+      {
+        "type": "다 떨어짐",
+        "color": "rose",
+        "formula": "I've run out of [재료/물건], so I need to ...",
+        "meaning": "[재료]가 다 떨어져서 ~해야 해.",
+        "example": "I've run out of oat milk, so I need to stop by the store."
+      }
+    ],
+    "proTip": "IH 탈출 포인트: 원어민들은 요즘 뭘 하고 지내는지 말할 때 <strong>I've been ~ing</strong>를 정말 자주 씁니다! (예: I've been going to this cozy cafe near my house.)"
+  },
+  "drills": [
+    {
+      "id": 1,
+      "prompt": "요즘 매일 아침을 핸드드립 커피로 시작하고 있어.",
+      "hint": "I've been kicking off every morning with hand-drip coffee",
+      "modelAnswer": "I've been kicking off every morning with hand-drip coffee.",
+      "altAnswer": "Lately, I've been starting my mornings with pour-over coffee."
+    },
+    {
+      "id": 2,
+      "prompt": "아이스 아메리카노는 몇 년째 내 최애 단골 음료야.",
+      "hint": "Iced Americano has been my go-to drink for years",
+      "modelAnswer": "Iced Americano has been my go-to drink for years.",
+      "altAnswer": "An iced Americano has been my go-to order for a long time."
+    },
+    {
+      "id": 3,
+      "prompt": "최근에 오후에는 디카페인 커피로 갈아탔어.",
+      "hint": "I've recently switched to decaf coffee in the afternoon",
+      "modelAnswer": "I've recently switched to decaf coffee in the afternoon.",
+      "altAnswer": "Lately, I've switched to drinking decaf in the afternoons."
+    },
+    {
+      "id": 4,
+      "prompt": "집에 원두가 방금 다 떨어져서 주말에 사러 가야 해.",
+      "hint": "I've just run out of coffee beans at home, buy some this weekend",
+      "modelAnswer": "I've just run out of coffee beans at home, so I need to buy some this weekend.",
+      "altAnswer": "We've run out of beans at home, so I'll pick some up this weekend."
+    },
+    {
+      "id": 5,
+      "prompt": "기본적으로, 매주 토요일마다 같은 동네 카페를 쭉 가고 있어.",
+      "hint": "Basically, I've been going to the same neighborhood cafe every Saturday",
+      "modelAnswer": "Basically, I've been going to the same neighborhood cafe every Saturday.",
+      "altAnswer": "Basically, I've been visiting my go-to local cafe every Saturday."
+    },
+    {
+      "id": 6,
+      "prompt": "너 요즘 집에서 커피 직접 내려 마시고 있어?",
+      "hint": "Have you been brewing / making coffee at home lately",
+      "modelAnswer": "Have you been brewing coffee at home lately?",
+      "altAnswer": "Have you been making your own coffee at home these days?"
+    },
+    {
+      "id": 7,
+      "prompt": "난 원래 단 음료를 좋아했는데, 작년부터 블랙커피로 갈아탔어.",
+      "hint": "used to like sweet drinks, switched to black coffee since last year",
+      "modelAnswer": "I used to like sweet drinks, but I've switched to black coffee since last year.",
+      "altAnswer": "I used to order sweet lattes, but I've been drinking black coffee since last year."
+    },
+    {
+      "id": 8,
+      "prompt": "그 베이커리는 몇 달째 우리 동네 최애 브런치 단골집이야.",
+      "hint": "That bakery has been my go-to brunch spot for months",
+      "modelAnswer": "That bakery has been my go-to brunch spot for months.",
+      "altAnswer": "That bakery has been our go-to place for brunch for a few months."
+    },
+    {
+      "id": 9,
+      "prompt": "우유가 다 떨어져서 오늘은 어쩔 수 없이 아메리카노를 마셨어.",
+      "hint": "ran out of milk, ended up drinking an Americano today",
+      "modelAnswer": "I've run out of milk, so I ended up drinking an Americano today.",
+      "altAnswer": "Because I ran out of milk, I just had an Americano today."
+    },
+    {
+      "id": 10,
+      "prompt": "기본적으로, 요즘 카페 투어하는 재미에 푹 빠져 지내고 있어.",
+      "hint": "Basically, I've been enjoying cafe-hopping lately",
+      "modelAnswer": "Basically, I've been really enjoying going cafe-hopping lately.",
+      "altAnswer": "Basically, I've been exploring new cafes on weekends lately."
+    }
+  ],
+  "freeTalk": {
+    "scenario": "커피를 좋아하는 친구와 단골 카페, 최애 메뉴, 그리고 최근에 바뀐 커피·음료 습관에 대해 이야기하는 상황입니다.",
+    "goal": "have been ~ing(요즘 쭉 ~하는 중)를 자연스럽게 쓰면서 오늘 표현 5개(go-to, switch to, run out of, kick off, Basically)를 대화 속에서 써보세요!",
+    "starterQuestion": "Hey! How do you usually kick off your mornings? What has been your go-to coffee or drink lately?",
+    "followUpQuestions": [
+      "Have you switched to any new drinks or cafes recently?",
+      "Do you have a go-to neighborhood cafe that you've been visiting for a long time?",
+      "What do you usually do when you run out of coffee or your favorite snacks at home?",
+      "Have you been making coffee at home more often, or do you prefer going out to cafes?",
+      "Basically, what makes a cafe feel cozy enough to become your regular spot?"
+    ]
+  }
+}

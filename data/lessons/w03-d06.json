@@ -1,0 +1,194 @@
+{
+  "id": "w03-d06",
+  "week": 3,
+  "day": 6,
+  "date": "2027-01-09",
+  "phase": 1,
+  "correctionStyle": "balanced",
+  "topic": "영화·게임·위스키 추천 & 솔직한 후기",
+  "grammarTitle": "수동태 (be p.p.) - 작품·음식·취향 묘사 (based on / aged in / filmed in)",
+  "summary": "영화가 실화 바탕인지, 어디서 촬영됐는지, 위스키가 어떤 오크통에서 숙성됐는지 등 취미와 취향을 고급스럽게 묘사하는 수동태 표현을 배웁니다.",
+  "expressions": [
+    {
+      "id": 1,
+      "badge": "표현 1",
+      "isFiller": false,
+      "expression": "be based on",
+      "speakExpr": "be based on a true story",
+      "meaning": "(영화·책·게임이) ~을 바탕으로 하다, ~에 기반하다",
+      "example": "That movie is based on an incredible true story.",
+      "exampleKo": "그 영화는 엄청난 실화를 바탕으로 만들어졌어.",
+      "keywords": ["based on"]
+    },
+    {
+      "id": 2,
+      "badge": "표현 2",
+      "isFiller": false,
+      "expression": "be aged in",
+      "speakExpr": "be aged in oak casks",
+      "meaning": "(위스키·와인·치즈 등이) ~에서 숙성되다",
+      "example": "This single malt is aged in sherry casks for 12 years.",
+      "exampleKo": "이 싱글몰트는 셰리 캐스크에서 12년 동안 숙성됐어.",
+      "keywords": ["aged in", "aged for"]
+    },
+    {
+      "id": 3,
+      "badge": "표현 3",
+      "isFiller": false,
+      "expression": "be overrated",
+      "speakExpr": "be overrated",
+      "meaning": "과대평가되다, 소문만큼은 아니다",
+      "example": "To be honest, I felt that blockbuster movie was a bit overrated.",
+      "exampleKo": "솔직히 그 대작 영화는 좀 과대평가된 느낌이었어.",
+      "keywords": ["overrated", "underrated"]
+    },
+    {
+      "id": 4,
+      "badge": "표현 4",
+      "isFiller": false,
+      "expression": "be filmed in",
+      "speakExpr": "be filmed in",
+      "meaning": "(영화·드라마가 특정 장소에서) 촬영되다",
+      "example": "Most of the scenes were filmed in Scotland.",
+      "exampleKo": "대부분의 장면이 스코틀랜드에서 촬영됐어.",
+      "keywords": ["filmed in", "shot in"]
+    },
+    {
+      "id": 5,
+      "badge": "필러 (시간 벌기)",
+      "isFiller": true,
+      "expression": "Speaking of which,",
+      "speakExpr": "Speaking of which",
+      "meaning": "그 말이 나와서 말인데 (앞선 주제와 이어지는 추천·후기를 자연스럽게 꺼낼 때)",
+      "example": "Speaking of which, have you watched that new thriller yet?",
+      "exampleKo": "그 말이 나와서 말인데, 너 그 새 스릴러 영화 벌써 봤어?",
+      "keywords": ["speaking of which"]
+    }
+  ],
+  "grammar": {
+    "comparisons": [
+      {
+        "tag": "단조로운 설명",
+        "highlight": false,
+        "phrase": "They made this movie from a true story. They shot it in Italy.",
+        "speakText": "This movie is based on a true story and was filmed in Italy.",
+        "explanation": "영화·술·음식을 소개할 때 매번 'They made...'로 말하면 초보 느낌이 납니다."
+      },
+      {
+        "tag": "세련된 취향 묘사 수동태 ✅",
+        "highlight": true,
+        "phrase": "It's based on a true story, and it was filmed in Italy!",
+        "speakText": "It is based on a true story, and it was filmed in Italy.",
+        "explanation": "작품이나 음료 자체를 주어로 세우고 <strong>is based on / was filmed in / is aged in</strong>으로 설명하면 전문가처럼 자연스러워집니다!"
+      }
+    ],
+    "formulas": [
+      {
+        "type": "원작/실화 기반",
+        "color": "indigo",
+        "formula": "[영화/드라마] is based on a true story / a bestselling novel.",
+        "meaning": "[작품]은 실화 / 베스트셀러 소설을 바탕으로 해.",
+        "example": "That series is based on a bestselling novel."
+      },
+      {
+        "type": "촬영지/제작",
+        "color": "sky",
+        "formula": "It was filmed in [장소] / aged in [숙성통].",
+        "meaning": "[장소]에서 촬영됐어 / [통]에서 숙성됐어.",
+        "example": "The whiskey is aged in oak barrels for 15 years."
+      },
+      {
+        "type": "솔직한 평판",
+        "color": "rose",
+        "formula": "Honestly, I thought it was a bit overrated (or underrated).",
+        "meaning": "솔직히 좀 과대평가된(또는 저평가된) 것 같았어.",
+        "example": "Everyone hyped it up, so it felt a bit overrated."
+      }
+    ],
+    "proTip": "IH 탈출 포인트: <strong>overrated(과대평가된)</strong>의 반대말인 <strong>underrated(숨은 명작, 저평가된)</strong>까지 세트로 외워두면 영화·맛집·게임·위스키 리뷰에서 만능으로 쓸 수 있습니다!"
+  },
+  "drills": [
+    {
+      "id": 1,
+      "prompt": "내가 어제 본 영화는 감동적인 실화를 바탕으로 만들어졌어.",
+      "hint": "movie I watched yesterday is based on a touching true story",
+      "modelAnswer": "The movie I watched yesterday is based on a touching true story.",
+      "altAnswer": "That film I saw yesterday is based on an amazing true story."
+    },
+    {
+      "id": 2,
+      "prompt": "이 싱글몰트 위스키는 셰리 캐스크에서 12년 동안 숙성됐어.",
+      "hint": "single malt whiskey is aged in sherry casks for 12 years",
+      "modelAnswer": "This single malt whiskey is aged in sherry casks for 12 years.",
+      "altAnswer": "This whiskey is aged for 12 years in sherry oak casks."
+    },
+    {
+      "id": 3,
+      "prompt": "솔직히 그 유명한 영화는 소문에 비해 좀 과대평가된 것 같아.",
+      "hint": "Honestly, famous movie is a bit overrated",
+      "modelAnswer": "Honestly, I think that famous movie is a bit overrated.",
+      "altAnswer": "To be honest, that blockbuster felt a little overrated to me."
+    },
+    {
+      "id": 4,
+      "prompt": "그 드라마의 아름다운 풍경은 전부 제주도에서 촬영됐대.",
+      "hint": "beautiful scenes in that drama were all filmed in Jeju",
+      "modelAnswer": "All the beautiful scenes in that drama were filmed in Jeju.",
+      "altAnswer": "That drama was mostly filmed in Jeju Island."
+    },
+    {
+      "id": 5,
+      "prompt": "그 말이 나와서 말인데, 너 요즘 추천할 만한 영화나 드라마 있어?",
+      "hint": "Speaking of which, any movies or shows you'd recommend lately",
+      "modelAnswer": "Speaking of which, do you have any movies or shows you'd recommend lately?",
+      "altAnswer": "Speaking of which, have you watched any good movies lately?"
+    },
+    {
+      "id": 6,
+      "prompt": "그 게임은 인기 판타지 소설을 바탕으로 만들어져서 스토리가 탄탄해.",
+      "hint": "game is based on a popular fantasy novel, solid story",
+      "modelAnswer": "That game is based on a popular fantasy novel, so the story is really solid.",
+      "altAnswer": "Because the game is based on a famous fantasy book, it has a great storyline."
+    },
+    {
+      "id": 7,
+      "prompt": "반대로, 그 인디 영화는 진짜 저평가된 숨은 명작이야.",
+      "hint": "indie movie is seriously underrated",
+      "modelAnswer": "On the other hand, that indie movie is seriously underrated.",
+      "altAnswer": "That indie film is totally underrated—more people should watch it."
+    },
+    {
+      "id": 8,
+      "prompt": "오크통에서 오래 숙성된 위스키일수록 향이 더 깊어져.",
+      "hint": "longer whiskey is aged in oak barrels, deeper the aroma",
+      "modelAnswer": "The longer whiskey is aged in oak barrels, the deeper its aroma gets.",
+      "altAnswer": "Whiskey that is aged longer in oak casks has a much richer flavor."
+    },
+    {
+      "id": 9,
+      "prompt": "그 액션 영화는 서울 도심 한복판에서 촬영됐대.",
+      "hint": "action movie was filmed right in downtown Seoul",
+      "modelAnswer": "That action movie was filmed right in the middle of downtown Seoul.",
+      "altAnswer": "Apparently, that action film was filmed in central Seoul."
+    },
+    {
+      "id": 10,
+      "prompt": "그 말이 나와서 말인데, SNS에서 유행하는 맛집들 중엔 과대평가된 곳도 많아.",
+      "hint": "Speaking of which, many trendy spots on social media are overrated",
+      "modelAnswer": "Speaking of which, a lot of trendy restaurants on social media are pretty overrated.",
+      "altAnswer": "Speaking of which, many hyped-up places online turn out to be overrated."
+    }
+  ],
+  "freeTalk": {
+    "scenario": "취향이 잘 통하는 친구와 최근 본 영화·드라마, 좋아하는 위스키나 게임에 대한 솔직한 리뷰(명작 vs 과대평가)를 나누는 상황입니다.",
+    "goal": "is based on / was filmed in / is aged in / is overrated 수동태 표현과 오늘 표현 5개(be based on, be aged in, be overrated, be filmed in, Speaking of which)를 대화에 써보세요!",
+    "starterQuestion": "Have you watched any movies or series lately that are based on a true story or a novel? Did you like it, or was it overrated?",
+    "followUpQuestions": [
+      "Is there a super famous movie, restaurant, or trend that you personally think is overrated?",
+      "On the flip side, what's an underrated movie, game, or drink you'd recommend to friends?",
+      "Have you ever wanted to visit a travel spot just because a movie or drama was filmed there?",
+      "Speaking of which, do you have a favorite whiskey or drink—do you know how it's made or aged?",
+      "What makes a movie or game truly memorable for you?"
+    ]
+  }
+}

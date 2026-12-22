@@ -1,0 +1,194 @@
+{
+  "id": "w02-d07",
+  "week": 2,
+  "day": 7,
+  "date": "2027-01-03",
+  "phase": 1,
+  "correctionStyle": "balanced",
+  "topic": "2주차 총복습 · 최근 내 일상과 습관 변화 스토리텔링",
+  "grammarTitle": "현재완료 (have p.p.) 완전 정복 (경험 + 계속 + 완료 총정리)",
+  "summary": "1~2주차에 배운 현재완료의 3가지 감각(경험·계속·완료)을 한 답변 안에서 자유자재로 섞어 쓰며, 최근 내 일상의 긍정적인 변화를 IH급 문단으로 완성합니다.",
+  "expressions": [
+    {
+      "id": 1,
+      "badge": "표현 1",
+      "isFiller": false,
+      "expression": "pay off",
+      "speakExpr": "pay off",
+      "meaning": "(꾸준한 노력이) 결실을 맺다, 보람이 나타나다",
+      "example": "My daily practice has really started to pay off.",
+      "exampleKo": "매일 연습한 게 진짜 효과가 나타나기 시작했어.",
+      "keywords": ["pay off", "paid off", "paying off"]
+    },
+    {
+      "id": 2,
+      "badge": "표현 2",
+      "isFiller": false,
+      "expression": "fall behind",
+      "speakExpr": "fall behind",
+      "meaning": "(계획·루틴 등에서) 뒤처지다, 밀리다",
+      "example": "I fell behind on my reading goal last month, but I'm back on track.",
+      "exampleKo": "지난달에 독서 목표가 좀 밀렸는데, 다시 정상 궤도로 돌아왔어.",
+      "keywords": ["fall behind", "fell behind", "fallen behind", "falling behind"]
+    },
+    {
+      "id": 3,
+      "badge": "표현 3",
+      "isFiller": false,
+      "expression": "take a break from",
+      "speakExpr": "take a break from",
+      "meaning": "~에서 잠시 쉬다, 한숨 돌리다",
+      "example": "I've taken a break from social media this week.",
+      "exampleKo": "이번 주엔 SNS를 잠시 쉬고 있어.",
+      "keywords": ["take a break from", "took a break from", "taken a break from", "taking a break from"]
+    },
+    {
+      "id": 4,
+      "badge": "표현 4",
+      "isFiller": false,
+      "expression": "call it a day",
+      "speakExpr": "call it a day",
+      "meaning": "오늘은 여기까지 하고 마무리하다",
+      "example": "I've wrapped up my study session, so I'm going to call it a day.",
+      "exampleKo": "오늘 공부 다 끝냈으니까 이제 마무리할래.",
+      "keywords": ["call it a day", "called it a day", "calling it a day"]
+    },
+    {
+      "id": 5,
+      "badge": "필러 (시간 벌기)",
+      "isFiller": true,
+      "expression": "All in all,",
+      "speakExpr": "All in all",
+      "meaning": "전반적으로, 다 따져봤을 때 (60초 답변 마무리용 만능 필러)",
+      "example": "All in all, it's been a really productive two weeks.",
+      "exampleKo": "전반적으로 정말 알찬 2주였어.",
+      "keywords": ["all in all"]
+    }
+  ],
+  "grammar": {
+    "comparisons": [
+      {
+        "tag": "1주차 (경험)",
+        "highlight": false,
+        "phrase": "I've tried ~ before.",
+        "speakText": "I have tried many study methods before.",
+        "explanation": "인생 앨범에 저장된 <strong>경험</strong> (ever, never, a few times)"
+      },
+      {
+        "tag": "2주차 (계속 & 완료) ✅",
+        "highlight": true,
+        "phrase": "I've stuck to this for 2 weeks, and I've already finished Week 2!",
+        "speakText": "I have stuck to this for two weeks, and I have already finished Week Two.",
+        "explanation": "<strong>과거부터 지금까지 이어진 계속(for/since)</strong> + <strong>방금/이미 끝낸 완료(just/already/yet)</strong>까지 합치면 현재완료 마스터!"
+      }
+    ],
+    "formulas": [
+      {
+        "type": "경험 + 계속 연결",
+        "color": "indigo",
+        "formula": "I've tried [A] before, but I've stuck to [B] for [기간].",
+        "meaning": "전에 [A]도 해봤는데, [B]를 [기간]째 꾸준히 지키고 있어.",
+        "example": "I've tried many apps before, but I've stuck to this routine for two weeks."
+      },
+      {
+        "type": "노력의 결실",
+        "color": "emerald",
+        "formula": "My effort has finally paid off.",
+        "meaning": "내 노력이 드디어 결실을 맺었어.",
+        "example": "Working out three times a week has really paid off."
+      },
+      {
+        "type": "깔끔한 마무리",
+        "color": "amber",
+        "formula": "All in all, it's been [소감].",
+        "meaning": "전반적으로 ~한 시간이었어.",
+        "example": "All in all, it's been a super refreshing weekend."
+      }
+    ],
+    "proTip": "2주차 졸업 미션: Step 4의 <strong>⏱️ 60초 원테이크 (OPIc)</strong>에서 최근 2주간 내 일상 루틴의 변화를 혼자 60초 동안 말해 보세요! 대시보드 <strong>📈 성장 타임캡슐</strong>에 1주차 vs 2주차 변화가 기록됩니다."
+  },
+  "drills": [
+    {
+      "id": 1,
+      "prompt": "매일 조금씩 연습한 게 진짜 효과가 나타나기 시작했어.",
+      "hint": "Practicing a little every day has really started to pay off",
+      "modelAnswer": "Practicing a little every day has really started to pay off.",
+      "altAnswer": "My daily practice has finally begun to pay off."
+    },
+    {
+      "id": 2,
+      "prompt": "이번 주에는 SNS에서 잠시 쉬고 있어.",
+      "hint": "I've taken a break from social media this week",
+      "modelAnswer": "I've taken a break from social media this week.",
+      "altAnswer": "I've been taking a break from Instagram this week."
+    },
+    {
+      "id": 3,
+      "prompt": "전반적으로, 정말 알차고 보람찬 2주였어.",
+      "hint": "All in all, it's been a really productive two weeks",
+      "modelAnswer": "All in all, it's been a really productive and rewarding two weeks.",
+      "altAnswer": "All in all, the past two weeks have been super productive."
+    },
+    {
+      "id": 4,
+      "prompt": "며칠 바빠서 독서 목표가 좀 밀렸는데, 오늘 다시 따라잡았어.",
+      "hint": "fell behind on my reading goal, caught up today",
+      "modelAnswer": "I fell behind on my reading goal for a few days, but I've caught up today.",
+      "altAnswer": "I fell a bit behind on reading, yet I've already got back on track today."
+    },
+    {
+      "id": 5,
+      "prompt": "오늘 계획한 걸 이미 다 끝냈으니까 이제 마무리할래.",
+      "hint": "already wrapped up everything I planned, call it a day",
+      "modelAnswer": "I've already wrapped up everything I planned today, so I'm going to call it a day.",
+      "altAnswer": "Since I've finished everything for today, let's call it a day."
+    },
+    {
+      "id": 6,
+      "prompt": "전에 여러 운동을 시도해 봤는데, 수영을 제일 오래 꾸준히 해왔어.",
+      "hint": "I've tried out many workouts, stuck to swimming the longest",
+      "modelAnswer": "I've tried out many different workouts before, but I've stuck to swimming the longest.",
+      "altAnswer": "I've tried several exercises, yet I've kept up with swimming for the longest time."
+    },
+    {
+      "id": 7,
+      "prompt": "카페인에서 잠시 쉬어본 이후로 밤에 훨씬 깊게 자고 있어.",
+      "hint": "slept much more deeply since I took a break from caffeine",
+      "modelAnswer": "I've slept much more deeply since I took a break from caffeine.",
+      "altAnswer": "Since taking a break from caffeine, I've been sleeping way better at night."
+    },
+    {
+      "id": 8,
+      "prompt": "나 아직도 이번 주 운동 루틴을 한 번도 안 빠졌어!",
+      "hint": "still haven't missed a single workout this week",
+      "modelAnswer": "I still haven't missed a single workout this week!",
+      "altAnswer": "So far, I haven't skipped a single workout session this week!"
+    },
+    {
+      "id": 9,
+      "prompt": "집에서 요리하는 습관을 들인 게 돈도 아끼고 건강에도 결실을 맺었어.",
+      "hint": "cooking at home has really paid off for my wallet and health",
+      "modelAnswer": "Sticking to cooking at home has really paid off for both my wallet and my health.",
+      "altAnswer": "My habit of cooking at home has paid off by saving money and keeping me healthy."
+    },
+    {
+      "id": 10,
+      "prompt": "전반적으로, 2주차까지 끝내고 나니까 영어로 말하는 게 전보다 덜 떨려.",
+      "hint": "All in all, finishing Week 2, less nervous speaking English",
+      "modelAnswer": "All in all, since finishing Week 2, I've felt much less nervous speaking English.",
+      "altAnswer": "All in all, I've already finished Week 2, and speaking English feels more comfortable now."
+    }
+  ],
+  "freeTalk": {
+    "scenario": "2주차 졸업 세션! 친구와 최근 2주간 내 일상·습관의 변화, 꾸준히 해서 보람을 느낀 일, 그리고 잠깐 쉬어가고 싶은 것에 대해 이야기하는 상황입니다.",
+    "goal": "현재완료의 경험·계속·완료 3가지를 섞어 말해 보고, 오늘 표현 5개(pay off, fall behind, take a break from, call it a day, All in all)를 대화에 써보세요!",
+    "starterQuestion": "Congrats on wrapping up Week 2! All in all, how have the past two weeks been for you? Have any of your routines started to pay off?",
+    "followUpQuestions": [
+      "Have you fallen behind on any personal goals recently, and how do you get back on track?",
+      "Is there anything in your daily life you'd love to take a break from for a few days?",
+      "What's an effort you've kept up with that really paid off in the end?",
+      "When you're ready to call it a day on a weekend night, what's your favorite way to relax?",
+      "Now that you've finished both Week 1 and Week 2, what part of your daily life has changed the most?"
+    ]
+  }
+}

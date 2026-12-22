@@ -1,0 +1,194 @@
+{
+  "id": "w04-d07",
+  "week": 4,
+  "day": 7,
+  "date": "2027-01-17",
+  "phase": 1,
+  "correctionStyle": "balanced",
+  "topic": "Phase 1(1~4주차) 졸업 총정리 · 내 일상과 취향 마스터 토킹",
+  "grammarTitle": "Phase 1 총정리 (현재완료 + 수동태 + 조동사 3종 통합 실전)",
+  "summary": "한 달(28일)간의 Phase 1 대장정 졸업 세션! 현재완료(경험·계속·완료), 수동태(be/get p.p.), 조동사(could/would/should/might)를 자유롭게 엮어 OPIc 60초 모놀로그와 실시간 대화를 완주합니다.",
+  "expressions": [
+    {
+      "id": 1,
+      "badge": "표현 1",
+      "isFiller": false,
+      "expression": "can't go wrong with",
+      "speakExpr": "You can't go wrong with",
+      "meaning": "~을 고르면 절대 실패할 리가 없다, 무조건 보장된다",
+      "example": "You can't go wrong with a warm bowl of pasta on a cold night.",
+      "exampleKo": "추운 밤에 따뜻한 파스타 한 그릇은 절대 실패할 리가 없지.",
+      "keywords": ["can't go wrong with", "cannot go wrong with"]
+    },
+    {
+      "id": 2,
+      "badge": "표현 2",
+      "isFiller": false,
+      "expression": "speak of the devil",
+      "speakExpr": "Speak of the devil",
+      "meaning": "호랑이도 제 말 하면 온다더니! (방금 얘기한 사람/일이 딱 나타났을 때)",
+      "example": "Speak of the devil—he just texted me about our weekend plans!",
+      "exampleKo": "호랑이도 제 말 하면 온다더니, 방금 주말 약속 문자 왔네!",
+      "keywords": ["speak of the devil"]
+    },
+    {
+      "id": 3,
+      "badge": "표현 3",
+      "isFiller": false,
+      "expression": "make the most of",
+      "speakExpr": "make the most of",
+      "meaning": "(주말·휴가·시간을) 알차게 최대한 즐기다, 100% 활용하다",
+      "example": "We should make the most of this three-day weekend.",
+      "exampleKo": "이번 3일 연휴를 최대한 알차게 보내야지.",
+      "keywords": ["make the most of", "made the most of", "making the most of"]
+    },
+    {
+      "id": 4,
+      "badge": "표현 4",
+      "isFiller": false,
+      "expression": "at first glance",
+      "speakExpr": "at first glance",
+      "meaning": "언뜻 보기에는, 첫인상으로는",
+      "example": "At first glance, that small cafe looks ordinary, but the coffee is incredible.",
+      "exampleKo": "언뜻 보기엔 평범한 작은 카페인데, 커피가 진짜 끝내줘.",
+      "keywords": ["at first glance"]
+    },
+    {
+      "id": 5,
+      "badge": "필러 (시간 벌기)",
+      "isFiller": true,
+      "expression": "All things considered,",
+      "speakExpr": "All things considered",
+      "meaning": "여러 가지를 다 고려해 보면 (Phase 1 졸업용 최고급 마무리 필러)",
+      "example": "All things considered, I've made huge progress over the past month.",
+      "exampleKo": "여러 가지를 다 고려해 보면, 지난 한 달 동안 정말 크게 발전했어.",
+      "keywords": ["all things considered"]
+    }
+  ],
+  "grammar": {
+    "comparisons": [
+      {
+        "tag": "한 달 전 (IM1 단문)",
+        "highlight": false,
+        "phrase": "I went to a cafe. It was good. I want to go again.",
+        "speakText": "I went to a cafe. It was good.",
+        "explanation": "단순 과거·현재 단문 3개로만 말하던 1일차의 모습입니다."
+      },
+      {
+        "tag": "Phase 1 졸업 (3대 문법 통합) ✅",
+        "highlight": true,
+        "phrase": "I've been there twice—it's tucked away in a quiet alley, and you can't go wrong with their latte!",
+        "speakText": "I have been there twice. It is tucked away in a quiet alley, and you cannot go wrong with their latte.",
+        "explanation": "<strong>현재완료(I've been) + 수동태(tucked away) + 조동사(can't go wrong / should check out)</strong>를 한 문단에 자연스럽게 섞어 말할 수 있게 되었습니다!"
+      }
+    ],
+    "formulas": [
+      {
+        "type": "무조건 추천",
+        "color": "emerald",
+        "formula": "You can't go wrong with [메뉴/장소/선물].",
+        "meaning": "[메뉴/장소]는 절대 실패할 리가 없어.",
+        "example": "You can't go wrong with a good bottle of single malt as a gift."
+      },
+      {
+        "type": "반전 묘사",
+        "color": "sky",
+        "formula": "At first glance, it looks [첫인상], but ...",
+        "meaning": "언뜻 보기엔 [첫인상]인데, 사실은 ...",
+        "example": "At first glance, the recipe looks tricky, but it's actually super easy."
+      },
+      {
+        "type": "최고급 마무리",
+        "color": "indigo",
+        "formula": "All things considered, I'm really glad I've [현재완료].",
+        "meaning": "다 고려해 보면 ~해온 게 정말 잘한 일 같아.",
+        "example": "All things considered, I'm really glad I've stuck to this study plan."
+      }
+    ],
+    "proTip": "🏆 Phase 1 (1~4주차) 졸업 축하합니다! 오늘 <strong>Step 4 ⏱️ 60초 원테이크</strong>를 녹음한 뒤 대시보드 <strong>📈 성장 타임캡슐 (Before/After)</strong>에서 1주차의 나와 4주차의 나를 직접 비교해 보세요! 다음 Phase 2(5~8주차)에서는 이제 접속사·관계사로 본격적인 '복문 확장'에 들어갑니다."
+  },
+  "drills": [
+    {
+      "id": 1,
+      "prompt": "친구 집들이 선물로는 괜찮은 와인이나 위스키 한 병이면 절대 실패할 리가 없어.",
+      "hint": "You can't go wrong with a nice bottle of wine or whiskey for a housewarming gift",
+      "modelAnswer": "You can't go wrong with a nice bottle of wine or whiskey for a housewarming gift.",
+      "altAnswer": "For a housewarming gift, you really can't go wrong with a good bottle of whiskey."
+    },
+    {
+      "id": 2,
+      "prompt": "언뜻 보기엔 평범한 골목 식당인데, 알고 보면 현지인 맛집으로 유명해.",
+      "hint": "At first glance, looks ordinary, is known as a local favorite",
+      "modelAnswer": "At first glance, it looks like an ordinary alley restaurant, but it's known as a local favorite.",
+      "altAnswer": "At first glance, the place seems simple, yet it's really known for amazing food."
+    },
+    {
+      "id": 3,
+      "prompt": "이번 주말엔 날씨가 따뜻할 거라니까 밖에서 최대한 알차게 보내야지!",
+      "hint": "supposed to be warm this weekend, should make the most of it outside",
+      "modelAnswer": "It's supposed to be warm this weekend, so we should make the most of it outdoors!",
+      "altAnswer": "Since the weather is supposed to be nice, let's make the most of the weekend."
+    },
+    {
+      "id": 4,
+      "prompt": "호랑이도 제 말 하면 온다더니, 방금 네가 얘기한 그 친구한테서 전화 왔네!",
+      "hint": "Speak of the devil, friend you were just talking about is calling",
+      "modelAnswer": "Speak of the devil—the friend you were just talking about is calling right now!",
+      "altAnswer": "Speak of the devil, he just called!"
+    },
+    {
+      "id": 5,
+      "prompt": "여러 가지를 다 고려해 보면, 지난 한 달 동안 영어 스피킹 실력이 정말 많이 늘었어.",
+      "hint": "All things considered, improved a lot over the past month",
+      "modelAnswer": "All things considered, my English speaking has really improved over the past month.",
+      "altAnswer": "All things considered, I've made great progress with my speaking this month."
+    },
+    {
+      "id": 6,
+      "prompt": "거기 두 번 가봤고 최근에 리모델링도 돼서, 주말에 한번 가보면 좋을 거야.",
+      "hint": "I've been there twice, has recently been renovated, should check it out",
+      "modelAnswer": "I've been there twice and it has recently been renovated, so you should definitely check it out this weekend.",
+      "altAnswer": "I've been there twice—it was renovated recently, so you ought to check it out."
+    },
+    {
+      "id": 7,
+      "prompt": "언뜻 보기엔 영어 문법이 복잡해 보였는데, 매일 말로 써보니까 훨씬 쉬워졌어.",
+      "hint": "At first glance, English grammar looked complicated, much easier",
+      "modelAnswer": "At first glance, English grammar looked complicated, but it has gotten much easier by speaking every day.",
+      "altAnswer": "At first glance, grammar seemed tough, yet using it out loud has made it much easier."
+    },
+    {
+      "id": 8,
+      "prompt": "예약이 꼬여서 당황하긴 했지만, 결국 남은 여행 시간을 최대한 알차게 즐겼어.",
+      "hint": "booking got mixed up, made the most of the rest of the trip",
+      "modelAnswer": "Our booking got mixed up at first, but in the end, we made the most of the rest of the trip.",
+      "altAnswer": "Even though our reservation got mixed up, we still made the most of our vacation."
+    },
+    {
+      "id": 9,
+      "prompt": "메뉴 고르기 어려울 땐 여기 시그니처 파스타 고르면 절대 실패 없어.",
+      "hint": "hard to choose, can't go wrong with their signature pasta",
+      "modelAnswer": "When it's hard to choose, you can't go wrong with their signature pasta.",
+      "altAnswer": "You can't go wrong with ordering their signature pasta here."
+    },
+    {
+      "id": 10,
+      "prompt": "여러 가지를 다 고려해 보면, 하루 30분이라도 꾸준히 말해보는 게 제일 효과가 좋았어.",
+      "hint": "All things considered, speaking even 30 minutes a day has paid off the most",
+      "modelAnswer": "All things considered, speaking even for 30 minutes a day has paid off the most.",
+      "altAnswer": "All things considered, sticking to speaking practice every day has been totally worth it."
+    }
+  ],
+  "freeTalk": {
+    "scenario": "Phase 1(1~4주차) 졸업 기념 종합 프리토킹! 한 달 동안 배운 현재완료·수동태·조동사를 모두 섞어 나의 주말, 최애 맛집·여행지 추천, 그리고 지난 한 달간의 변화를 자유롭게 이야기합니다.",
+    "goal": "현재완료 + 수동태 + 조동사 3가지를 한 대화 안에서 자연스럽게 섞어 보고, 오늘 표현 5개(can't go wrong with, speak of the devil, make the most of, at first glance, All things considered)를 써보세요!",
+    "starterQuestion": "Huge congrats on finishing all 4 weeks of Phase 1! All things considered, how do you feel about your speaking progress—and how are you going to make the most of your weekend to celebrate?",
+    "followUpQuestions": [
+      "What's a restaurant, movie, or gift idea that you believe people 'can't go wrong with'?",
+      "Tell me about a place or hobby that looked ordinary at first glance, but turned out to be amazing.",
+      "Have you ever had a 'speak of the devil' moment with a friend or family member?",
+      "Looking back on Phase 1 (Present Perfect, Passive Voice, Modals), which grammar feels the most useful in real life?",
+      "All things considered, what everyday topic do you now feel most confident talking about for 60 seconds straight?"
+    ]
+  }
+}

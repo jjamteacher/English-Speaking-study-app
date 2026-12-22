@@ -1,0 +1,194 @@
+{
+  "id": "w02-d02",
+  "week": 2,
+  "day": 2,
+  "date": "2026-12-29",
+  "phase": 1,
+  "correctionStyle": "balanced",
+  "topic": "집안일 & 하루 마무리 루틴",
+  "grammarTitle": "현재완료 (have p.p.) - 완료 (just / already / yet)",
+  "summary": "'방금 끝냈어(just)', '이미 다 했어(already)', '아직 못 했어(yet)'처럼 집안일과 하루 일과를 마친 완료 감각을 자연스럽게 익힙니다.",
+  "expressions": [
+    {
+      "id": 1,
+      "badge": "표현 1",
+      "isFiller": false,
+      "expression": "wrap up",
+      "speakExpr": "wrap up",
+      "meaning": "(하루 일과·집안일·식사 등을) 마무리하다, 끝내다",
+      "example": "I've just wrapped up cleaning the kitchen.",
+      "exampleKo": "나 방금 부엌 청소를 마무리했어.",
+      "keywords": ["wrap up", "wrapped up", "wrapping up"]
+    },
+    {
+      "id": 2,
+      "badge": "표현 2",
+      "isFiller": false,
+      "expression": "get around to ~ing",
+      "speakExpr": "get around to doing it",
+      "meaning": "(미루다가) 겨우 시간을 내서 ~하다",
+      "example": "I haven't gotten around to doing the laundry yet.",
+      "exampleKo": "아직 시간이 안 나서 빨래를 못 했어.",
+      "keywords": ["get around to", "got around to", "gotten around to"]
+    },
+    {
+      "id": 3,
+      "badge": "표현 3",
+      "isFiller": false,
+      "expression": "put off",
+      "speakExpr": "put off",
+      "meaning": "(할 일을) 미루다, 연기하다",
+      "example": "I've put off organizing my closet for weeks.",
+      "exampleKo": "옷장 정리를 몇 주째 미뤄왔어.",
+      "keywords": ["put off", "putting off"]
+    },
+    {
+      "id": 4,
+      "badge": "표현 4",
+      "isFiller": false,
+      "expression": "tidy up",
+      "speakExpr": "tidy up",
+      "meaning": "(어질러진 방·집안을) 깔끔하게 정돈하다, 치우다",
+      "example": "I've already tidied up the living room.",
+      "exampleKo": "거실은 이미 깔끔하게 치워놨어.",
+      "keywords": ["tidy up", "tidied up", "tidying up"]
+    },
+    {
+      "id": 5,
+      "badge": "필러 (시간 벌기)",
+      "isFiller": true,
+      "expression": "To tell you the truth,",
+      "speakExpr": "To tell you the truth",
+      "meaning": "사실대로 말하자면 (미룬 일이나 솔직한 속마음을 꺼낼 때)",
+      "example": "To tell you the truth, I haven't unpacked my suitcase yet.",
+      "exampleKo": "사실대로 말하면, 나 아직 캐리어 짐도 안 풀었어.",
+      "keywords": ["to tell you the truth"]
+    }
+  ],
+  "grammar": {
+    "comparisons": [
+      {
+        "tag": "단순 과거 (과거 사실)",
+        "highlight": false,
+        "phrase": "I cleaned my room.",
+        "speakText": "I cleaned my room.",
+        "explanation": "청소했다는 과거 행동만 말할 뿐, <strong>지금 당장 끝난 상태인지</strong>는 약합니다."
+      },
+      {
+        "tag": "현재완료 - 완료 ✅",
+        "highlight": true,
+        "phrase": "I've just / already tidied up my room!",
+        "speakText": "I have already tidied up my room.",
+        "explanation": "<strong>just(방금) / already(벌써) / yet(아직)</strong>을 붙이면 “지금 이 순간 다 끝낸 상태(또는 아직 남은 상태)”가 생생하게 전달됩니다!"
+      }
+    ],
+    "formulas": [
+      {
+        "type": "방금 완료",
+        "color": "sky",
+        "formula": "I've just + p.p. ~",
+        "meaning": "나 방금 ~을 마쳤어.",
+        "example": "I've just wrapped up dinner."
+      },
+      {
+        "type": "이미 완료",
+        "color": "emerald",
+        "formula": "I've already + p.p. ~",
+        "meaning": "이미 ~ 다 해놨어.",
+        "example": "I've already tidied up the whole apartment."
+      },
+      {
+        "type": "아직 미완료",
+        "color": "rose",
+        "formula": "I haven't + p.p. ~ yet.",
+        "meaning": "아직 ~ 못 했어.",
+        "example": "I haven't gotten around to washing the dishes yet."
+      }
+    ],
+    "proTip": "IH 탈출 포인트: 집안일 미룬 이야기를 할 때 <strong>'I haven't gotten around to ~ing yet'</strong>(아직 겨우 시간 내서 ~하진 못했어)을 쓰면 교과서 표현('I didn't have time')보다 훨씬 원어민스럽습니다!"
+  },
+  "drills": [
+    {
+      "id": 1,
+      "prompt": "나 방금 저녁 설거지를 마무리했어.",
+      "hint": "I've just wrapped up doing the dishes",
+      "modelAnswer": "I've just wrapped up doing the dishes.",
+      "altAnswer": "I've just finished wrapping up the kitchen dishes."
+    },
+    {
+      "id": 2,
+      "prompt": "거실은 이미 깔끔하게 치워놨어.",
+      "hint": "I've already tidied up the living room",
+      "modelAnswer": "I've already tidied up the living room.",
+      "altAnswer": "I already tidied up the living room."
+    },
+    {
+      "id": 3,
+      "prompt": "사실대로 말하자면, 나 아직 빨래를 못 했어.",
+      "hint": "To tell you the truth, haven't gotten around to doing the laundry yet",
+      "modelAnswer": "To tell you the truth, I haven't gotten around to doing the laundry yet.",
+      "altAnswer": "To tell you the truth, I haven't done the laundry yet."
+    },
+    {
+      "id": 4,
+      "prompt": "나 옷장 정리를 몇 주째 계속 미뤄왔어.",
+      "hint": "I've put off organizing my closet for weeks",
+      "modelAnswer": "I've put off organizing my closet for weeks.",
+      "altAnswer": "I've been putting off cleaning out my closet for weeks."
+    },
+    {
+      "id": 5,
+      "prompt": "너 오늘 저녁 이미 먹었어?",
+      "hint": "Have you already had dinner tonight / eaten yet",
+      "modelAnswer": "Have you already had dinner tonight?",
+      "altAnswer": "Have you eaten dinner yet?"
+    },
+    {
+      "id": 6,
+      "prompt": "나 방금 장 본 것들 냉장고에 다 정리해 넣었어.",
+      "hint": "I've just put away the groceries",
+      "modelAnswer": "I've just put away all the groceries in the fridge.",
+      "altAnswer": "I've just wrapped up putting the groceries away."
+    },
+    {
+      "id": 7,
+      "prompt": "주말 내내 미뤘던 화장실 청소를 드디어 끝냈어.",
+      "hint": "finally wrapped up cleaning the bathroom that I've put off",
+      "modelAnswer": "I've finally wrapped up cleaning the bathroom that I put off all weekend.",
+      "altAnswer": "I finally got around to cleaning the bathroom after putting it off all weekend."
+    },
+    {
+      "id": 8,
+      "prompt": "사실대로 말하면, 아직 분리수거 버리러 안 나갔어.",
+      "hint": "To tell you the truth, haven't taken out the recycling yet",
+      "modelAnswer": "To tell you the truth, I haven't taken out the recycling yet.",
+      "altAnswer": "To tell you the truth, I haven't gotten around to taking out the trash yet."
+    },
+    {
+      "id": 9,
+      "prompt": "손님 오기 전에 집안을 이미 싹 정돈해 뒀어.",
+      "hint": "I've already tidied up the house before the guests arrive",
+      "modelAnswer": "I've already tidied up the whole house before our guests arrive.",
+      "altAnswer": "I've already got the place all tidied up for our guests."
+    },
+    {
+      "id": 10,
+      "prompt": "오늘 할 일은 다 마무리해서 이제 편하게 쉴 수 있어.",
+      "hint": "I've wrapped up everything for today, can relax now",
+      "modelAnswer": "I've wrapped up everything I needed to do today, so I can relax now.",
+      "altAnswer": "I've already wrapped up my chores for the day, so now I can unwind."
+    }
+  ],
+  "freeTalk": {
+    "scenario": "저녁 시간에 친구와 오늘 하루 집안일·개인 일과를 얼마나 끝냈는지, 그리고 자꾸 미루게 되는 귀찮은 집안일에 대해 수다 떠는 상황입니다.",
+    "goal": "just / already / yet을 활용한 현재완료 문장을 쓰면서 오늘 표현 5개(wrap up, get around to, put off, tidy up, To tell you the truth)를 자연스럽게 사용해 보세요!",
+    "starterQuestion": "Hey! Have you wrapped up your day yet, or do you still have chores left to do at home?",
+    "followUpQuestions": [
+      "What's a household chore you've been putting off lately?",
+      "Do you usually tidy up a little bit every day, or do it all at once on weekends?",
+      "To tell you the truth, is there anything at home you haven't gotten around to organizing yet?",
+      "Once you've wrapped up everything at night, what's the first thing you like to do?",
+      "Have you already made plans for how you'll spend this weekend?"
+    ]
+  }
+}

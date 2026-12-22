@@ -30,7 +30,8 @@ import {
   speakText,
   stopSpeaking,
   mountSettingsModal,
-  openSettingsModal
+  openSettingsModal,
+  bindThemeToggle
 } from './ui-helpers.js';
 
 let lesson = null;
@@ -43,6 +44,8 @@ let isPlayingAll = false;
 let grammarExpanded = true;
 let drillLevel = 1; // 1: Korean Guide | 2: Situation Cues | 3: Audio Q&A
 let liveRoleMode = 'friend'; // 'friend' | 'opic' | 'complication'
+let activeStepIdx = 1; // 1..5 in Focus View
+let isAllStepsView = false;
 
 // SRS warmup state
 let warmupItems = [];
@@ -77,6 +80,7 @@ let chatInteractionId = null;
 let syncController = null;
 
 async function init() {
+  bindThemeToggle();
   mountSettingsModal((s) => {
     onSettingsUpdated(s);
     syncController?.refreshButton();
@@ -134,6 +138,8 @@ async function init() {
     renderWrapupNotes();
     renderPager();
     bindGlobalControls();
+    bindPopoverAndStepper();
+    applyStepView();
   } catch (err) {
     console.error(err);
     showNotice(
@@ -185,22 +191,137 @@ function renderHeader() {
   `;
 }
 
+function syncPopoverSummary() {
+  const lbl = document.getElementById('popover-summary-label');
+  if (!lbl) return;
+  const s = getSettings();
+  const acc = s.ttsAccent === 'en-GB' ? 'UK' : s.ttsAccent === 'mix' ? 'US/UK' : 'US';
+  lbl.textContent = `${acc} · ${currentSpeed}x`;
+}
+
 function applySpeedUI(speed) {
   currentSpeed = speed;
   document.querySelectorAll('.speed-btn').forEach((btn) => {
     const active = Number(btn.dataset.speed) === speed;
     btn.className = active
-      ? 'speed-btn px-2 py-1 text-xs font-bold rounded-lg bg-white text-indigo-700 shadow-sm transition'
-      : 'speed-btn px-2 py-1 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition';
+      ? 'speed-btn px-2 py-1.5 text-xs font-bold rounded-lg bg-white text-indigo-700 shadow-sm transition'
+      : 'speed-btn px-2 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition';
   });
+  syncPopoverSummary();
 }
 
 function applyAccentUI(accent) {
   document.querySelectorAll('.accent-btn').forEach((btn) => {
     const active = btn.dataset.accent === accent;
     btn.className = active
-      ? 'accent-btn px-2 py-1 text-xs font-bold rounded-lg bg-white text-indigo-700 shadow-sm transition'
-      : 'accent-btn px-2 py-1 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition';
+      ? 'accent-btn px-2 py-1.5 text-xs font-bold rounded-lg bg-white text-indigo-700 shadow-sm transition'
+      : 'accent-btn px-2 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition';
+  });
+  syncPopoverSummary();
+}
+
+const STEP_LABELS = {
+  1: 'Step 1. 오늘의 표현',
+  2: 'Step 2. 문법 3분 요약',
+  3: 'Step 3. 스피킹 드릴',
+  4: 'Step 4. 실전 프리토킹',
+  5: 'Step 5. 마무리 노트'
+};
+
+function applyStepView(scrollTop = false) {
+  const isShort = getSettings().studyMode === 'short';
+  const panels = document.querySelectorAll('[data-step-panel]');
+  const footer = document.getElementById('focus-step-footer');
+  const toggleBtn = document.getElementById('view-mode-toggle-btn');
+
+  document.querySelectorAll('.step-nav-btn').forEach((btn) => {
+    const idx = Number(btn.dataset.stepIdx);
+    btn.classList.toggle('is-active', !isAllStepsView && idx === activeStepIdx);
+  });
+
+  if (toggleBtn) {
+    toggleBtn.textContent = isAllStepsView ? '집중 보기' : '전체 보기';
+  }
+
+  if (isAllStepsView) {
+    panels.forEach((el) => {
+      if (el.id === 'srs-warmup-section' && !warmupItems.length) return;
+      el.classList.remove('hidden');
+    });
+    footer?.classList.add('hidden');
+  } else {
+    panels.forEach((el) => {
+      const idx = Number(el.dataset.stepPanel);
+      if (el.id === 'srs-warmup-section') {
+        el.classList.toggle('hidden', idx !== activeStepIdx || !warmupItems.length);
+      } else {
+        el.classList.toggle('hidden', idx !== activeStepIdx);
+      }
+    });
+    footer?.classList.remove('hidden');
+
+    const prevBtn = document.getElementById('step-prev-btn');
+    const nextBtn = document.getElementById('step-next-btn');
+    const prevIdx = isShort && activeStepIdx === 3 ? 1 : activeStepIdx - 1;
+    const nextIdx = isShort && activeStepIdx === 1 ? 3 : isShort && activeStepIdx === 3 ? 5 : activeStepIdx + 1;
+
+    if (prevBtn) {
+      prevBtn.classList.toggle('invisible', activeStepIdx <= 1);
+      prevBtn.dataset.targetStep = String(Math.max(1, prevIdx));
+      prevBtn.textContent = prevIdx >= 1 ? `← ${STEP_LABELS[prevIdx]}` : '';
+    }
+    if (nextBtn) {
+      nextBtn.classList.toggle('invisible', activeStepIdx >= 5);
+      nextBtn.dataset.targetStep = String(Math.min(5, nextIdx));
+      nextBtn.textContent = nextIdx <= 5 ? `${STEP_LABELS[nextIdx]} →` : '';
+    }
+  }
+
+  if (scrollTop) {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function bindPopoverAndStepper() {
+  const popBtn = document.getElementById('controls-popover-btn');
+  const popEl = document.getElementById('controls-popover');
+  if (popBtn && popEl) {
+    popBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      popEl.classList.toggle('hidden');
+    });
+    document.addEventListener('click', (e) => {
+      if (!popEl.contains(e.target) && !popBtn.contains(e.target)) {
+        popEl.classList.add('hidden');
+      }
+    });
+  }
+
+  document.querySelectorAll('.step-nav-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeStepIdx = Number(btn.dataset.stepIdx);
+      if (isAllStepsView) {
+        const targetId = activeStepIdx === 5 ? 'step-wrapup' : `step-${activeStepIdx}`;
+        document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        applyStepView(true);
+      }
+    });
+  });
+
+  document.getElementById('view-mode-toggle-btn')?.addEventListener('click', () => {
+    isAllStepsView = !isAllStepsView;
+    applyStepView(false);
+  });
+
+  document.getElementById('step-prev-btn')?.addEventListener('click', (e) => {
+    activeStepIdx = Number(e.currentTarget.dataset.targetStep) || Math.max(1, activeStepIdx - 1);
+    applyStepView(true);
+  });
+
+  document.getElementById('step-next-btn')?.addEventListener('click', (e) => {
+    activeStepIdx = Number(e.currentTarget.dataset.targetStep) || Math.min(5, activeStepIdx + 1);
+    applyStepView(true);
   });
 }
 
@@ -229,6 +350,7 @@ function applyStudyMode(mode, persist = true) {
     timerSeconds = isShort ? 1800 : 3600;
     renderTimerDisplay();
   }
+  applyStepView(false);
 }
 
 function renderTimerDisplay() {
@@ -301,18 +423,18 @@ function bindGlobalControls() {
   // Step 1 controls
   document.getElementById('repeat3x-btn').addEventListener('click', (e) => {
     repeat3x = !repeat3x;
-    e.currentTarget.textContent = `🔁 3회 반복: ${repeat3x ? 'ON' : 'OFF'}`;
+    e.currentTarget.textContent = `3회 반복: ${repeat3x ? 'ON' : 'OFF'}`;
     e.currentTarget.className = repeat3x
-      ? 'px-3 py-2 rounded-xl text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-300 transition'
-      : 'px-3 py-2 rounded-xl text-xs font-bold bg-white hover:bg-indigo-50 text-slate-700 border border-slate-200 transition';
+      ? 'ed-icon-btn text-xs !bg-indigo-50 !text-indigo-700 !border-indigo-300'
+      : 'ed-icon-btn text-xs';
   });
 
   document.getElementById('blind-mode-btn').addEventListener('click', (e) => {
     blindMode = !blindMode;
-    e.currentTarget.textContent = `🙈 암기 가리기: ${blindMode ? 'ON' : 'OFF'}`;
+    e.currentTarget.textContent = `암기 가리기: ${blindMode ? 'ON' : 'OFF'}`;
     e.currentTarget.className = blindMode
-      ? 'px-3 py-2 rounded-xl text-xs font-bold bg-amber-50 text-amber-800 border border-amber-300 transition'
-      : 'px-3 py-2 rounded-xl text-xs font-bold bg-white hover:bg-indigo-50 text-slate-700 border border-slate-200 transition';
+      ? 'ed-icon-btn text-xs !bg-amber-50 !text-amber-800 !border-amber-300'
+      : 'ed-icon-btn text-xs';
     renderExpressions();
   });
 
@@ -727,8 +849,10 @@ function updateDrillProgressBar() {
   const count = (progress.completedDrills || []).length;
   const total = lesson.drills.length;
   const pct = total ? Math.round((count / total) * 100) : 0;
-  document.getElementById('progress-bar').style.width = `${pct}%`;
-  document.getElementById('progress-text').textContent = `${count} / ${total}`;
+  const bar = document.getElementById('progress-bar');
+  const txt = document.getElementById('progress-text');
+  if (bar) bar.style.width = `${pct}%`;
+  if (txt) txt.textContent = `${count}/${total}`;
 }
 
 function renderDrills() {
@@ -1309,10 +1433,7 @@ function renderFreeTalk() {
     btn.addEventListener('click', () => {
       const target = btn.dataset.ftTab;
       ftTabs.forEach((b) => {
-        const active = b.dataset.ftTab === target;
-        b.className = active
-          ? 'ft-tab shrink-0 px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold bg-white text-indigo-700 border border-b-0 border-slate-200'
-          : 'ft-tab shrink-0 px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold text-slate-500 hover:text-slate-800';
+        b.classList.toggle('is-active', b.dataset.ftTab === target);
       });
       ['live', 'monologue', 'chat', 'copy'].forEach((id) => {
         document.getElementById(`ft-panel-${id}`).classList.toggle('hidden', id !== target);
@@ -1448,8 +1569,8 @@ function bindGeminiLiveControls() {
       document.querySelectorAll('.live-role-btn').forEach((b) => {
         const active = b.dataset.liveRole === liveRoleMode;
         b.className = active
-          ? 'live-role-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-sm transition'
-          : 'live-role-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-indigo-50 text-slate-700 transition';
+          ? 'live-role-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white transition'
+          : 'live-role-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition';
       });
     });
   });

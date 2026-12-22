@@ -1,12 +1,198 @@
+/* ==========================================================================
+ * Minimalist Editorial Design System (Apple / Notion Aesthetic)
+ * Warm Off-White Light Mode + Calm Deep Charcoal Dark Mode
+ * ========================================================================== */
+
 :root {
-  --brand-primary: #4f46e5;
-  --brand-hover: #4338ca;
-  --surface-bg: #f8fafc;
+  --bg-page: #faf9f6;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f4f3ef;
+  --bg-hover: #eceae4;
+  --border-subtle: #e8e6e0;
+  --border-strong: #d6d3cb;
+  --text-primary: #18181b;
+  --text-secondary: #52525b;
+  --text-muted: #85858f;
+  --accent: #3730a3;
+  --accent-hover: #312e81;
+  --accent-soft: #eef2ff;
+  --header-bg: rgba(250, 249, 246, 0.86);
+  --shadow-card: 0 1px 2px rgba(24, 24, 27, 0.03), 0 4px 16px rgba(24, 24, 27, 0.025);
+  --shadow-popover: 0 10px 30px rgba(24, 24, 27, 0.08), 0 1px 3px rgba(24, 24, 27, 0.05);
+}
+
+html.dark {
+  --bg-page: #111215;
+  --bg-surface: #181a1f;
+  --bg-subtle: #20232a;
+  --bg-hover: #292d36;
+  --border-subtle: #282b33;
+  --border-strong: #3a3f4b;
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --accent: #818cf8;
+  --accent-hover: #6366f1;
+  --accent-soft: rgba(99, 102, 241, 0.14);
+  --header-bg: rgba(17, 18, 21, 0.86);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-popover: 0 12px 32px rgba(0, 0, 0, 0.48);
+  color-scheme: dark;
 }
 
 body {
-  font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
-  background-color: var(--surface-bg);
+  font-family: 'Pretendard', 'Plus Jakarta Sans', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+  letter-spacing: -0.01em;
+}
+
+.font-en {
+  font-family: 'Plus Jakarta Sans', 'Inter', 'Pretendard', sans-serif;
+  letter-spacing: -0.015em;
+}
+
+/* Semantic Editorial Surfaces */
+.ed-header {
+  background-color: var(--header-bg);
+  border-bottom: 1px solid var(--border-subtle);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.ed-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.2s ease;
+}
+
+.ed-card-subtle {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.ed-popover {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-popover);
+}
+
+/* Minimal Underline Tabs */
+.ed-tab {
+  position: relative;
+  color: var(--text-secondary);
+  font-weight: 600;
+  padding: 0.65rem 0.25rem;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.ed-tab:hover {
+  color: var(--text-primary);
+}
+
+.ed-tab.is-active {
+  color: var(--text-primary);
+  font-weight: 700;
+  border-bottom-color: var(--text-primary);
+}
+
+/* Stepper Pills */
+.ed-step-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.78rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid transparent;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+
+.ed-step-btn:hover {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.ed-step-btn.is-active {
+  background-color: var(--text-primary);
+  color: var(--bg-surface);
+  font-weight: 700;
+}
+
+.ed-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  background-color: var(--bg-hover);
+  color: var(--text-secondary);
+}
+
+.ed-step-btn.is-active .ed-step-num {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: inherit;
+}
+
+html.dark .ed-step-btn.is-active .ed-step-num {
+  background-color: rgba(17, 18, 21, 0.2);
+}
+
+/* Icon & Ghost Buttons */
+.ed-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  transition: all 0.15s ease;
+}
+
+.ed-icon-btn:hover {
+  background-color: var(--bg-subtle);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.ed-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  background-color: #18181b;
+  color: #ffffff;
+  font-weight: 700;
+  transition: all 0.16s ease;
+}
+
+.ed-btn-primary:hover {
+  background-color: #3730a3;
+}
+
+html.dark .ed-btn-primary {
+  background-color: #f4f4f5;
+  color: #111215;
+}
+
+html.dark .ed-btn-primary:hover {
+  background-color: #818cf8;
+  color: #ffffff;
 }
 
 /* Smooth pulse when audio plays or mic records */
@@ -22,22 +208,28 @@ body {
 
 .is-playing {
   animation: softPulse 1.2s ease-in-out infinite;
-  background-color: #4f46e5 !important;
+  background-color: #3730a3 !important;
   color: #ffffff !important;
-  border-color: #4f46e5 !important;
+  border-color: #3730a3 !important;
+}
+
+html.dark .is-playing {
+  background-color: #6366f1 !important;
+  color: #ffffff !important;
+  border-color: #6366f1 !important;
 }
 
 .is-recording {
   animation: softPulse 1s ease-in-out infinite;
-  background-color: #ef4444 !important;
+  background-color: #dc2626 !important;
   color: #ffffff !important;
-  border-color: #ef4444 !important;
+  border-color: #dc2626 !important;
 }
 
 .live-bar {
   display: inline-block;
-  width: 4px;
-  height: 18px;
+  width: 3.5px;
+  height: 16px;
   border-radius: 999px;
   background: currentColor;
   animation: liveWave 0.9s ease-in-out infinite;
@@ -47,15 +239,14 @@ body {
 .live-bar:nth-child(3) { animation-delay: 0.3s; }
 .live-bar:nth-child(4) { animation-delay: 0.45s; }
 
-/* Collapsible transition */
+/* Collapsible & Toast */
 .collapsible-content {
   transition: max-height 0.3s ease, opacity 0.25s ease;
   overflow: hidden;
 }
 
-/* Toast notification */
 .toast {
-  transition: opacity 0.25s ease, transform 0.25s ease;
+  transition: opacity 0.22s ease, transform 0.22s ease;
 }
 
 /* Blind / Memory blur mode */
@@ -71,29 +262,142 @@ body {
   filter: none;
 }
 
-/* Markdown-ish AI feedback formatting */
-.ai-prose p {
-  margin-bottom: 0.5rem;
-}
-.ai-prose p:last-child {
-  margin-bottom: 0;
-}
-.ai-prose ul, .ai-prose ol {
-  margin-left: 1.25rem;
-  margin-bottom: 0.5rem;
-}
+/* Markdown AI feedback prose */
+.ai-prose p { margin-bottom: 0.5rem; }
+.ai-prose p:last-child { margin-bottom: 0; }
+.ai-prose ul, .ai-prose ol { margin-left: 1.25rem; margin-bottom: 0.5rem; }
 .ai-prose ul { list-style-type: disc; }
 .ai-prose ol { list-style-type: decimal; }
-.ai-prose strong { color: #0f172a; }
+.ai-prose strong { color: var(--text-primary); }
 .ai-prose code {
-  background: #e2e8f0;
+  background: var(--bg-hover);
+  color: var(--text-primary);
   padding: 0.1rem 0.35rem;
   border-radius: 0.35rem;
   font-size: 0.85em;
 }
 
-/* Short 30-min mode dimming */
+/* Short 30-min mode subtle indicator */
 .short-mode-muted {
-  opacity: 0.55;
+  opacity: 0.62;
   border-style: dashed !important;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+
+/* ==========================================================================
+ * Comprehensive Dark Mode Overrides for Dynamic Tailwind Utility Classes
+ * Guarantees crisp legibility across every dynamically rendered card & modal
+ * ========================================================================== */
+html.dark .bg-white { background-color: var(--bg-surface) !important; }
+html.dark .bg-white\/90,
+html.dark .bg-white\/95 { background-color: rgba(24, 26, 31, 0.92) !important; }
+html.dark .bg-slate-50,
+html.dark .bg-slate-50\/50,
+html.dark .bg-slate-50\/60,
+html.dark .bg-slate-50\/70 { background-color: var(--bg-subtle) !important; }
+html.dark .bg-slate-100 { background-color: #242830 !important; }
+html.dark .bg-slate-200,
+html.dark .bg-slate-200\/70 { background-color: #2e333e !important; }
+
+html.dark .border-slate-100,
+html.dark .border-slate-200,
+html.dark .border-slate-200\/80,
+html.dark .border-slate-300 { border-color: var(--border-subtle) !important; }
+
+html.dark .text-slate-900,
+html.dark .text-slate-800 { color: #f4f4f5 !important; }
+html.dark .text-slate-700 { color: #d4d4d8 !important; }
+html.dark .text-slate-600 { color: #a1a1aa !important; }
+html.dark .text-slate-500,
+html.dark .text-slate-400 { color: #8c8c96 !important; }
+
+html.dark .hover\:bg-slate-50:hover,
+html.dark .hover\:bg-slate-50\/80:hover,
+html.dark .hover\:bg-slate-100:hover,
+html.dark .hover\:bg-slate-200:hover,
+html.dark .hover\:bg-slate-200\/80:hover { background-color: var(--bg-hover) !important; }
+html.dark .hover\:text-slate-900:hover,
+html.dark .hover\:text-slate-800:hover { color: #ffffff !important; }
+
+/* Soft tinted surfaces in dark mode */
+html.dark .bg-indigo-50,
+html.dark .bg-indigo-50\/70,
+html.dark .bg-indigo-50\/20 { background-color: rgba(99, 102, 241, 0.13) !important; }
+html.dark .border-indigo-100,
+html.dark .border-indigo-200,
+html.dark .border-indigo-200\/80,
+html.dark .border-indigo-300 { border-color: rgba(129, 140, 248, 0.3) !important; }
+html.dark .text-indigo-950,
+html.dark .text-indigo-900,
+html.dark .text-indigo-900\/85,
+html.dark .text-indigo-800,
+html.dark .text-indigo-700,
+html.dark .text-indigo-600 { color: #a5b4fc !important; }
+
+html.dark .bg-emerald-50,
+html.dark .bg-emerald-50\/50,
+html.dark .bg-emerald-50\/60,
+html.dark .bg-emerald-50\/30,
+html.dark .bg-emerald-50\/10 { background-color: rgba(16, 185, 129, 0.12) !important; }
+html.dark .bg-emerald-100 { background-color: rgba(16, 185, 129, 0.2) !important; }
+html.dark .border-emerald-200,
+html.dark .border-emerald-200\/70,
+html.dark .border-emerald-300 { border-color: rgba(52, 211, 153, 0.3) !important; }
+html.dark .text-emerald-950,
+html.dark .text-emerald-900,
+html.dark .text-emerald-800,
+html.dark .text-emerald-800\/80,
+html.dark .text-emerald-700,
+html.dark .text-emerald-600 { color: #6ee7b7 !important; }
+
+html.dark .bg-amber-50,
+html.dark .bg-amber-50\/70,
+html.dark .bg-amber-50\/20 { background-color: rgba(245, 158, 11, 0.12) !important; }
+html.dark .bg-amber-100 { background-color: rgba(245, 158, 11, 0.2) !important; }
+html.dark .border-amber-200,
+html.dark .border-amber-200\/80,
+html.dark .border-amber-300 { border-color: rgba(251, 191, 36, 0.3) !important; }
+html.dark .text-amber-950,
+html.dark .text-amber-900,
+html.dark .text-amber-800,
+html.dark .text-amber-700 { color: #fcd34d !important; }
+
+html.dark .bg-violet-50\/70,
+html.dark .bg-violet-50\/60 { background-color: rgba(139, 92, 246, 0.12) !important; }
+html.dark .bg-violet-100\/80 { background-color: rgba(139, 92, 246, 0.2) !important; }
+html.dark .border-violet-200,
+html.dark .border-violet-200\/80 { border-color: rgba(167, 139, 250, 0.3) !important; }
+html.dark .text-violet-900,
+html.dark .text-violet-800,
+html.dark .text-violet-700 { color: #c4b5fd !important; }
+
+html.dark .bg-rose-50,
+html.dark .bg-rose-50\/70 { background-color: rgba(244, 63, 94, 0.12) !important; }
+html.dark .border-rose-200 { border-color: rgba(251, 113, 133, 0.3) !important; }
+html.dark .text-rose-800,
+html.dark .text-rose-700 { color: #fda4af !important; }
+
+html.dark .bg-sky-50 { background-color: rgba(14, 165, 233, 0.12) !important; }
+html.dark .border-sky-100 { border-color: rgba(56, 189, 248, 0.28) !important; }
+html.dark .text-sky-700 { color: #7dd3fc !important; }
+
+html.dark .from-amber-50.to-orange-50 {
+  background-image: linear-gradient(to right, rgba(245, 158, 11, 0.12), rgba(234, 88, 12, 0.1)) !important;
+}
+
+html.dark input,
+html.dark textarea,
+html.dark select {
+  background-color: #14161a !important;
+  color: #f4f4f5 !important;
+  border-color: #2e333e !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #6b7280 !important;
 }

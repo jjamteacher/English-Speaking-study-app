@@ -21,7 +21,8 @@ import {
   speakText,
   stopSpeaking,
   mountSettingsModal,
-  openSettingsModal
+  openSettingsModal,
+  bindThemeToggle
 } from './ui-helpers.js';
 import { initAutoCloudSync } from './cloud-sync.js';
 
@@ -33,6 +34,7 @@ let quizState = { index: 0, score: 0, revealed: false, finished: false };
 let isBankRadioPlaying = false;
 
 async function init() {
+  bindThemeToggle();
   let syncController = null;
   mountSettingsModal((s) => {
     updateAiStatusPill(s);
@@ -103,14 +105,15 @@ async function init() {
 
 function updateAiStatusPill(settings) {
   const pill = document.getElementById('ai-status-pill');
+  if (!pill) return;
   if (settings.apiKey) {
     pill.className =
-      'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
-    pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span>Gemini 연결됨 (${escapeHtml(settings.model)})`;
+      'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
+    pill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Gemini 연결됨`;
   } else {
     pill.className =
-      'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200';
-    pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-slate-400"></span>AI 키 미설정 (복사 모드)`;
+      'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white text-slate-600 border border-slate-200';
+    pill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>AI 미연결`;
   }
 }
 
@@ -120,10 +123,7 @@ function bindTabs() {
     btn.addEventListener('click', () => {
       const target = btn.dataset.tab;
       tabs.forEach((b) => {
-        const active = b.dataset.tab === target;
-        b.className = active
-          ? 'dash-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 text-white shadow-sm transition'
-          : 'dash-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-600 hover:text-indigo-700 border border-slate-200 transition';
+        b.classList.toggle('is-active', b.dataset.tab === target);
       });
       ['roadmap', 'quiz', 'bank', 'growth', 'logs'].forEach((id) => {
         document.getElementById(`tab-${id}`).classList.toggle('hidden', id !== target);
@@ -174,10 +174,21 @@ function renderStatsAndContinue() {
   document.getElementById('stat-drills').textContent = `${totalCompletedDrills}문장`;
   document.getElementById('stat-notes').textContent = `${totalNotes}건`;
 
+  const bar = document.getElementById('hero-progress-bar');
+  if (bar && lessonIndex.length) {
+    bar.style.width = `${Math.round((completedDays / lessonIndex.length) * 100)}%`;
+  }
+
   const cta = document.getElementById('continue-lesson-btn');
+  const heroTitle = document.getElementById('hero-lesson-title');
+  const heroDesc = document.getElementById('hero-lesson-desc');
+  const heroPhase = document.getElementById('hero-phase-badge');
   if (nextLesson) {
     cta.href = `lesson.html?id=${encodeURIComponent(nextLesson.id)}`;
-    cta.textContent = `▶ ${nextLesson.week}주차 ${nextLesson.day}일차 학습하기`;
+    cta.querySelector('span').textContent = `${nextLesson.week}주차 ${nextLesson.day}일차 시작`;
+    if (heroTitle) heroTitle.textContent = `${nextLesson.week}주차 ${nextLesson.day}일차 · ${nextLesson.title}`;
+    if (heroDesc) heroDesc.textContent = `오늘의 일상 주제: ${nextLesson.topic} — 표현 5개 쉐도잉부터 60초 모놀로그·실시간 프리토킹까지 바로 이어가세요.`;
+    if (heroPhase) heroPhase.textContent = `Phase ${Math.ceil(nextLesson.week / 4)} · ${nextLesson.week <= 4 ? '밸런스형 교정' : '점진적 강화'}`;
   }
 }
 
@@ -195,21 +206,21 @@ function renderWeeklyRhythm() {
   if (!dotsEl) return;
   dotsEl.innerHTML = weekDays
     .map((d) => {
-      let cls = 'bg-white/10 text-indigo-200 border-white/15';
+      let cls = 'bg-slate-50 text-slate-500 border-slate-200';
       let badge = '';
       if (d.mode === 'full') {
-        cls = 'bg-emerald-400 text-slate-950 border-emerald-300 font-extrabold';
+        cls = 'bg-emerald-50 text-emerald-800 border-emerald-300 font-extrabold';
         badge = '풀';
       } else if (d.mode === 'short' || d.mode === 'review') {
-        cls = 'bg-sky-300 text-slate-950 border-sky-200 font-extrabold';
+        cls = 'bg-indigo-50 text-indigo-700 border-indigo-200 font-extrabold';
         badge = d.mode === 'short' ? '숏' : '복';
       }
-      const todayRing = d.isToday ? 'ring-2 ring-amber-300' : '';
+      const todayRing = d.isToday ? 'ring-2 ring-indigo-500/40 border-indigo-400' : '';
       return `
         <div title="${escapeHtml(d.date)} (${d.mode || '미진행'})"
-          class="w-9 h-9 rounded-xl border ${cls} ${todayRing} flex flex-col items-center justify-center text-[11px] leading-none">
+          class="h-11 rounded-xl border ${cls} ${todayRing} flex flex-col items-center justify-center text-[11px] leading-none">
           <span>${d.label}</span>
-          ${badge ? `<span class="text-[9px] mt-0.5">${badge}</span>` : ''}
+          ${badge ? `<span class="text-[9px] mt-1">${badge}</span>` : '<span class="text-[9px] mt-1 opacity-40">·</span>'}
         </div>
       `;
     })
@@ -375,102 +386,107 @@ function renderRoadmap() {
   const container = document.getElementById('roadmap-container');
   const allProgress = getAllProgress();
 
-  const phaseColors = {
-    indigo: {
-      badge: 'bg-indigo-100 text-indigo-800',
-      border: 'border-indigo-200',
-      accent: 'text-indigo-600'
-    },
-    emerald: {
-      badge: 'bg-emerald-100 text-emerald-800',
-      border: 'border-emerald-200',
-      accent: 'text-emerald-600'
-    },
-    amber: {
-      badge: 'bg-amber-100 text-amber-800',
-      border: 'border-amber-200',
-      accent: 'text-amber-700'
-    }
-  };
-
   container.innerHTML = curriculum.phases
     .map((phase) => {
-      const style = phaseColors[phase.color] || phaseColors.indigo;
       const weeks = curriculum.weeks.filter((w) => w.phase === phase.id);
       const corrInfo = curriculum.correctionStyles[phase.correctionStyle];
 
       return `
-        <div class="space-y-3">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
-            <div class="flex items-center gap-2.5 flex-wrap">
-              <span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${style.badge}">
+        <div class="space-y-3.5">
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 pb-1 border-b border-slate-200/80">
+            <div class="flex items-baseline gap-2.5 flex-wrap">
+              <span class="font-en text-xs font-bold uppercase tracking-wider text-indigo-600">
                 ${escapeHtml(phase.name)} · ${escapeHtml(phase.weekRange)}
               </span>
-              <h3 class="text-lg font-extrabold text-slate-900">${escapeHtml(phase.title)}</h3>
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${escapeHtml(phase.title)}</h3>
             </div>
-            <span class="text-xs font-semibold text-slate-500">교정: ${escapeHtml(corrInfo.shortLabel)}</span>
+            <span class="text-xs font-medium text-slate-500">${escapeHtml(corrInfo.shortLabel)}</span>
           </div>
 
-          <div class="grid md:grid-cols-2 gap-3.5">
+          <div class="grid md:grid-cols-2 gap-4">
             ${weeks
               .map((w) => {
                 const weekLessons = lessonIndex.filter((l) => l.week === w.week);
                 const doneCount = weekLessons.filter((l) => allProgress[l.id]?.completed).length;
 
                 return `
-                  <article class="bg-white rounded-2xl border ${weekLessons.length ? style.border : 'border-slate-200'} p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-4">
-                    <div>
+                  <article class="ed-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+                    <div class="space-y-1">
                       <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs font-extrabold ${style.accent}">${w.week}주차</span>
+                        <span class="font-en text-xs font-bold text-indigo-600">Week ${w.week}</span>
                         <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${
                           weekLessons.length
-                            ? 'bg-indigo-50 text-indigo-700'
-                            : 'bg-slate-100 text-slate-500'
+                            ? doneCount === weekLessons.length && doneCount > 0
+                              ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                              : 'bg-slate-100 text-slate-700'
+                            : 'bg-slate-50 text-slate-400 border border-slate-200'
                         }">
-                          ${weekLessons.length ? `${doneCount}/${weekLessons.length} 완료` : '오픈 예정'}
+                          ${weekLessons.length ? `${doneCount} / ${weekLessons.length} 완료` : '오픈 예정'}
                         </span>
                       </div>
-                      <h4 class="text-base font-bold text-slate-900 mt-1">${escapeHtml(w.grammar)}</h4>
-                      <p class="text-xs text-slate-500 mt-1 leading-relaxed">${escapeHtml(w.vocabTheme)}</p>
+                      <h4 class="text-[15px] font-extrabold text-slate-900 leading-snug">${escapeHtml(w.grammar)}</h4>
+                      <p class="text-xs text-slate-500 leading-relaxed">${escapeHtml(w.vocabTheme)}</p>
                     </div>
 
-                    <div class="space-y-2">
-                      ${
-                        weekLessons.length
-                          ? weekLessons
-                              .map((l) => {
-                                const p = allProgress[l.id];
-                                const isDone = Boolean(p?.completed);
-                                const drillDone = (p?.completedDrills || []).length;
-                                return `
-                                  <a href="lesson.html?id=${encodeURIComponent(l.id)}"
-                                    class="flex items-center justify-between gap-3 p-3 rounded-xl border ${
-                                      isDone
-                                        ? 'border-emerald-200 bg-emerald-50/50 hover:bg-emerald-50'
-                                        : 'border-slate-200 bg-slate-50/70 hover:bg-indigo-50/60 hover:border-indigo-300'
-                                    } transition group">
-                                    <div class="min-w-0">
-                                      <div class="flex items-center gap-2">
-                                        <span class="text-xs font-extrabold ${isDone ? 'text-emerald-700' : 'text-indigo-700'}">
-                                          ${isDone ? '✅' : '📘'} ${l.day}일 차
+                    ${
+                      weekLessons.length
+                        ? `
+                          <div class="space-y-2.5">
+                            <!-- Compact 7-Day Tile Grid -->
+                            <div class="grid grid-cols-7 gap-1.5">
+                              ${weekLessons
+                                .map((l) => {
+                                  const p = allProgress[l.id];
+                                  const isDone = Boolean(p?.completed);
+                                  const drillDone = (p?.completedDrills || []).length;
+                                  const started = drillDone > 0 || Boolean(p?.masteredExprs?.length);
+                                  const tileCls = isDone
+                                    ? 'bg-emerald-50 border-emerald-300 text-emerald-800 hover:bg-emerald-100'
+                                    : started
+                                    ? 'bg-indigo-50 border-indigo-300 text-indigo-800 hover:bg-indigo-100'
+                                    : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-indigo-400 hover:bg-white';
+                                  return `
+                                    <a href="lesson.html?id=${encodeURIComponent(l.id)}"
+                                      title="${l.week}주차 ${l.day}일차: ${escapeHtml(l.topic)} (${drillDone}/${l.drillCount})"
+                                      class="h-12 rounded-xl border ${tileCls} flex flex-col items-center justify-center transition">
+                                      <span class="font-en text-xs font-extrabold leading-none">D${l.day}</span>
+                                      <span class="text-[10px] mt-1 font-semibold opacity-75">${isDone ? '✓' : `${drillDone}/${l.drillCount}`}</span>
+                                    </a>
+                                  `;
+                                })
+                                .join('')}
+                            </div>
+
+                            <!-- Optional Expandable Topic List -->
+                            <details class="group">
+                              <summary class="cursor-pointer list-none flex items-center justify-between text-[11px] font-semibold text-slate-500 hover:text-indigo-600 pt-1">
+                                <span>일차별 주제 목록 보기 (${weekLessons.length}일)</span>
+                                <span class="group-open:rotate-180 transition-transform">▾</span>
+                              </summary>
+                              <div class="mt-2 space-y-1.5">
+                                ${weekLessons
+                                  .map((l) => {
+                                    const p = allProgress[l.id];
+                                    const isDone = Boolean(p?.completed);
+                                    return `
+                                      <a href="lesson.html?id=${encodeURIComponent(l.id)}"
+                                        class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-slate-50 hover:bg-indigo-50 border border-slate-200/70 text-xs transition">
+                                        <span class="truncate font-medium text-slate-700">
+                                          <strong class="${isDone ? 'text-emerald-700' : 'text-indigo-700'} mr-1.5">D${l.day}</strong>${escapeHtml(l.topic)}
                                         </span>
-                                        <span class="text-[11px] text-slate-400">${escapeHtml(l.date)}</span>
-                                      </div>
-                                      <p class="text-xs font-semibold text-slate-700 truncate mt-0.5">${escapeHtml(l.topic)}</p>
-                                    </div>
-                                    <div class="shrink-0 flex items-center gap-2">
-                                      <span class="text-[11px] font-semibold text-slate-500 tabular-nums">${drillDone}/${l.drillCount}</span>
-                                      <span class="text-indigo-600 font-bold text-xs group-hover:translate-x-0.5 transition-transform">열기 →</span>
-                                    </div>
-                                  </a>
-                                `;
-                              })
-                              .join('')
-                          : `<div class="p-3 rounded-xl border border-dashed border-slate-200 text-xs text-slate-400 text-center">
-                               아직 생성된 일차 페이지가 없습니다
-                             </div>`
-                      }
-                    </div>
+                                        <span class="shrink-0 text-[11px] font-bold text-slate-400">${isDone ? '완료' : '→'}</span>
+                                      </a>
+                                    `;
+                                  })
+                                  .join('')}
+                              </div>
+                            </details>
+                          </div>
+                        `
+                        : `<div class="py-3 rounded-xl border border-dashed border-slate-200 text-xs text-slate-400 text-center">
+                             Phase ${phase.id} 오픈 예정
+                           </div>`
+                    }
                   </article>
                 `;
               })

@@ -1,6 +1,46 @@
 import { getSettings, saveSettings } from './storage.js';
 import { testGeminiConnection, synthesizeGeminiSpeech } from './gemini.js';
 import { pushCloudSync, pullCloudSync } from './cloud-sync.js';
+import { icon } from './icons.js';
+
+/* ========================================================================
+ * Theme (Light Editorial <-> Deep Charcoal Dark Mode)
+ * ======================================================================== */
+const THEME_KEY = 'esp_theme_v1';
+
+export function getSavedTheme() {
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved === 'dark' || saved === 'light') return saved;
+  } catch {}
+  return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+export function applyTheme(theme) {
+  const isDark = theme === 'dark';
+  document.documentElement.classList.toggle('dark', isDark);
+  try {
+    localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+  } catch {}
+  const btn = document.getElementById('theme-toggle-btn');
+  if (btn) {
+    btn.innerHTML = isDark ? icon('sun', 'w-4 h-4') : icon('moon', 'w-4 h-4');
+    btn.title = isDark ? '라이트 모드로 전환' : '다크 모드로 전환';
+    btn.setAttribute('aria-label', btn.title);
+  }
+}
+
+export function bindThemeToggle() {
+  applyTheme(getSavedTheme());
+  const btn = document.getElementById('theme-toggle-btn');
+  if (btn && !btn.dataset.bound) {
+    btn.dataset.bound = '1';
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+      applyTheme(next);
+    });
+  }
+}
 
 export function escapeHtml(str) {
   return String(str ?? '')

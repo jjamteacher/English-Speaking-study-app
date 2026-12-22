@@ -3,192 +3,211 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2027 영어 스피킹 마스터 플랜 | IM1 → IH 탈출기</title>
+  <title>English Speaking Studio | 12주 IM1 → IH 마스터 플랜</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('esp_theme_v1');
+        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" />
   <link rel="stylesheet" href="assets/styles.css" />
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen antialiased selection:bg-indigo-100 selection:text-indigo-800">
+<body class="min-h-screen antialiased selection:bg-indigo-100 selection:text-indigo-900">
 
-  <!-- Top Header -->
-  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      <div>
-        <div class="flex items-center gap-2">
-          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-600 text-white">
-            IM1 → IH 탈출기
-          </span>
-          <span class="text-xs font-semibold text-slate-500">12주 영어 스피킹 마스터 플랜</span>
-        </div>
-        <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight mt-1">
-          English Speaking Studio
-        </h1>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-2 self-start sm:self-center">
-        <button id="header-sync-btn" type="button" class="hidden"></button>
-        <span id="ai-status-pill" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">
-          <span class="w-2 h-2 rounded-full bg-slate-400"></span>
-          AI 키 미설정
+  <!-- Minimalist Sticky Top Header -->
+  <header class="sticky top-0 z-30 ed-header">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2.5 min-w-0 group">
+        <span class="w-8 h-8 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 flex items-center justify-center font-en font-extrabold text-sm tracking-tight shrink-0">
+          ES
         </span>
-        <button id="open-settings-btn" type="button"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 hover:border-indigo-200 text-xs font-bold shadow-sm transition">
-          ⚙️ AI 설정
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="font-en font-bold text-sm sm:text-base text-slate-900 tracking-tight truncate">English Speaking Studio</span>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200">
+              IM1 → IH
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="header-sync-btn" type="button" class="hidden"></button>
+        <span id="ai-status-pill" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white text-slate-600 border border-slate-200">
+          <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+          AI 미연결
+        </span>
+        <button id="theme-toggle-btn" type="button" class="ed-icon-btn" title="다크 모드 전환" aria-label="테마 전환"></button>
+        <button id="open-settings-btn" type="button" class="ed-icon-btn" title="AI·목소리·동기화 설정">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span class="hidden sm:inline">설정</span>
         </button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 pb-20">
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-7 sm:py-9 space-y-8 pb-24">
 
-    <!-- Hero Stats + Continue CTA -->
-    <section class="bg-gradient-to-br from-indigo-600 via-indigo-700 to-slate-900 rounded-3xl p-6 sm:p-7 text-white shadow-lg">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
-        <div class="space-y-2">
-          <p class="text-xs font-bold uppercase tracking-wider text-indigo-200">2027 Master Plan Dashboard</p>
-          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">오늘도 입이 트이는 60분 루틴</h2>
-          <p class="text-sm text-indigo-100/90 max-w-xl leading-relaxed">
-            표현 5개 쉐도잉 → 3분 문법 뉘앙스 → 10문장 스피킹 드릴 → 실시간 프리토킹 &amp; 오답 노트까지 한 곳에서 이어가세요.
+    <!-- Editorial Bento Top Section -->
+    <section class="grid lg:grid-cols-12 gap-4">
+      <!-- Featured Next Lesson Card (7 cols) -->
+      <div class="lg:col-span-7 ed-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6">
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-en text-[11px] font-bold uppercase tracking-widest text-indigo-600">Today's Session</span>
+            <span id="hero-phase-badge" class="text-xs font-medium text-slate-500">Phase 1 · 12주 플랜</span>
+          </div>
+          <h1 id="hero-lesson-title" class="text-2xl sm:text-[26px] font-extrabold text-slate-900 tracking-tight leading-snug">
+            오늘도 입이 트이는 영어 루틴
+          </h1>
+          <p id="hero-lesson-desc" class="text-sm text-slate-600 leading-relaxed">
+            표현 5개 쉐도잉부터 3분 문법, 탈번역 드릴, 실시간 Gemini Live 대화와 60초 모놀로그까지 차분하게 이어가세요.
           </p>
         </div>
 
-        <div class="flex flex-col sm:flex-row gap-2.5 shrink-0">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-slate-100">
+          <div class="space-y-1.5 flex-1 max-w-xs">
+            <div class="flex items-center justify-between text-xs font-medium text-slate-500">
+              <span>전체 커리큘럼 진도</span>
+              <span id="stat-completed-days" class="font-bold text-slate-900 tabular-nums">0 / 28</span>
+            </div>
+            <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+              <div id="hero-progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
           <a id="continue-lesson-btn" href="lesson.html?id=w01-d01"
-            class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-white hover:bg-indigo-50 text-indigo-700 font-extrabold text-sm shadow-md transition">
-            ▶ 오늘 학습 시작하기
+            class="ed-btn-primary px-5 py-2.5 rounded-xl text-sm shrink-0">
+            <span>학습 시작하기</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
         </div>
       </div>
 
-      <!-- KPI Cards -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
-        <div class="rounded-2xl bg-white/10 backdrop-blur border border-white/15 p-3.5">
-          <p class="text-xs text-indigo-200 font-medium">완료 세션</p>
-          <p id="stat-completed-days" class="text-2xl font-extrabold mt-1 tabular-nums">0 / 1</p>
-        </div>
-        <div class="rounded-2xl bg-white/10 backdrop-blur border border-white/15 p-3.5">
-          <p class="text-xs text-indigo-200 font-medium">장착한 표현</p>
-          <p id="stat-expressions" class="text-2xl font-extrabold mt-1 tabular-nums">0개</p>
-        </div>
-        <div class="rounded-2xl bg-white/10 backdrop-blur border border-white/15 p-3.5">
-          <p class="text-xs text-indigo-200 font-medium">완료 드릴 문장</p>
-          <p id="stat-drills" class="text-2xl font-extrabold mt-1 tabular-nums">0문장</p>
-        </div>
-        <div class="rounded-2xl bg-white/10 backdrop-blur border border-white/15 p-3.5">
-          <p class="text-xs text-indigo-200 font-medium">누적 오답노트</p>
-          <p id="stat-notes" class="text-2xl font-extrabold mt-1 tabular-nums">0건</p>
-        </div>
-      </div>
-      <!-- Weekly Rhythm & Streak Strip -->
-      <div class="mt-5 pt-4 border-t border-white/15 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div class="flex items-center gap-3">
-          <div class="px-3 py-1.5 rounded-xl bg-amber-400/20 border border-amber-300/30 text-amber-200 text-xs font-extrabold">
-            🔥 <span id="stat-streak">0일</span> 연속 학습
+      <!-- Weekly Rhythm & Compact Metrics Card (5 cols) -->
+      <div class="lg:col-span-5 ed-card rounded-2xl p-6 flex flex-col justify-between gap-5">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-en text-[11px] font-bold uppercase tracking-widest text-slate-500">Weekly Rhythm</span>
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">
+              <span id="stat-streak">0일</span> 연속
+            </span>
           </div>
-          <p id="weekly-rhythm-summary" class="text-xs text-indigo-100/90 font-medium">
-            이번 주 리듬 목표: 풀세션 3회 + 숏/복습 2회
+          <p id="weekly-rhythm-summary" class="text-xs text-slate-600">
+            이번 주 목표 · 풀세션 0/3회 · 숏/복습 0/2회
           </p>
+          <div id="weekly-rhythm-dots" class="grid grid-cols-7 gap-1.5 pt-1"></div>
         </div>
-        <div id="weekly-rhythm-dots" class="flex items-center gap-1.5"></div>
+
+        <div class="grid grid-cols-3 gap-2 pt-4 border-t border-slate-100">
+          <div>
+            <p class="text-[11px] text-slate-500 font-medium">장착 표현</p>
+            <p id="stat-expressions" class="text-lg font-extrabold text-slate-900 tabular-nums mt-0.5">0개</p>
+          </div>
+          <div>
+            <p class="text-[11px] text-slate-500 font-medium">완료 드릴</p>
+            <p id="stat-drills" class="text-lg font-extrabold text-slate-900 tabular-nums mt-0.5">0문장</p>
+          </div>
+          <div>
+            <p class="text-[11px] text-slate-500 font-medium">오답 노트</p>
+            <p id="stat-notes" class="text-lg font-extrabold text-slate-900 tabular-nums mt-0.5">0건</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Primary Tabs -->
-    <nav class="flex items-center gap-2 overflow-x-auto pb-1" aria-label="대시보드 메뉴">
-      <button type="button" data-tab="roadmap"
-        class="dash-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 text-white shadow-sm transition">
-        📚 12주 커리큘럼 &amp; 일별 학습
-      </button>
-      <button type="button" data-tab="quiz"
-        class="dash-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-600 hover:text-indigo-700 border border-slate-200 transition">
-        🎲 복습 퀴즈 &amp; SRS
-      </button>
-      <button type="button" data-tab="bank"
-        class="dash-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-600 hover:text-indigo-700 border border-slate-200 transition">
-        🎧 내 IH 문장 라디오
-      </button>
-      <button type="button" data-tab="growth"
-        class="dash-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-600 hover:text-indigo-700 border border-slate-200 transition">
-        📈 성장 타임캡슐 (Before/After)
-      </button>
-      <button type="button" data-tab="logs"
-        class="dash-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-600 hover:text-indigo-700 border border-slate-200 transition">
-        📝 누적 학습 로그 &amp; 오답 노트
-      </button>
-    </nav>
+    <!-- Minimal Underline Tab Navigation -->
+    <div class="border-b border-slate-200">
+      <nav class="flex items-center gap-6 overflow-x-auto -mb-px" aria-label="대시보드 메뉴">
+        <button type="button" data-tab="roadmap" class="dash-tab ed-tab is-active shrink-0 inline-flex items-center gap-1.5 text-sm">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          <span>커리큘럼</span>
+        </button>
+        <button type="button" data-tab="quiz" class="dash-tab ed-tab shrink-0 inline-flex items-center gap-1.5 text-sm">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          <span>복습 퀴즈</span>
+        </button>
+        <button type="button" data-tab="bank" class="dash-tab ed-tab shrink-0 inline-flex items-center gap-1.5 text-sm">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>
+          <span>IH 문장 라디오</span>
+        </button>
+        <button type="button" data-tab="growth" class="dash-tab ed-tab shrink-0 inline-flex items-center gap-1.5 text-sm">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+          <span>성장 타임캡슐</span>
+        </button>
+        <button type="button" data-tab="logs" class="dash-tab ed-tab shrink-0 inline-flex items-center gap-1.5 text-sm">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+          <span>학습 로그</span>
+        </button>
+      </nav>
+    </div>
 
     <!-- ==================== TAB 1: ROADMAP ==================== -->
-    <section id="tab-roadmap" class="space-y-6">
-      <!-- Everyday Topics & Rules Strip -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <p class="text-xs font-bold text-indigo-600 uppercase tracking-wider">학습 기본 원칙</p>
-          <p class="text-sm text-slate-700 mt-1">
-            주 3회 이상(매일 도전) · <strong>60분 풀버전</strong> 또는 바쁜 날 <strong>30분 숏버전(Step 1+3)</strong> · 업무/IT 제외 일상 주제 중심
-          </p>
-        </div>
+    <section id="tab-roadmap" class="space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <p class="text-xs text-slate-500">
+          일상 밀착형 주제 중심 · <strong>60분 풀버전</strong> 또는 바쁜 날 <strong>30분 숏버전</strong>
+        </p>
         <div id="topics-chips" class="flex flex-wrap gap-1.5"></div>
       </div>
 
-      <!-- Phases & 12 Weeks Container -->
-      <div id="roadmap-container" class="space-y-6"></div>
+      <div id="roadmap-container" class="space-y-8"></div>
     </section>
 
-    <!-- ==================== TAB 2: WEEKLY RANDOM QUIZ ==================== -->
+    <!-- ==================== TAB 2: REVIEW QUIZ & SRS ==================== -->
     <section id="tab-quiz" class="hidden space-y-5">
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+      <div class="ed-card rounded-2xl p-6 space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Weekly Review Device</span>
-            <h2 class="text-xl font-bold text-slate-900 mt-0.5">주간 표현 랜덤 복습 퀴즈 (최대 5문제)</h2>
-            <p class="text-sm text-slate-500 mt-0.5">
-              매주 마지막 세션 시작 전, 배운 표현들 중 5개를 랜덤 추출해 한국어 뜻만 보고 영어로 말해보는 훈련입니다.
-            </p>
+            <span class="font-en text-[11px] font-bold uppercase tracking-widest text-indigo-600">Spaced Repetition Quiz</span>
+            <h2 class="text-lg font-extrabold text-slate-900 mt-0.5">주간 표현 랜덤 복습 퀴즈</h2>
+            <p class="text-sm text-slate-500 mt-0.5">한국어 뜻만 보고 영어로 먼저 말해 본 뒤 정답을 확인하세요. 헷갈린 표현은 SRS 워밍업에 자동 등록됩니다.</p>
           </div>
           <div class="flex items-center gap-2 shrink-0">
             <select id="quiz-week-select"
-              class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700">
+              class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-700">
               <option value="all">전체 누적 표현</option>
-              <option value="srs">🔥 취약·복습 예정 표현 집중 (SRS)</option>
+              <option value="srs">취약·복습 예정 집중 (SRS)</option>
             </select>
-            <button id="start-quiz-btn" type="button"
-              class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm transition">
-              🎲 새 퀴즈 뽑기
+            <button id="start-quiz-btn" type="button" class="ed-btn-primary px-4 py-2 rounded-xl text-xs sm:text-sm">
+              새 퀴즈 뽑기
             </button>
           </div>
         </div>
 
-        <div id="quiz-stage" class="pt-2"></div>
+        <div id="quiz-stage"></div>
       </div>
     </section>
 
     <!-- ==================== TAB 3: MY IH SENTENCE BANK & RADIO ==================== -->
     <section id="tab-bank" class="hidden space-y-5">
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+      <div class="ed-card rounded-2xl p-6 space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Personal Audio Playlist</span>
-            <h2 class="text-xl font-bold text-slate-900 mt-0.5">🎧 내 IH 문장 뱅크 &amp; 라디오</h2>
-            <p class="text-sm text-slate-500 mt-0.5">
-              학습 중 ⭐ 저장한 IH 업그레이드 문장과 모놀로그 스크립트를 산책·이동 중 라디오처럼 연속 재생해 입에 붙이세요.
-            </p>
+            <span class="font-en text-[11px] font-bold uppercase tracking-widest text-indigo-600">Personal Audio Playlist</span>
+            <h2 class="text-lg font-extrabold text-slate-900 mt-0.5">내 IH 문장 뱅크 &amp; 라디오</h2>
+            <p class="text-sm text-slate-500 mt-0.5">저장해 둔 IH 업그레이드 문장과 모놀로그 스크립트를 산책·이동 중 라디오처럼 연속 재생하세요.</p>
           </div>
-          <button id="bank-play-all-btn" type="button"
-            class="shrink-0 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-extrabold shadow-sm transition">
-            ▶ 전체 라디오 연속 재생
+          <button id="bank-play-all-btn" type="button" class="ed-btn-primary px-4 py-2.5 rounded-xl text-xs sm:text-sm shrink-0">
+            전체 라디오 연속 재생
           </button>
         </div>
 
-        <!-- Quick Manual Add Form -->
-        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 grid sm:grid-cols-12 gap-2.5">
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 grid sm:grid-cols-12 gap-2">
           <input id="bank-new-en" type="text" placeholder="직접 추가할 영어 IH 문장 입력..."
-            class="sm:col-span-6 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+            class="sm:col-span-6 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20" />
           <input id="bank-new-ko" type="text" placeholder="한국어 뜻 (선택)"
-            class="sm:col-span-4 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
-          <button id="bank-add-btn" type="button"
-            class="sm:col-span-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs sm:text-sm font-bold transition">
+            class="sm:col-span-4 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20" />
+          <button id="bank-add-btn" type="button" class="sm:col-span-2 ed-btn-primary px-3 py-2 rounded-lg text-xs">
             + 추가
           </button>
         </div>
@@ -197,20 +216,17 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 4: GROWTH TIME CAPSULE (BEFORE / AFTER) ==================== -->
+    <!-- ==================== TAB 4: GROWTH TIME CAPSULE ==================== -->
     <section id="tab-growth" class="hidden space-y-5">
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+      <div class="ed-card rounded-2xl p-6 space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Before &amp; After Growth Time Capsule</span>
-            <h2 class="text-xl font-bold text-slate-900 mt-0.5">📈 OPIc 60초 모놀로그 성장 그래프 &amp; 비교</h2>
-            <p class="text-sm text-slate-500 mt-0.5">
-              각 일차 Step 4의 [⏱️ 60초 원테이크]에서 AI 채점을 받을 때마다 발화량(words)·속도(WPM)·예상 등급 변화가 자동 누적됩니다.
-            </p>
+            <span class="font-en text-[11px] font-bold uppercase tracking-widest text-indigo-600">Before &amp; After</span>
+            <h2 class="text-lg font-extrabold text-slate-900 mt-0.5">60초 모놀로그 성장 타임캡슐</h2>
+            <p class="text-sm text-slate-500 mt-0.5">Step 4의 60초 원테이크에서 AI 채점을 받을 때마다 발화량과 예상 OPIc 등급 변화가 자동 누적됩니다.</p>
           </div>
-          <button id="open-cloud-sync-shortcut" type="button"
-            class="shrink-0 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-bold transition">
-            ☁️ PC↔모바일 클라우드 동기화 설정
+          <button id="open-cloud-sync-shortcut" type="button" class="ed-icon-btn shrink-0">
+            클라우드 동기화 설정
           </button>
         </div>
 
@@ -220,34 +236,30 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 5: STUDY LOGS & MISTAKE ARCHIVE ==================== -->
+    <!-- ==================== TAB 5: STUDY LOGS ==================== -->
     <section id="tab-logs" class="hidden space-y-5">
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+      <div class="ed-card rounded-2xl p-6 space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Cumulative Archive</span>
-            <h2 class="text-xl font-bold text-slate-900 mt-0.5">누적 학습 로그 &amp; 단골 실수 오답 노트</h2>
-            <p class="text-sm text-slate-500 mt-0.5">
-              각 일차 페이지의 마무리 노트에 기록한 단골 실수 Top 2와 IH급 업그레이드 문장이 자동으로 모입니다.
-            </p>
+            <span class="font-en text-[11px] font-bold uppercase tracking-widest text-indigo-600">Cumulative Archive</span>
+            <h2 class="text-lg font-extrabold text-slate-900 mt-0.5">누적 학습 로그 &amp; 오답 노트</h2>
+            <p class="text-sm text-slate-500 mt-0.5">각 일차 마무리 노트에 기록한 단골 실수 Top 2와 IH 업그레이드 문장이 자동으로 모입니다.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <button id="copy-all-md-btn" type="button"
-              class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-bold transition">
-              📋 Markdown 전체 복사
+            <button id="copy-all-md-btn" type="button" class="ed-btn-primary px-3.5 py-2 rounded-xl text-xs">
+              Markdown 복사
             </button>
-            <button id="export-json-btn" type="button"
-              class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-bold transition">
-              💾 JSON 백업
+            <button id="export-json-btn" type="button" class="ed-icon-btn">
+              JSON 백업
             </button>
-            <label class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-bold transition cursor-pointer">
-              📂 JSON 복원
+            <label class="ed-icon-btn cursor-pointer">
+              JSON 복원
               <input id="import-json-input" type="file" accept=".json,application/json" class="hidden" />
             </label>
           </div>
         </div>
 
-        <div id="logs-container" class="space-y-4"></div>
+        <div id="logs-container" class="space-y-3.5"></div>
       </div>
     </section>
 

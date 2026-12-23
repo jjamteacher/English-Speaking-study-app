@@ -290,12 +290,22 @@
 
         <!-- Mode A: Gemini 4 Live -->
         <div id="ft-panel-live" class="p-6 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-semibold text-slate-500">대화 역할</span>
-            <div class="inline-flex flex-wrap gap-1.5" role="group">
-              <button type="button" data-live-role="friend" class="live-role-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white transition">친한 친구</button>
-              <button type="button" data-live-role="opic" class="live-role-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">OPIc 면접관</button>
-              <button type="button" data-live-role="complication" class="live-role-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">실전 돌발 상황</button>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-semibold text-slate-500">대화 역할</span>
+              <div class="inline-flex flex-wrap gap-1.5" role="group">
+                <button type="button" data-live-role="friend" class="live-role-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white transition">친한 친구</button>
+                <button type="button" data-live-role="opic" class="live-role-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">OPIc 면접관</button>
+                <button type="button" data-live-role="complication" class="live-role-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">실전 돌발 상황</button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-semibold text-slate-500">말하기 방식</span>
+              <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200" role="group">
+                <button type="button" data-live-turn="manual" class="live-turn-btn px-2.5 py-1 rounded-md text-xs font-bold bg-white text-indigo-700 shadow-sm transition">수동 턴 (안 끊김)</button>
+                <button type="button" data-live-turn="relaxed" class="live-turn-btn px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition">여유 자동 (2.5초)</button>
+              </div>
             </div>
           </div>
 
@@ -311,7 +321,7 @@
                     <span class="font-en text-xs text-slate-400">gemini-4-live</span>
                   </div>
                   <p id="live-status-desc" class="text-xs text-slate-300 mt-1">
-                    웹페이지 안에서 바로 원어민 코치와 실시간 음성 대화를 시작합니다. (이어폰 권장)
+                    수동 턴 모드: 말을 천천히 하거나 중간에 멈춰 생각해도 AI가 절대 끼어들지 않습니다.
                   </p>
                 </div>
               </div>
@@ -324,6 +334,18 @@
                   실시간 대화 시작
                 </button>
               </div>
+            </div>
+
+            <!-- Manual Turn Push/Toggle Control (shown when connected in manual mode) -->
+            <div id="live-manual-turn-bar" class="hidden pt-1">
+              <button id="live-turn-btn" type="button"
+                class="w-full py-3.5 px-4 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-sm font-extrabold shadow-sm transition flex items-center justify-center gap-2">
+                <span>🎤 내 차례 말하기 시작</span>
+                <span class="text-[11px] font-semibold opacity-80">(Space)</span>
+              </button>
+              <p id="live-turn-hint" class="text-[11px] text-slate-400 text-center mt-1.5">
+                버튼(또는 Space)을 눌러 말하고, 끝났을 때 한 번 더 눌러 AI에게 차례를 넘기세요.
+              </p>
             </div>
 
             <div class="space-y-1">

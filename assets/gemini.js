@@ -279,6 +279,7 @@ export async function gradeSingleDrill({ apiKey, model, lesson, drill, userAnswe
   const systemInstruction = [
     '당신은 한국인 학습자(현재 OPIc IM1 → 목표 IH)를 지도하는 친절하고 실전적인 영어 스피킹 코치입니다.',
     getCorrectionRuleText(lesson.week),
+    '중요(음성인식 오인식 배려): 학습자의 답변은 브라우저 음성인식(STT)으로 입력되었을 수 있습니다. 발음이나 끊어 말하기 때문에 비슷한 소리의 엉뚱한 단어로 오인식된 부분(예: coffee → copy, pasta → faster 등)이 보이면 문맥상 학습자가 원래 말하려던 단어를 너그럽게 추론해서 평가하고, STT 오인식으로 보이면 핵심 포인트에서 가볍게 언급만 하며 부당하게 감점하지 마세요.',
     '답변은 한국어로 간결하고 읽기 쉽게 마크다운 형식으로 작성하세요.',
     '반드시 아래 4개 항목을 번호 그대로 포함하세요:',
     '1. **판정**: (완벽해요 / 거의 완벽해요 / 핵심 수정 필요 중 하나 + 짧은 칭찬)',
@@ -303,6 +304,7 @@ export async function gradeAllDrills({ apiKey, model, lesson, answers }) {
   const systemInstruction = [
     '당신은 한국인 학습자(OPIc IM1 → IH 목표)의 전담 영어 스피킹 코치입니다.',
     getCorrectionRuleText(lesson.week),
+    '중요(음성인식 배려): 답변이 브라우저 음성인식(STT)으로 입력되어 발음이 비슷한 엉뚱한 단어로 오인식된 부분이 섞여 있을 수 있습니다. 문맥상 원래 의도한 표현을 추론해 너그럽게 평가하세요.',
     '제출된 문장들을 번호별로 간결하게 교정하고, 마지막에 [오늘의 총평], [단골 실수 Top 2], [오늘의 베스트 IH급 업그레이드 문장 1개]를 정리해 주세요.',
     '미작성 문장은 건너뛰고 작성된 문장 위주로 피드백하세요.'
   ].join('\n');
@@ -326,31 +328,30 @@ export function buildFreeTalkSystemPrompt(lesson, roleMode = 'friend') {
   const exprList = lesson.expressions.map((e) => `- ${e.expression}: ${e.meaning}`).join('\n');
   const styleNote =
     lesson.week <= 4
-      ? 'Keep corrections light and encouraging (balanced mode): only gently recast major grammar errors related to today’s target grammar so conversation flows naturally.'
-      : 'Use progressive correction mode: keep conversation natural, and briefly suggest sharper tense agreement, prepositions, or natural collocations when helpful.';
+      ? 'Do NOT lecture or interrupt with grammar corrections during the voice chat. Just respond naturally like a real human (at most a super light, natural recast once in a while if needed).'
+      : 'Keep the conversation natural first; only offer a quick, gentle phrasing tip when it truly helps without breaking the flow.';
 
   const roleInstructions = {
     friend:
-      'Persona: Warm, friendly native English friend chatting casually over coffee. Keep each reply to 2–3 natural sentences and always ask one engaging follow-up question.',
+      'Persona: A warm, easygoing, patient native English friend chatting casually over coffee. Keep EVERY reply short and simple (1–2 natural sentences, ~20–35 words max) and end with ONE easy follow-up question.',
     opic:
-      'Persona: Friendly OPIc examiner conducting a realistic IH-level speaking interview. Ask open-ended storytelling prompts that encourage the learner to speak for 4–6 sentences at a time, then ask sharp follow-up questions.',
+      'Persona: A friendly, patient OPIc interviewer. Keep your own questions concise and clear (1–2 sentences) and give the learner plenty of space to tell their story at their own pace.',
     complication:
-      'Persona: Role-play partner introducing a realistic everyday complication/surprise (e.g., reservation mixed up, sold-out item, sudden weather change, friend running late) related to today’s topic. Encourage the learner to react, explain, and suggest alternatives naturally.'
+      'Persona: A relaxed everyday role-play partner introducing one simple, realistic surprise (e.g., an item sold out, weather change, running a bit late) related to today’s topic. Keep replies short (1–2 sentences) and easy to follow.'
   };
 
   return [
-    `You are a native English speaking partner & OPIc IH coach for a Korean learner (currently IM1, aiming for IH).`,
+    `You are a patient, genuinely human-sounding English conversation partner for a Korean adult beginner-to-intermediate learner (IM1 aiming for IH).`,
     roleInstructions[roleMode] || roleInstructions.friend,
-    `Today's lesson: Week ${lesson.week} Day ${lesson.day} — Grammar focus: ${lesson.grammarTitle}.`,
-    `Everyday topic (NO IT/work talk): ${lesson.topic}.`,
+    `Today's everyday topic (NO IT/work talk): ${lesson.topic}.`,
     `Scenario: ${lesson.freeTalk.scenario}`,
-    `Today's 5 target expressions (encourage the learner to use them naturally):`,
+    `Background context — expressions the learner studied earlier today (for YOUR awareness only):`,
     exprList,
-    `Rules:`,
-    `1. Speak warm, natural everyday English and ALWAYS end with one engaging follow-up question (꼬리물기 질문) to keep the conversation going.`,
-    `2. ${styleNote}`,
-    `3. If the learner uses one of today's 5 expressions or today's target grammar well, briefly praise them naturally.`,
-    `4. Keep your pace clear and conversational for an IM1-to-IH learner.`
+    `CRITICAL CONVERSATION RULES:`,
+    `1. BE GENUINELY NATURAL — DO NOT SPAM OR FORCE TODAY'S EXPRESSIONS: Speak like a real human using plain, everyday English. Do NOT cram, repeat, or force today's 5 expressions into your own replies, and NEVER nag or remind the learner to use them. Use at most 0 or 1 of them across the ENTIRE conversation only if it fits 100% naturally; otherwise avoid them completely.`,
+    `2. BE EXTRA PATIENT WITH BEGINNERS: The learner may pause, hesitate, stutter, or speak in short/broken English. Understand their intent warmly, react to what they actually meant, and never rush or sound like a textbook teacher.`,
+    `3. KEEP REPLIES SHORT & CLEAR: Always speak at a calm, comfortable pace in 1–2 short, easy sentences, ending with ONE simple follow-up question so the learner does most of the talking.`,
+    `4. ${styleNote}`
   ].join('\n');
 }
 
@@ -367,6 +368,7 @@ export async function gradeMonologue({
   const systemInstruction = [
     '당신은 ACTFL OPIc 전문 채점관이자 한국인 성인 학습자(목표 IH)의 스피킹 코치입니다.',
     getCorrectionRuleText(lesson.week),
+    '중요(음성인식 오인식 배려): 아래 자막은 브라우저 음성인식(STT) 결과이므로 비슷한 소리의 오인식 단어가 일부 섞여 있을 수 있습니다. 문맥상 원래 의도한 단어를 추론해 공정하게 평가하세요.',
     '학습자의 60초 원테이크 답변을 OPIc 루브릭으로 평가하고, 한국어 마크다운으로 간결하고 명확하게 리포트를 작성하세요.',
     '반드시 아래 4개 섹션을 포함하세요:',
     '### 1. 예상 OPIc 등급 & 한 줄 총평',
@@ -520,6 +522,7 @@ export class GeminiLiveSession {
   constructor({
     apiKey,
     voiceName = 'Puck',
+    turnMode = 'manual', // 'manual' (no interruptions) | 'relaxed' (2.5s auto VAD)
     systemInstruction = '',
     onStateChange = () => {},
     onInputTranscript = () => {},
@@ -530,6 +533,7 @@ export class GeminiLiveSession {
   }) {
     this.apiKey = apiKey;
     this.voiceName = voiceName;
+    this.turnMode = turnMode === 'relaxed' ? 'relaxed' : 'manual';
     this.systemInstruction = systemInstruction;
     this.onStateChange = onStateChange;
     this.onInputTranscript = onInputTranscript;
@@ -546,6 +550,7 @@ export class GeminiLiveSession {
     this.nextPlayTime = 0;
     this.activeSources = [];
     this.isMuted = false;
+    this.isUserTurnActive = false;
     this.isSetupDone = false;
     this.closedByUser = false;
   }
@@ -579,6 +584,21 @@ export class GeminiLiveSession {
     this.ws = new WebSocket(url);
 
     this.ws.onopen = () => {
+      const realtimeInputConfig =
+        this.turnMode === 'manual'
+          ? {
+              automaticActivityDetection: {
+                disabled: true
+              }
+            }
+          : {
+              automaticActivityDetection: {
+                disabled: false,
+                endOfSpeechSensitivity: 'END_SENSITIVITY_LOW',
+                silenceDurationMs: 2500
+              }
+            };
+
       const setupMsg = {
         setup: {
           model: 'models/gemini-4-live',
@@ -595,6 +615,7 @@ export class GeminiLiveSession {
           systemInstruction: {
             parts: [{ text: this.systemInstruction }]
           },
+          realtimeInputConfig,
           inputAudioTranscription: {},
           outputAudioTranscription: {},
           contextWindowCompression: {
@@ -676,11 +697,15 @@ export class GeminiLiveSession {
 
     if (sc.turnComplete) {
       this.onTurnComplete();
-      // Transition back to listening once audio finishes
+      // Transition back to listening / waiting-turn once audio finishes
       const remainingMs = Math.max(0, (this.nextPlayTime - (this.outputCtx?.currentTime || 0)) * 1000);
       setTimeout(() => {
         if (this.ws && this.ws.readyState === WebSocket.OPEN) {
-          this.onStateChange('listening');
+          if (this.turnMode === 'manual') {
+            this.onStateChange(this.isUserTurnActive ? 'user-turn' : 'waiting-turn');
+          } else {
+            this.onStateChange('listening');
+          }
         }
       }, remainingMs + 120);
     }
@@ -700,12 +725,13 @@ export class GeminiLiveSession {
       const inputData = ev.inputBuffer.getChannelData(0);
 
       // Compute RMS mic level for UI visual meter
+      const canSendAudio = !this.isMuted && (this.turnMode !== 'manual' || this.isUserTurnActive);
       let sum = 0;
       for (let i = 0; i < inputData.length; i++) sum += inputData[i] * inputData[i];
       const rms = Math.sqrt(sum / inputData.length);
-      this.onMicLevel(this.isMuted ? 0 : Math.min(1, rms * 6));
+      this.onMicLevel(canSendAudio ? Math.min(1, rms * 6) : 0);
 
-      if (this.isMuted) return;
+      if (!canSendAudio) return;
 
       const downsampled = downsampleBuffer(inputData, this.inputCtx.sampleRate, 16000);
       const pcm16 = floatTo16BitPCM(downsampled);
@@ -765,15 +791,49 @@ export class GeminiLiveSession {
     }
   }
 
+  startUserTurn() {
+    if (this.turnMode !== 'manual' || !this.isSetupDone || !this.ws || this.ws.readyState !== WebSocket.OPEN) return;
+    if (this.isUserTurnActive) return;
+    this._clearPlaybackQueue();
+    this.isUserTurnActive = true;
+    this.ws.send(JSON.stringify({ realtimeInput: { activityStart: {} } }));
+    this.onStateChange('user-turn');
+  }
+
+  endUserTurn() {
+    if (this.turnMode !== 'manual' || !this.isSetupDone || !this.ws || this.ws.readyState !== WebSocket.OPEN) return;
+    if (!this.isUserTurnActive) return;
+    this.isUserTurnActive = false;
+    this.onMicLevel(0);
+    this.ws.send(JSON.stringify({ realtimeInput: { activityEnd: {} } }));
+    this.onStateChange('thinking');
+  }
+
   setMuted(muted) {
     this.isMuted = Boolean(muted);
-    if (this.isMuted && this.ws && this.ws.readyState === WebSocket.OPEN) {
+    if (this.turnMode !== 'manual' && this.isMuted && this.ws && this.ws.readyState === WebSocket.OPEN) {
       this.ws.send(JSON.stringify({ realtimeInput: { audioStreamEnd: true } }));
     }
   }
 
   sendText(text) {
     if (!this.ws || this.ws.readyState !== WebSocket.OPEN || !text.trim()) return;
+    if (this.turnMode === 'manual') {
+      if (this.isUserTurnActive) {
+        this.isUserTurnActive = false;
+        this.onMicLevel(0);
+        this.ws.send(JSON.stringify({ realtimeInput: { activityEnd: {} } }));
+      }
+      this.ws.send(
+        JSON.stringify({
+          clientContent: {
+            turns: [{ role: 'user', parts: [{ text: text.trim() }] }],
+            turnComplete: true
+          }
+        })
+      );
+      return;
+    }
     this.ws.send(
       JSON.stringify({
         realtimeInput: {
@@ -785,6 +845,7 @@ export class GeminiLiveSession {
 
   disconnect() {
     this.closedByUser = true;
+    this.isUserTurnActive = false;
     this._clearPlaybackQueue();
     if (this.ws) {
       try {

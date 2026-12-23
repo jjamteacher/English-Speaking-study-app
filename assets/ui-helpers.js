@@ -164,6 +164,7 @@ export async function copyToClipboard(text, successMsg = '복사 완료!') {
 let availableVoices = [];
 let activePlayButton = null;
 let activeAudioEl = null;
+let activeUtterance = null;
 let speakSeqToken = 0;
 let mixToggleIndex = 0;
 const geminiAudioCache = new Map(); // key -> objectURL
@@ -230,6 +231,7 @@ export function stopSpeaking() {
   if ('speechSynthesis' in window) {
     window.speechSynthesis.cancel();
   }
+  activeUtterance = null;
   if (activePlayButton) {
     activePlayButton.classList.remove('is-playing', 'opacity-70');
     activePlayButton = null;
@@ -257,6 +259,7 @@ function speakWithBrowser(text, { speed, accent, preferredVoiceName, btnEl, onEn
   utterance.rate = speed;
   const voice = pickBrowserVoice(accent, preferredVoiceName);
   if (voice) utterance.voice = voice;
+  activeUtterance = utterance;
 
   if (btnEl) {
     activePlayButton = btnEl;
@@ -265,6 +268,7 @@ function speakWithBrowser(text, { speed, accent, preferredVoiceName, btnEl, onEn
   }
 
   const done = () => {
+    if (activeUtterance === utterance) activeUtterance = null;
     if (btnEl) btnEl.classList.remove('is-playing', 'opacity-70');
     if (activePlayButton === btnEl) activePlayButton = null;
     if (token === speakSeqToken && typeof onEnd === 'function') onEnd();

@@ -44,6 +44,7 @@ let isPlayingAll = false;
 let grammarExpanded = true;
 let drillLevel = 1; // 1: Korean Guide | 2: Situation Cues | 3: Audio Q&A
 let liveRoleMode = 'friend'; // 'friend' | 'opic' | 'complication'
+let liveTurnMode = 'manual'; // 'manual' (no interruptions) | 'relaxed' (2.5s auto pause)
 let activeStepIdx = 1; // 1..5 in Focus View
 let isAllStepsView = false;
 
@@ -1057,14 +1058,26 @@ function renderDrills() {
 
 function extractEnglishSentenceFromLine(line) {
   if (!line) return '';
-  // Prefer quoted English text first
-  const quoted = line.match(/["""']([A-Za-z][^"""']{3,})["""']/);
-  if (quoted && quoted[1]) return quoted[1].trim();
+  // 1. Prefer double-quoted English sentence ("..." or “...”) — NEVER split on apostrophes like I've / don't / it's
+  const doubleQuoted = line.match(/["“]([^"”]{3,})["”]/);
+  if (doubleQuoted && doubleQuoted[1] && /[A-Za-z]{2,}/.test(doubleQuoted[1])) {
+    return doubleQuoted[1].replace(/[*_`]/g, '').trim();
+  }
 
-  // Otherwise take text after colon and strip markdown & Korean parenthetical translations
-  const afterColon = line.replace(/^.*?:\s*/, '').replace(/[*_`]/g, '').trim();
-  const stripped = afterColon.replace(/\([^)]*[가-힣][^)]*\)/g, '').trim();
-  return /[A-Za-z]{3,}/.test(stripped) ? stripped : '';
+  // 2. Fallback: take text after first colon (or full line if no label), strip markdown & Korean parenthetical notes
+  let candidate = line.includes(':') ? line.replace(/^.*?:\s*/, '') : line;
+  candidate = candidate
+    .replace(/^\s*[-*•]\s*/, '')
+    .replace(/[*_`]/g, '')
+    .replace(/\([^)]*[가-힣][^)]*\)/g, '')
+    .trim();
+
+  // Strip wrapping single quotes only if they enclose the whole sentence (preserve internal apostrophes)
+  if (/^['‘].+['’]$/.test(candidate)) {
+    candidate = candidate.slice(1, -1).trim();
+  }
+
+  return /[A-Za-z]{3,}/.test(candidate) ? candidate : '';
 }
 
 function extractFeedbackAudioSentences(mdText) {
@@ -1072,12 +1085,18 @@ function extractFeedbackAudioSentences(mdText) {
   let corrected = '';
   let upgraded = '';
 
-  for (const raw of lines) {
-    const line = raw.trim();
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i].trim();
     if (!corrected && /자연스러운\s*교정문|교정문/.test(line)) {
       corrected = extractEnglishSentenceFromLine(line);
+      if (!corrected && i + 1 < lines.length) {
+        corrected = extractEnglishSentenceFromLine(lines[i + 1].trim());
+      }
     } else if (!upgraded && /IH급\s*업그레이드|업그레이드/.test(line)) {
       upgraded = extractEnglishSentenceFromLine(line);
+      if (!upgraded && i + 1 < lines.length) {
+        upgraded = extractEnglishSentenceFromLine(lines[i + 1].trim());
+      }
     }
   }
   return { corrected, upgraded };
@@ -1524,6 +1543,9 @@ function detectTargetExpressionsInSpeech(text) {
 function bindGeminiLiveControls() {
   const connectBtn = document.getElementById('live-connect-btn');
   const muteBtn = document.getElementById('live-mute-btn');
+  const manualBar = document.getElementById('live-manual-turn-bar');
+  const turnBtn = document.getElementById('live-turn-btn');
+  const turnHint = document.getElementById('live-turn-hint');
   const nudgeBtn = document.getElementById('live-nudge-btn');
   const reportBtn = document.getElementById('live-report-btn');
   const reportBox = document.getElementById('live-report-box');
@@ -1533,6 +1555,24 @@ function bindGeminiLiveControls() {
   const indicator = document.getElementById('live-indicator');
   const micBar = document.getElementById('live-mic-bar');
   const transcriptBox = document.getElementById('live-transcript-box');
+
+  liveTurnMode = getSettings().liveTurnMode === 'relaxed' ? 'relaxed' : 'manual';
+
+  const applyTurnModeUI = () => {
+    document.querySelectorAll('.live-turn-btn').forEach((b) => {
+      const active = b.dataset.liveTurn === liveTurnMode;
+      b.className = active
+        ? 'live-turn-btn px-2.5 py-1 rounded-md text-xs font-bold bg-white text-indigo-700 shadow-sm transition'
+        : 'live-turn-btn px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+    });
+    if (!liveSession) {
+      statusDesc.textContent =
+        liveTurnMode === 'manual'
+          ? '수동 턴 모드: 말을 천천히 하거나 중간에 멈춰 생각해도 AI가 절대 끼어들지 않습니다.'
+          : '여유 자동 모드: 말을 멈춘 뒤 2.5초간 여유롭게 기다렸다가 AI가 답변합니다. (이어폰 권장)';
+    }
+  };
+  applyTurnModeUI();
 
   // Populate emergency cheat sheet
   const cheatEl = document.getElementById('live-cheatsheet');
@@ -1575,40 +1615,116 @@ function bindGeminiLiveControls() {
     });
   });
 
+  // Turn mode selector pills
+  document.querySelectorAll('.live-turn-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      liveTurnMode = btn.dataset.liveTurn === 'relaxed' ? 'relaxed' : 'manual';
+      saveSettings({ liveTurnMode });
+      applyTurnModeUI();
+      if (liveSession) {
+        showToast('말하기 방식 변경은 대화를 종료 후 다시 시작하면 적용됩니다.');
+      }
+    });
+  });
+
   let muted = false;
+  let activeSessionTurnMode = liveTurnMode;
+
+  const setManualTurnBtnState = (mode) => {
+    if (!turnBtn) return;
+    if (mode === 'recording') {
+      turnBtn.className =
+        'w-full py-3.5 px-4 rounded-xl bg-rose-500 hover:bg-rose-400 text-white text-sm font-extrabold shadow-md transition flex items-center justify-center gap-2 is-recording';
+      turnBtn.innerHTML = `<span>✅ 다 말했어요 · AI에게 넘기기</span><span class="text-[11px] font-semibold opacity-85">(Space)</span>`;
+      if (turnHint) turnHint.textContent = '천천히 생각하며 말해도 절대 끊기지 않습니다. 끝나면 위 버튼(또는 Space)을 눌러주세요.';
+    } else if (mode === 'thinking') {
+      turnBtn.className =
+        'w-full py-3.5 px-4 rounded-xl bg-slate-700 hover:bg-indigo-500 text-slate-100 text-sm font-bold transition flex items-center justify-center gap-2';
+      turnBtn.innerHTML = `<span>⏳ AI가 답변을 준비 중입니다...</span><span class="text-[11px] font-semibold opacity-75">(누르면 바로 내 차례)</span>`;
+      if (turnHint) turnHint.textContent = '잠시만 기다리면 AI가 대답합니다.';
+    } else if (mode === 'speaking') {
+      turnBtn.className =
+        'w-full py-3.5 px-4 rounded-xl bg-indigo-500/80 hover:bg-indigo-500 text-white text-sm font-bold transition flex items-center justify-center gap-2';
+      turnBtn.innerHTML = `<span>🔊 AI 말하는 중 · 끝난 뒤 눌러서 대답하기</span><span class="text-[11px] font-semibold opacity-85">(Space)</span>`;
+      if (turnHint) turnHint.textContent = 'AI 말이 끝나면 버튼(또는 Space)을 눌러 내 차례를 시작하세요.';
+    } else {
+      turnBtn.className =
+        'w-full py-3.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-extrabold shadow-md transition flex items-center justify-center gap-2';
+      turnBtn.innerHTML = `<span>🎤 내 차례 말하기 시작</span><span class="text-[11px] font-semibold opacity-75">(Space)</span>`;
+      if (turnHint) turnHint.textContent = '준비되면 버튼(또는 Space)을 눌러 편하게 말씀하세요. 다 말한 뒤 한 번 더 누르면 AI가 답합니다.';
+    }
+  };
 
   const updateLiveUI = (state) => {
+    const isManual = activeSessionTurnMode === 'manual';
+
     if (state === 'connecting') {
       statusBadge.textContent = '연결 중...';
       statusBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500 text-slate-950';
       statusDesc.textContent = 'Gemini 4 Live 실시간 음성 세션에 연결하고 마이크 권한을 확인 중입니다...';
       connectBtn.disabled = true;
-    } else if (state === 'connected' || state === 'listening') {
-      statusBadge.textContent = muted ? '음소거 중 🔇' : '듣는 중 🎤';
-      statusBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-400 text-slate-950';
-      statusDesc.textContent = '지금 바로 영어로 편하게 말씀해 주세요! AI가 말하는 도중에 끼어들어도 자연스럽게 멈추고 듣습니다.';
-      indicator.innerHTML = `<div class="flex items-center gap-1 text-emerald-400"><span class="live-bar"></span><span class="live-bar"></span><span class="live-bar"></span></div>`;
+    } else if (state === 'connected') {
       connectBtn.disabled = false;
       connectBtn.textContent = '■ 대화 종료';
       connectBtn.className = 'px-5 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white text-sm font-extrabold shadow-md transition';
-      muteBtn.classList.remove('hidden');
-      muteBtn.disabled = false;
       nudgeBtn.disabled = false;
+      if (isManual) {
+        muteBtn.classList.add('hidden');
+        muteBtn.disabled = true;
+        manualBar?.classList.remove('hidden');
+        statusBadge.textContent = '수동 턴 연결됨';
+        statusBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-400 text-slate-950';
+        statusDesc.textContent = 'AI가 먼저 인사를 건넵니다. 들은 뒤 아래 [내 차례 말하기 시작]을 눌러 천천히 대답하세요.';
+        setManualTurnBtnState('thinking');
+      } else {
+        manualBar?.classList.add('hidden');
+        muteBtn.classList.remove('hidden');
+        muteBtn.disabled = false;
+        statusBadge.textContent = muted ? '음소거 중 🔇' : '듣는 중 🎤';
+        statusBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-400 text-slate-950';
+        statusDesc.textContent = '여유 자동 모드(2.5초 대기): 편하게 영어로 말씀하세요! 잠시 멈춰도 2.5초간 기다립니다.';
+      }
+      indicator.innerHTML = `<div class="flex items-center gap-1 text-emerald-400"><span class="live-bar"></span><span class="live-bar"></span><span class="live-bar"></span></div>`;
+    } else if (state === 'waiting-turn') {
+      statusBadge.textContent = '내 차례 대기 중';
+      statusBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-400 text-slate-950';
+      statusDesc.textContent = '천천히 할 말을 정리한 뒤 [내 차례 말하기 시작]을 눌러 대답하세요. (마이크 꺼짐)';
+      indicator.textContent = '⏸️';
+      setManualTurnBtnState('ready');
+    } else if (state === 'user-turn') {
+      statusBadge.textContent = '내가 말하는 중 🎤';
+      statusBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-500 text-white';
+      statusDesc.textContent = '마이크가 켜졌습니다! 중간에 멈춰 생각해도 AI가 끊지 않습니다. 다 말하면 버튼을 눌러 넘기세요.';
+      indicator.innerHTML = `<div class="flex items-center gap-1 text-rose-400"><span class="live-bar"></span><span class="live-bar"></span><span class="live-bar"></span></div>`;
+      setManualTurnBtnState('recording');
+    } else if (state === 'thinking') {
+      statusBadge.textContent = 'AI 생각하는 중...';
+      statusBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400 text-slate-950';
+      statusDesc.textContent = '방금 하신 말씀을 듣고 AI가 답변을 준비하고 있습니다...';
+      indicator.textContent = '💭';
+      setManualTurnBtnState('thinking');
+    } else if (state === 'listening') {
+      statusBadge.textContent = muted ? '음소거 중 🔇' : '듣는 중 🎤';
+      statusBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-400 text-slate-950';
+      statusDesc.textContent = '여유 자동 모드(2.5초 대기): 편하게 영어로 말씀하세요! 잠시 멈춰도 2.5초간 기다립니다.';
+      indicator.innerHTML = `<div class="flex items-center gap-1 text-emerald-400"><span class="live-bar"></span><span class="live-bar"></span><span class="live-bar"></span></div>`;
     } else if (state === 'speaking') {
-      statusBadge.textContent = 'AI 코치 말하는 중 🔊';
+      statusBadge.textContent = 'AI 말하는 중 🔊';
       statusBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-400 text-slate-950';
       indicator.innerHTML = `<div class="flex items-center gap-1 text-indigo-300"><span class="live-bar"></span><span class="live-bar"></span><span class="live-bar"></span><span class="live-bar"></span></div>`;
+      if (isManual) setManualTurnBtnState('speaking');
     } else {
       // disconnected
       statusBadge.textContent = '대기 중';
       statusBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-700 text-slate-200';
-      statusDesc.textContent = '시작 버튼을 누르면 웹페이지 안에서 바로 원어민 코치와 실시간 음성 대화를 시작합니다. (이어폰 권장)';
+      applyTurnModeUI();
       indicator.textContent = '🎙️';
       connectBtn.disabled = false;
       connectBtn.textContent = '▶ 실시간 대화 시작';
       connectBtn.className = 'px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-extrabold shadow-md transition';
       muteBtn.classList.add('hidden');
       muteBtn.disabled = true;
+      manualBar?.classList.add('hidden');
       nudgeBtn.disabled = true;
       micBar.style.width = '0%';
       clearInterval(liveTimerInterval);
@@ -1617,6 +1733,29 @@ function bindGeminiLiveControls() {
       muteBtn.textContent = '🔇 음소거';
     }
   };
+
+  const toggleManualTurn = () => {
+    if (!liveSession || activeSessionTurnMode !== 'manual') return;
+    if (liveSession.isUserTurnActive) {
+      liveSession.endUserTurn();
+    } else {
+      liveSession.startUserTurn();
+    }
+  };
+
+  turnBtn?.addEventListener('click', toggleManualTurn);
+
+  // Spacebar shortcut for Manual Turn (when not typing in a text field)
+  document.addEventListener('keydown', (e) => {
+    if (e.code !== 'Space' || e.repeat) return;
+    if (!liveSession || activeSessionTurnMode !== 'manual') return;
+    const tag = (e.target?.tagName || '').toUpperCase();
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target?.isContentEditable) return;
+    const livePanel = document.getElementById('ft-panel-live');
+    if (!livePanel || livePanel.classList.contains('hidden')) return;
+    e.preventDefault();
+    toggleManualTurn();
+  });
 
   const appendLiveBubble = (role, chunk) => {
     if (transcriptBox.querySelector('p.text-center')) {
@@ -1678,11 +1817,13 @@ function bindGeminiLiveControls() {
     liveCurrentUserEl = null;
     liveCurrentAiEl = null;
     liveElapsed = 0;
+    activeSessionTurnMode = liveTurnMode;
     document.getElementById('live-timer').textContent = '00:00';
 
     liveSession = new GeminiLiveSession({
       apiKey: settings.apiKey,
       voiceName: settings.liveVoice || 'Puck',
+      turnMode: activeSessionTurnMode,
       systemInstruction: buildFreeTalkSystemPrompt(lesson, liveRoleMode),
       onStateChange: (state) => {
         updateLiveUI(state);
@@ -1714,7 +1855,7 @@ function bindGeminiLiveControls() {
 
     try {
       await liveSession.connect(
-        `Start our Step 4 speaking session now! Greet me warmly and ask this opening question: "${lesson.freeTalk.starterQuestion}"`
+        `Start our casual English chat now. Give a brief, warm greeting and ask this opening question naturally (1–2 short sentences, no need to use today's target expressions): "${lesson.freeTalk.starterQuestion}"`
       );
     } catch (err) {
       liveSession = null;

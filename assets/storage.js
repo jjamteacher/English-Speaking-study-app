@@ -15,6 +15,7 @@ export const DEFAULT_SETTINGS = {
   apiKey: '',
   model: 'gemini-4-hydrogen',
   liveVoice: 'Puck',
+  liveTurnMode: 'manual', // 'manual' (Push/Toggle turn, never interrupts) | 'relaxed' (2.5s VAD pause)
   ttsEngine: 'auto', // 'auto' | 'gemini' | 'browser'
   ttsAccent: 'en-US', // 'en-US' | 'en-GB' | 'mix'
   ttsVoiceName: '', // '' = auto-select browser voice by accent

@@ -14,7 +14,7 @@ const STORAGE_KEYS = {
 
 export const DEFAULT_SETTINGS = {
   apiKey: '',
-  model: 'gemini-4-hydrogen',
+  model: 'auto', // 'auto' (smart tiering: lite for fast tasks, hydrogen for deep grading) | explicit model id
   liveVoice: 'Puck',
   liveTurnMode: 'manual', // 'manual' (Push/Toggle turn, never interrupts) | 'relaxed' (2.5s VAD pause)
   sttEngine: 'browser', // 'browser' (free instant Web Speech) | 'gemini' (high-precision gemini-transcribe-1)

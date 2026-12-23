@@ -22,8 +22,10 @@ import {
   stopSpeaking,
   mountSettingsModal,
   openSettingsModal,
-  bindThemeToggle
+  bindThemeToggle,
+  bindAuthHeader
 } from './ui-helpers.js';
+import { getAiAccessModeLabel } from './gemini.js';
 import { initAutoCloudSync } from './cloud-sync.js';
 
 let curriculum = null;
@@ -56,6 +58,15 @@ async function init() {
       renderLogs();
     },
     onToast: showToast
+  });
+
+  bindAuthHeader({
+    buttonEl: document.getElementById('auth-account-btn'),
+    onAuthChange: (user) => {
+      updateAiStatusPill(getSettings());
+      syncController?.refreshButton();
+      if (user) syncController?.triggerAutoPull();
+    }
   });
 
   try {
@@ -106,14 +117,19 @@ async function init() {
 function updateAiStatusPill(settings) {
   const pill = document.getElementById('ai-status-pill');
   if (!pill) return;
-  if (settings.apiKey) {
+  const mode = getAiAccessModeLabel(settings);
+  if (mode === 'shared') {
+    pill.className =
+      'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
+    pill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>팀 공유 AI`;
+  } else if (mode === 'byok') {
     pill.className =
       'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
     pill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Gemini 연결됨`;
   } else {
     pill.className =
       'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white text-slate-600 border border-slate-200';
-    pill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>AI 미연결`;
+    pill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>무료 모드`;
   }
 }
 

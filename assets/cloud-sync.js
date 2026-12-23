@@ -1,11 +1,15 @@
 /**
- * PC <-> Mobile Cloud Sync Adapter (Currently: Private GitHub Gist BYOK)
- * Clean adapter interface: later migrating to Firebase/Supabase only requires replacing this file!
- * - Auto-Pull on page load (merges newer remote data from phone/PC)
- * - Debounced Auto-Push whenever local study data changes (`esp:data-changed`)
- * - 1-Click Two-Way Sync button in the top header
+ * PC <-> Mobile Cloud Sync Adapter
+ * - Primary: Supabase per-user cloud sync (when logged in — zero GitHub token needed!)
+ * - Fallback: Private GitHub Gist BYOK (for solo/unconfigured mode)
+ * - Auto-Pull on page load & login + Debounced Auto-Push on `esp:data-changed`
  */
 import { getSettings, saveSettings, exportAllDataAsJSON, mergeSyncPayload } from './storage.js';
+import {
+  getCurrentUser,
+  pullSupabaseStudyData,
+  pushSupabaseStudyData
+} from './supabase-client.js';
 
 const GIST_FILENAME = 'english-speaking-study-sync.json';
 const GIST_DESCRIPTION = 'English Speaking Studio — Personal Study Sync (Private)';
@@ -52,7 +56,22 @@ async function discoverExistingSyncGist(token) {
   return match ? match.id : '';
 }
 
+function isSupabaseSyncActive() {
+  return Boolean(getCurrentUser());
+}
+
+function isAnyCloudSyncAvailable() {
+  return isSupabaseSyncActive() || Boolean(getSettings().githubToken);
+}
+
 export async function pushCloudSync({ token = '', gistId = '' } = {}) {
+  if (isSupabaseSyncActive() && !token) {
+    const snapshot = JSON.parse(exportAllDataAsJSON());
+    const res = await pushSupabaseStudyData(snapshot);
+    saveSettings({ lastSyncedAt: res.syncedAt });
+    return { provider: 'supabase', syncedAt: res.syncedAt };
+  }
+
   const settings = getSettings();
   const activeToken = (token || settings.githubToken || '').trim();
   if (!activeToken) {
@@ -99,6 +118,17 @@ export async function pushCloudSync({ token = '', gistId = '' } = {}) {
 }
 
 export async function pullCloudSync({ token = '', gistId = '' } = {}) {
+  if (isSupabaseSyncActive() && !token) {
+    const remote = await pullSupabaseStudyData();
+    if (!remote) {
+      throw new Error('클라우드에 저장된 학습 데이터가 아직 없습니다.');
+    }
+    mergeSyncPayload(remote.payload);
+    const now = remote.updatedAt || new Date().toISOString();
+    saveSettings({ lastSyncedAt: now });
+    return { provider: 'supabase', syncedAt: now };
+  }
+
   const settings = getSettings();
   const activeToken = (token || settings.githubToken || '').trim();
   if (!activeToken) {
@@ -150,8 +180,7 @@ export async function pullCloudSync({ token = '', gistId = '' } = {}) {
  */
 export async function syncTwoWay(onDataMerged = () => {}) {
   if (isSyncing) return null;
-  const s = getSettings();
-  if (!s.githubToken) return null;
+  if (!isAnyCloudSyncAvailable()) return null;
 
   isSyncing = true;
   notifySyncState('syncing', '동기화 중...');
@@ -160,7 +189,7 @@ export async function syncTwoWay(onDataMerged = () => {}) {
       await pullCloudSync();
       onDataMerged();
     } catch (pullErr) {
-      // If first-ever sync (no gist exists yet), continue straight to push
+      // If first-ever sync (no remote record exists yet), continue straight to push
       if (!/아직 없습니다/.test(pullErr.message)) {
         throw pullErr;
       }
@@ -178,7 +207,8 @@ export async function syncTwoWay(onDataMerged = () => {}) {
 
 export async function tryAutoCloudSync() {
   const s = getSettings();
-  if (!s.autoCloudSync || !s.githubToken || isSyncing) return null;
+  if (!isSupabaseSyncActive() && (!s.autoCloudSync || !s.githubToken)) return null;
+  if (isSyncing) return null;
   isSyncing = true;
   notifySyncState('syncing', '자동 저장 중...');
   try {
@@ -196,7 +226,7 @@ export async function tryAutoCloudSync() {
 
 export function scheduleAutoPush(delayMs = 2800) {
   const s = getSettings();
-  if (!s.autoCloudSync || !s.githubToken) return;
+  if (!isSupabaseSyncActive() && (!s.autoCloudSync || !s.githubToken)) return;
   if (autoPushTimer) clearTimeout(autoPushTimer);
   notifySyncState('pending', '저장 대기 중...');
   autoPushTimer = setTimeout(() => {
@@ -215,7 +245,7 @@ export function initAutoCloudSync({ buttonEl = null, onDataMerged = () => {}, on
   const refreshButton = (state = 'idle', detail = '') => {
     if (!buttonEl) return;
     const s = getSettings();
-    if (!s.githubToken) {
+    if (!isAnyCloudSyncAvailable()) {
       buttonEl.classList.add('hidden');
       return;
     }
@@ -265,30 +295,37 @@ export function initAutoCloudSync({ buttonEl = null, onDataMerged = () => {}, on
     scheduleAutoPush(2800);
   });
 
-  // Auto-Pull on initial page load if token & autoCloudSync are enabled
-  const s = getSettings();
-  if (s.githubToken && s.autoCloudSync) {
-    (async () => {
-      if (isSyncing) return;
-      isSyncing = true;
-      refreshButton('syncing');
-      try {
-        await pullCloudSync();
-        onDataMerged();
-        refreshButton('synced');
-      } catch (err) {
-        // Silently ignore if first-time user hasn't uploaded yet
-        if (/아직 없습니다/.test(err.message)) {
-          refreshButton('idle');
-        } else {
-          console.warn('Auto-pull skipped:', err.message);
-          refreshButton('error', err.message);
+  const triggerAutoPull = async () => {
+    const s = getSettings();
+    if (!isSupabaseSyncActive() && !(s.githubToken && s.autoCloudSync)) return;
+    if (isSyncing) return;
+    isSyncing = true;
+    refreshButton('syncing');
+    try {
+      await pullCloudSync();
+      onDataMerged();
+      refreshButton('synced');
+    } catch (err) {
+      if (/아직 없습니다/.test(err.message)) {
+        // First-time Supabase login with local data -> push initial snapshot cleanly
+        if (isSupabaseSyncActive()) {
+          try {
+            await pushCloudSync();
+            refreshButton('synced');
+            return;
+          } catch {}
         }
-      } finally {
-        isSyncing = false;
+        refreshButton('idle');
+      } else {
+        console.warn('Auto-pull skipped:', err.message);
+        refreshButton('error', err.message);
       }
-    })();
-  }
+    } finally {
+      isSyncing = false;
+    }
+  };
 
-  return { refreshButton };
+  triggerAutoPull();
+
+  return { refreshButton, triggerAutoPull };
 }

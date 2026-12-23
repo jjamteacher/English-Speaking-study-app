@@ -1,6 +1,21 @@
 import { getSettings, saveSettings, getApiUsageStats, recordTtsCacheHit } from './storage.js';
-import { testGeminiConnection, synthesizeGeminiSpeech, isTtsCooldownActive } from './gemini.js';
+import {
+  testGeminiConnection,
+  synthesizeGeminiSpeech,
+  isTtsCooldownActive,
+  isUsingSharedProxy,
+  getAiAccessModeLabel
+} from './gemini.js';
 import { pushCloudSync, pullCloudSync } from './cloud-sync.js';
+import {
+  isSupabaseConfigured,
+  initSupabaseAuth,
+  getCurrentUser,
+  getSharedAccessInfo,
+  signInWithEmail,
+  signUpWithEmail,
+  signOutSupabase
+} from './supabase-client.js';
 import { icon } from './icons.js';
 
 /* ========================================================================
@@ -321,9 +336,12 @@ export async function speakText(text, { speed = 1.0, btnEl = null, onEnd = null,
   const settings = overrideSettings ? { ...getSettings(), ...overrideSettings } : getSettings();
   const effectiveAccent = resolveEffectiveAccent(settings.ttsAccent || 'en-US');
 
+  const hasPersonalKey = Boolean(settings.apiKey && settings.apiKey.trim());
+  const sharedProxy = isUsingSharedProxy(settings);
+  // Cost-efficiency: on shared proxy, 'auto' uses free browser TTS by default unless user explicitly opts into 'gemini'
   const shouldUseGemini =
-    Boolean(settings.apiKey) &&
-    (settings.ttsEngine === 'gemini' || settings.ttsEngine === 'auto');
+    (hasPersonalKey && (settings.ttsEngine === 'gemini' || settings.ttsEngine === 'auto')) ||
+    (sharedProxy && settings.ttsEngine === 'gemini');
 
   if (!shouldUseGemini) {
     speakWithBrowser(text, {
@@ -465,9 +483,8 @@ export function mountSettingsModal(onSaved = () => {}) {
       </div>
 
       <div class="p-6 space-y-4 max-h-[72vh] overflow-y-auto">
-        <div class="rounded-xl bg-indigo-50/70 border border-indigo-100 p-3.5 text-xs text-indigo-900 leading-relaxed">
-          <strong>안전한 개인용(BYOK) 연동:</strong> Google AI Studio에서 발급한 Gemini API 키를 입력하면
-          웹페이지 안에서 <strong>Step 3 즉시 교정</strong>, <strong>Step 4 실시간 Gemini Live</strong>, 그리고 <strong>원어민급 Gemini AI 예문 음성</strong>이 작동합니다.
+        <div id="settings-ai-mode-banner" class="rounded-xl bg-indigo-50/70 border border-indigo-100 p-3.5 text-xs text-indigo-900 leading-relaxed">
+          <strong>안전한 개인용(BYOK) / 공유 AI 연동:</strong> 팀 계정에 로그인하면 <strong>API 키 입력 없이</strong> 공유 AI를 바로 쓸 수 있고, 본인 Google AI Studio 키를 입력해 개별 사용할 수도 있습니다.
         </div>
 
         <div>
@@ -491,10 +508,11 @@ export function mountSettingsModal(onSaved = () => {}) {
             <label class="block text-xs font-bold text-slate-700 mb-1.5" for="setting-model">교정/채팅 모델</label>
             <select id="setting-model"
               class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
-              <option value="gemini-4-hydrogen">gemini-4-hydrogen (추천 · 균형)</option>
-              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (초고속 · 무료 안정)</option>
+              <option value="auto">스마트 자동 분배 (추천 · 일반 lite / 핵심 hydrogen)</option>
+              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (가성비 · 초고속 · 안정)</option>
+              <option value="gemini-4-hydrogen">gemini-4-hydrogen (전체 고정밀)</option>
               <option value="gemini-3.1-flash-lite">gemini-3.1-flash-lite (경량 백업)</option>
-              <option value="gemini-4-neon">gemini-4-neon (고정밀 교정)</option>
+              <option value="gemini-4-neon">gemini-4-neon (최고정밀 교정)</option>
             </select>
           </div>
 
@@ -756,20 +774,22 @@ export function mountSettingsModal(onSaved = () => {}) {
   modal.querySelector('#test-api-btn').addEventListener('click', async () => {
     const key = keyInput.value.trim();
     const model = modelSelect.value;
-    if (!key) {
-      showToast('테스트할 API 키를 먼저 입력해 주세요.', true);
+    if (!key && !getCurrentUser()) {
+      showToast('테스트할 API 키를 입력하거나 먼저 계정에 로그인해 주세요.', true);
       return;
     }
     testRes.className = 'rounded-xl px-3.5 py-2.5 text-xs font-semibold bg-slate-100 text-slate-700';
-    testRes.textContent = 'Gemini API 연결 확인 중...';
+    testRes.textContent = 'Gemini AI 연결 확인 중...';
     testRes.classList.remove('hidden');
     try {
       const res = await testGeminiConnection(key, model);
       testRes.className = 'rounded-xl px-3.5 py-2.5 text-xs font-semibold bg-emerald-50 border border-emerald-200 text-emerald-800';
-      if (res.model && res.model !== model) {
+      if (res.viaSharedProxy) {
+        testRes.textContent = `✓ 팀 공유 AI 연결 정상! (${res.model} 응답 · 오늘 잔여 ${res.quota?.remaining ?? '-'}회)`;
+      } else if (res.model && model !== 'auto' && res.model !== model) {
         testRes.textContent = `✓ API 키 정상! (${model} 일시 혼잡으로 ${res.model} 자동 대체 응답 성공)`;
       } else {
-        testRes.textContent = `✓ 연결 성공! (${model} 정상 응답)`;
+        testRes.textContent = `✓ 연결 성공! (${res.model} 정상 응답)`;
       }
     } catch (err) {
       testRes.className = 'rounded-xl px-3.5 py-2.5 text-xs font-semibold bg-rose-50 border border-rose-200 text-rose-800';
@@ -803,10 +823,24 @@ export function openSettingsModal() {
   const s = getSettings();
   populateBrowserVoiceDropdown();
   modal.querySelector('#setting-api-key').value = s.apiKey || '';
-  modal.querySelector('#setting-model').value = s.model || 'gemini-4-hydrogen';
+  modal.querySelector('#setting-model').value = s.model || 'auto';
   modal.querySelector('#setting-live-voice').value = s.liveVoice || 'Puck';
   modal.querySelector('#setting-stt-engine').value = s.sttEngine || 'browser';
   modal.querySelector('#setting-tts-engine').value = s.ttsEngine || 'auto';
+  const modeBanner = modal.querySelector('#settings-ai-mode-banner');
+  if (modeBanner) {
+    const mode = getAiAccessModeLabel(s);
+    const info = getSharedAccessInfo();
+    if (mode === 'shared') {
+      modeBanner.innerHTML = `<strong>☁️ 팀 공유 AI 연결됨 (${escapeHtml(info?.displayName || '멤버')}):</strong> 별도 API 키 입력 없이 AI 교정·고정밀 STT·실시간 Live가 바로 작동합니다. (일반 교정은 가성비 <code>flash-lite</code>, 전체평가·모놀로그는 <code>hydrogen</code> 자동 분배)`;
+    } else if (mode === 'signed-in-unlisted') {
+      modeBanner.innerHTML = `<strong>☁️ 계정 로그인됨 (클라우드 동기화 활성):</strong> 공유 AI 화이트리스트 미등록 상태입니다. 관리자에게 이메일 등록을 요청하거나 아래에 본인 Gemini API 키를 입력해 주세요.`;
+    } else if (mode === 'byok') {
+      modeBanner.innerHTML = `<strong>🔑 개인 Gemini API 키 사용 중:</strong> 스마트 자동 분배로 일반 교정은 가성비 <code>flash-lite</code>, 핵심 평가는 <code>hydrogen</code>으로 효율적으로 호출합니다.`;
+    } else {
+      modeBanner.innerHTML = `<strong>🆓 무료 모드로 실행 중:</strong> 표현 듣기·무료 STT·모범답안·프롬프트 복사는 키 없이 바로 쓸 수 있습니다. 웹 내 AI 교정·Live를 쓰려면 로그인하거나 API 키를 입력하세요.`;
+    }
+  }
   const usage = getApiUsageStats();
   const totalCalls = usage.textCalls + usage.ttsCalls + usage.sttCalls;
   const usageEl = modal.querySelector('#api-usage-summary');
@@ -824,4 +858,203 @@ export function openSettingsModal() {
     : '토큰 발급: github.com/settings/tokens (gist 체크)';
   modal.querySelector('#settings-test-result').classList.add('hidden');
   modal.classList.remove('hidden');
+}
+
+/* ========================================================================
+ * Shared Supabase Multi-User Auth Modal & Header Account Button
+ * ======================================================================== */
+export function mountAuthModal({ onAuthChange = () => {} } = {}) {
+  if (document.getElementById('auth-modal')) return;
+
+  const modal = document.createElement('div');
+  modal.id = 'auth-modal';
+  modal.className =
+    'hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4';
+  modal.innerHTML = `
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-md w-full overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">👤 계정 &amp; 클라우드 연동</h2>
+          <p class="text-xs text-slate-500 mt-0.5">로그인하면 PC·스마트폰 자동 동기화와 팀 공유 AI가 바로 활성화됩니다.</p>
+        </div>
+        <button id="close-auth-btn" type="button" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 flex items-center justify-center text-lg">✕</button>
+      </div>
+
+      <div id="auth-logged-out-view" class="p-6 space-y-4">
+        <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-100 border border-slate-200">
+          <button id="auth-tab-signin" type="button" class="py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm transition">로그인</button>
+          <button id="auth-tab-signup" type="button" class="py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">회원가입</button>
+        </div>
+
+        <form id="auth-form" class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" for="auth-email">이메일</label>
+            <input id="auth-email" type="email" required autocomplete="email" placeholder="name@gmail.com"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" for="auth-password">비밀번호 (6자 이상)</label>
+            <input id="auth-password" type="password" required minlength="6" autocomplete="current-password" placeholder="••••••"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+          </div>
+          <div id="auth-error-msg" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3 py-2 text-xs font-semibold text-rose-700"></div>
+          <button id="auth-submit-btn" type="submit"
+            class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm transition">
+            로그인하기
+          </button>
+        </form>
+      </div>
+
+      <div id="auth-logged-in-view" class="hidden p-6 space-y-4">
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span id="auth-user-email" class="text-sm font-bold text-slate-900 truncate"></span>
+            <span id="auth-shared-badge" class="px-2 py-0.5 rounded-full text-[11px] font-bold"></span>
+          </div>
+          <p id="auth-quota-desc" class="text-xs text-slate-600 leading-relaxed"></p>
+        </div>
+
+        <button id="auth-signout-btn" type="button"
+          class="w-full py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-700 text-xs font-bold transition">
+          로그아웃
+        </button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(modal);
+
+  let mode = 'signin';
+  const closeModal = () => modal.classList.add('hidden');
+  modal.querySelector('#close-auth-btn').addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  const tabIn = modal.querySelector('#auth-tab-signin');
+  const tabUp = modal.querySelector('#auth-tab-signup');
+  const submitBtn = modal.querySelector('#auth-submit-btn');
+  const errBox = modal.querySelector('#auth-error-msg');
+  const pwInput = modal.querySelector('#auth-password');
+
+  const setMode = (next) => {
+    mode = next;
+    errBox.classList.add('hidden');
+    tabIn.className =
+      mode === 'signin'
+        ? 'py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm transition'
+        : 'py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+    tabUp.className =
+      mode === 'signup'
+        ? 'py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm transition'
+        : 'py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+    submitBtn.textContent = mode === 'signin' ? '로그인하기' : '계정 만들기';
+    pwInput.autocomplete = mode === 'signin' ? 'current-password' : 'new-password';
+  };
+
+  tabIn.addEventListener('click', () => setMode('signin'));
+  tabUp.addEventListener('click', () => setMode('signup'));
+
+  modal.querySelector('#auth-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errBox.classList.add('hidden');
+    const email = modal.querySelector('#auth-email').value.trim();
+    const password = pwInput.value;
+    submitBtn.disabled = true;
+    const orig = submitBtn.textContent;
+    submitBtn.textContent = '처리 중...';
+    try {
+      if (mode === 'signin') {
+        await signInWithEmail(email, password);
+        showToast('✓ 로그인되었습니다! 클라우드 학습 데이터를 동기화합니다.');
+        closeModal();
+      } else {
+        const res = await signUpWithEmail(email, password);
+        if (res.needsEmailConfirm) {
+          showToast('가입 완료! 이메일 받은편지함에서 인증 링크를 클릭한 뒤 로그인해 주세요.');
+          setMode('signin');
+        } else {
+          showToast('🎉 회원가입 및 로그인 완료!');
+          closeModal();
+        }
+      }
+      onAuthChange(getCurrentUser(), getSharedAccessInfo());
+    } catch (err) {
+      errBox.textContent = err.message || '인증 중 오류가 발생했습니다.';
+      errBox.classList.remove('hidden');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = orig;
+    }
+  });
+
+  modal.querySelector('#auth-signout-btn').addEventListener('click', async () => {
+    await signOutSupabase();
+    showToast('로그아웃되었습니다.');
+    closeModal();
+    onAuthChange(null, null);
+  });
+}
+
+export function openAuthModal() {
+  const modal = document.getElementById('auth-modal');
+  if (!modal) return;
+  const user = getCurrentUser();
+  const info = getSharedAccessInfo();
+  const outView = modal.querySelector('#auth-logged-out-view');
+  const inView = modal.querySelector('#auth-logged-in-view');
+
+  if (user) {
+    outView.classList.add('hidden');
+    inView.classList.remove('hidden');
+    modal.querySelector('#auth-user-email').textContent = user.email || '';
+    const badge = modal.querySelector('#auth-shared-badge');
+    const desc = modal.querySelector('#auth-quota-desc');
+    if (info?.allowed) {
+      badge.textContent = '공유 AI 멤버';
+      badge.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800';
+      const u = info.usage || { text: 0, stt: 0, tts: 0, live: 0 };
+      const l = info.limits || { text: 80, stt: 40, tts: 30, live: 5 };
+      desc.textContent = `API 키 입력 없이 공유 AI가 자동 작동합니다. 오늘 사용량 — 교정/채팅 ${u.text}/${l.text} · AI STT ${u.stt}/${l.stt} · AI TTS ${u.tts}/${l.tts} · Live ${u.live}/${l.live}회`;
+    } else {
+      badge.textContent = '동기화 전용';
+      badge.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800';
+      desc.textContent = 'PC·모바일 학습 동기화가 활성화되었습니다. 공유 AI 사용을 원하시면 관리자에게 이 이메일을 알려주시거나 ⚙️ 설정에서 본인 API 키를 입력하세요.';
+    }
+  } else {
+    inView.classList.add('hidden');
+    outView.classList.remove('hidden');
+    modal.querySelector('#auth-error-msg')?.classList.add('hidden');
+  }
+  modal.classList.remove('hidden');
+}
+
+export function bindAuthHeader({ buttonEl = null, onAuthChange = () => {} } = {}) {
+  mountAuthModal({ onAuthChange });
+  if (!isSupabaseConfigured()) {
+    buttonEl?.classList.add('hidden');
+    return;
+  }
+
+  const renderBtn = (user, info) => {
+    if (!buttonEl) return;
+    buttonEl.classList.remove('hidden');
+    if (user) {
+      const label = info?.displayName || user.email?.split('@')[0] || '내 계정';
+      buttonEl.className =
+        'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition';
+      buttonEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span class="max-w-[90px] truncate">${escapeHtml(label)}</span>`;
+      buttonEl.title = `${user.email} (클릭해 계정/잔여량 확인)`;
+    } else {
+      buttonEl.className =
+        'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 hover:bg-indigo-600 text-white transition';
+      buttonEl.textContent = '로그인';
+      buttonEl.title = '로그인하여 자동 동기화 & 공유 AI 사용';
+    }
+  };
+
+  buttonEl?.addEventListener('click', openAuthModal);
+  initSupabaseAuth((user, info) => {
+    renderBtn(user, info);
+    onAuthChange(user, info);
+  });
 }

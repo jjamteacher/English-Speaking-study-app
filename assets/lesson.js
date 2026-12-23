@@ -22,6 +22,7 @@ import {
   getCorrectionRuleText,
   encodeWavBase64FromFloat32,
   transcribeAudioWithGemini,
+  hasGeminiAiAccess,
   GeminiLiveSession
 } from './gemini.js';
 import {
@@ -33,8 +34,11 @@ import {
   stopSpeaking,
   mountSettingsModal,
   openSettingsModal,
-  bindThemeToggle
+  bindThemeToggle,
+  bindAuthHeader,
+  openAuthModal
 } from './ui-helpers.js';
+import { isSupabaseConfigured } from './supabase-client.js';
 
 let lesson = null;
 let lessonIndex = [];
@@ -105,6 +109,15 @@ async function init() {
     onToast: showToast
   });
 
+  bindAuthHeader({
+    buttonEl: document.getElementById('auth-account-btn'),
+    onAuthChange: (user) => {
+      onSettingsUpdated(getSettings());
+      syncController?.refreshButton();
+      if (user) syncController?.triggerAutoPull();
+    }
+  });
+
   const settings = getSettings();
   currentSpeed = settings.ttsSpeed || 1.0;
   drillLevel = settings.drillLevel || 1;
@@ -151,10 +164,20 @@ async function init() {
   }
 }
 
+function promptForAiAccess(featureName) {
+  if (isSupabaseConfigured()) {
+    showToast(`${featureName}을(를) 사용하려면 로그인하거나 ⚙️ 설정에서 API 키를 입력해 주세요.`, true);
+    openAuthModal();
+  } else {
+    showToast(`${featureName}을(를) 사용하려면 상단 ⚙️ AI 설정에서 Gemini API 키를 입력해 주세요.`, true);
+    openSettingsModal();
+  }
+}
+
 function onSettingsUpdated(settings) {
   const dot = document.getElementById('ai-dot');
   if (dot) {
-    dot.className = settings.apiKey
+    dot.className = hasGeminiAiAccess(settings)
       ? 'w-2 h-2 rounded-full bg-emerald-500'
       : 'w-2 h-2 rounded-full bg-slate-400';
   }
@@ -405,9 +428,8 @@ function bindGlobalControls() {
   document.querySelectorAll('.stt-engine-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const nextEngine = btn.dataset.sttEngine === 'gemini' ? 'gemini' : 'browser';
-      if (nextEngine === 'gemini' && !getSettings().apiKey) {
-        showToast('AI 고정밀 음성인식을 사용하려면 ⚙️ AI 설정에서 API 키를 입력해 주세요.', true);
-        openSettingsModal();
+      if (nextEngine === 'gemini' && !hasGeminiAiAccess(getSettings())) {
+        promptForAiAccess('AI 고정밀 음성인식');
         return;
       }
       saveSettings({ sttEngine: nextEngine });
@@ -1370,7 +1392,7 @@ function toggleSpeechRecognition(targetKey, textarea, micBtn, labelEl = null, ic
   }
 
   const settings = getSettings();
-  if (settings.sttEngine === 'gemini' && settings.apiKey && navigator.mediaDevices?.getUserMedia) {
+  if (settings.sttEngine === 'gemini' && hasGeminiAiAccess(settings) && navigator.mediaDevices?.getUserMedia) {
     startGeminiAudioRecording(targetKey, textarea, micBtn, labelEl, iconEl, onUpdate);
     return;
   }
@@ -1500,9 +1522,8 @@ function toggleSpeechRecognition(targetKey, textarea, micBtn, labelEl = null, ic
 
 async function handleAiGradeSingle(drillId, btn) {
   const settings = getSettings();
-  if (!settings.apiKey) {
-    showToast('먼저 상단 ⚙️ AI 설정에서 Gemini API 키를 입력해 주세요.', true);
-    openSettingsModal();
+  if (!hasGeminiAiAccess(settings)) {
+    promptForAiAccess('AI 즉시 교정');
     return;
   }
 
@@ -1546,9 +1567,8 @@ async function handleAiGradeSingle(drillId, btn) {
 
 async function handleAiGradeAll() {
   const settings = getSettings();
-  if (!settings.apiKey) {
-    showToast('먼저 상단 ⚙️ AI 설정에서 Gemini API 키를 입력해 주세요.', true);
-    openSettingsModal();
+  if (!hasGeminiAiAccess(settings)) {
+    promptForAiAccess('AI 일괄 교정');
     return;
   }
 
@@ -1990,9 +2010,8 @@ function bindGeminiLiveControls() {
 
   const startLiveConnection = async (resumePrevious = false) => {
     const settings = getSettings();
-    if (!settings.apiKey) {
-      showToast('실시간 Gemini Live를 사용하려면 ⚙️ AI 설정에서 API 키를 입력해 주세요.', true);
-      openSettingsModal();
+    if (!hasGeminiAiAccess(settings)) {
+      promptForAiAccess('실시간 Gemini Live');
       return;
     }
 
@@ -2100,9 +2119,8 @@ function bindGeminiLiveControls() {
 
   reportBtn?.addEventListener('click', async () => {
     const settings = getSettings();
-    if (!settings.apiKey) {
-      showToast('코칭 리포트를 생성하려면 ⚙️ AI 설정에서 API 키를 입력해 주세요.', true);
-      openSettingsModal();
+    if (!hasGeminiAiAccess(settings)) {
+      promptForAiAccess('Live 코칭 리포트');
       return;
     }
     const mergedLog = liveTranscriptLog.length ? liveTranscriptLog : progress.freeTalkHistory || [];
@@ -2295,9 +2313,8 @@ function bindMonologueControls() {
 
   gradeBtn.addEventListener('click', async () => {
     const settings = getSettings();
-    if (!settings.apiKey) {
-      showToast('OPIc 채점을 받으려면 ⚙️ AI 설정에서 API 키를 입력해 주세요.', true);
-      openSettingsModal();
+    if (!hasGeminiAiAccess(settings)) {
+      promptForAiAccess('OPIc 채점');
       return;
     }
     const transcript = textarea.value.trim();
@@ -2437,9 +2454,8 @@ function bindTurnChatControls() {
     if (!text) return;
 
     const settings = getSettings();
-    if (!settings.apiKey) {
-      showToast('웹 내 AI 대화를 쓰려면 ⚙️ AI 설정에서 Gemini API 키를 입력해 주세요.', true);
-      openSettingsModal();
+    if (!hasGeminiAiAccess(settings)) {
+      promptForAiAccess('웹 내 AI 대화');
       return;
     }
 
@@ -2462,6 +2478,7 @@ function bindTurnChatControls() {
       const res = await callGemini({
         apiKey: settings.apiKey,
         model: settings.model,
+        task: 'turn_chat',
         systemInstruction: buildFreeTalkSystemPrompt(lesson),
         input: chatInteractionId ? text : `Conversation so far:\n${recentContext}\n\nReply naturally to the learner's latest turn.`,
         previousInteractionId: chatInteractionId,
@@ -2555,9 +2572,8 @@ function bindWrapupControls() {
 
   document.getElementById('ai-autofill-notes-btn').addEventListener('click', async (e) => {
     const settings = getSettings();
-    if (!settings.apiKey) {
-      showToast('자동 요약 기능을 쓰려면 ⚙️ AI 설정에서 Gemini API 키를 입력해 주세요.', true);
-      openSettingsModal();
+    if (!hasGeminiAiAccess(settings)) {
+      promptForAiAccess('마무리 노트 자동 요약');
       return;
     }
 

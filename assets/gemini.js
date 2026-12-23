@@ -5,11 +5,47 @@
  */
 
 import { recordApiCall } from './storage.js';
+import {
+  getCurrentUser,
+  getSharedAccessInfo,
+  invokeGeminiProxy,
+  requestLiveEphemeralToken
+} from './supabase-client.js';
 
 const INTERACTIONS_URL = 'https://generativelanguage.googleapis.com/v1/interactions';
 const INTERACTIONS_BETA_URL = 'https://generativelanguage.googleapis.com/v1beta/interactions';
 const LIVE_WS_BASE =
   'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent';
+const LIVE_WS_CONSTRAINED_BASE =
+  'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained';
+
+const DEEP_ANALYSIS_TASKS = new Set(['drill_batch', 'monologue_grade', 'live_report']);
+
+export function hasGeminiAiAccess(settings) {
+  if (settings?.apiKey && settings.apiKey.trim()) return true;
+  return Boolean(getCurrentUser());
+}
+
+export function isUsingSharedProxy(settings) {
+  return !(settings?.apiKey && settings.apiKey.trim()) && Boolean(getCurrentUser());
+}
+
+export function getAiAccessModeLabel(settings) {
+  if (settings?.apiKey && settings.apiKey.trim()) return 'byok';
+  const user = getCurrentUser();
+  if (user) {
+    const info = getSharedAccessInfo();
+    return info?.allowed ? 'shared' : 'signed-in-unlisted';
+  }
+  return 'free';
+}
+
+export function resolveModelForTask(configuredModel = 'auto', task = 'drill_single') {
+  if (!configuredModel || configuredModel === 'auto') {
+    return DEEP_ANALYSIS_TASKS.has(task) ? 'gemini-4-hydrogen' : 'gemini-3.5-flash-lite';
+  }
+  return configuredModel;
+}
 
 /* ========================================================================
  * Global API Rate-Limit Pacer & TTS Cooldown Guard
@@ -118,8 +154,9 @@ function isRetryableStatus(status) {
 }
 
 export async function callGemini({
-  apiKey,
-  model = 'gemini-4-hydrogen',
+  apiKey = '',
+  model = 'auto',
+  task = 'drill_single',
   systemInstruction = '',
   input,
   previousInteractionId = null,
@@ -127,9 +164,36 @@ export async function callGemini({
   temperature = 0.7,
   allowFallback = true
 }) {
-  if (!apiKey || !apiKey.trim()) {
-    throw new Error('Gemini API 키가 설정되지 않았습니다. 상단 ⚙️ AI 설정에서 키를 입력해 주세요.');
+  const hasPersonalKey = Boolean(apiKey && apiKey.trim());
+
+  // Route through Supabase shared-key Edge Function when logged in without personal BYOK key
+  if (!hasPersonalKey && getCurrentUser()) {
+    await paceApiRequest(550);
+    recordApiCall('text');
+    const proxyRes = await invokeGeminiProxy({
+      kind: 'text',
+      task,
+      systemInstruction,
+      input,
+      previousInteractionId,
+      store,
+      temperature
+    });
+    const text = extractInteractionText(proxyRes?.data);
+    return {
+      id: proxyRes?.data?.id || null,
+      model: proxyRes?.model || resolveModelForTask('auto', task),
+      text,
+      viaSharedProxy: true,
+      quota: proxyRes?.quota || null
+    };
   }
+
+  if (!hasPersonalKey) {
+    throw new Error('AI 기능을 사용하려면 로그인하거나 상단 ⚙️ 설정에서 Gemini API 키를 입력해 주세요.');
+  }
+
+  const primaryModel = resolveModelForTask(model, task);
 
   const buildPayload = (targetModel) => {
     const payload = {
@@ -139,26 +203,26 @@ export async function callGemini({
       generation_config: { temperature }
     };
     if (systemInstruction) payload.system_instruction = systemInstruction;
-    if (previousInteractionId && targetModel === model) {
+    if (previousInteractionId && targetModel === primaryModel) {
       payload.previous_interaction_id = previousInteractionId;
     }
     return payload;
   };
 
-  let attempt = await sendInteractionRequest(apiKey, buildPayload(model), { kind: 'text' });
-  let usedModel = model;
+  let attempt = await sendInteractionRequest(apiKey, buildPayload(primaryModel), { kind: 'text' });
+  let usedModel = primaryModel;
 
   // Retry once with exponential backoff on transient 429 / 503 / network error
   if (!attempt.ok && isRetryableStatus(attempt.status)) {
     const delayMs = attempt.status === 429 ? 1600 : 1000;
     await new Promise((r) => setTimeout(r, delayMs));
-    attempt = await sendInteractionRequest(apiKey, buildPayload(model), { kind: 'text' });
+    attempt = await sendInteractionRequest(apiKey, buildPayload(primaryModel), { kind: 'text' });
   }
 
   // Automatic fallback to lighter, higher-RPM models if primary model is still 429/503 overloaded
   if (!attempt.ok && isRetryableStatus(attempt.status) && allowFallback) {
     for (const fb of FALLBACK_MODELS) {
-      if (fb === model) continue;
+      if (fb === primaryModel) continue;
       if (attempt.status === 429) {
         await new Promise((r) => setTimeout(r, 900));
       }
@@ -184,10 +248,11 @@ export async function callGemini({
   };
 }
 
-export async function testGeminiConnection(apiKey, model = 'gemini-4-hydrogen') {
+export async function testGeminiConnection(apiKey, model = 'auto') {
   const result = await callGemini({
     apiKey,
     model,
+    task: 'ping',
     input: 'Reply with exactly: OK',
     store: false,
     temperature: 0,
@@ -224,12 +289,40 @@ function extractInteractionAudio(data) {
  * Synthesize natural English speech via Gemini 3.8 TTS (returns WAV Blob).
  */
 export async function synthesizeGeminiSpeech({
-  apiKey,
+  apiKey = '',
   text,
   voice = 'Aoede',
   accent = 'en-US'
 }) {
-  if (!apiKey || !apiKey.trim()) {
+  const hasPersonalKey = Boolean(apiKey && apiKey.trim());
+
+  if (isTtsCooldownActive()) {
+    const err = new Error('TTS API 호출 한도 보호(쿨다운) 중입니다.');
+    err.code = 'TTS_COOLDOWN';
+    throw err;
+  }
+
+  if (!hasPersonalKey && getCurrentUser()) {
+    await paceApiRequest(450);
+    recordApiCall('tts');
+    try {
+      const proxyRes = await invokeGeminiProxy({ kind: 'tts', text, voice, accent });
+      const audio = extractInteractionAudio(proxyRes?.data);
+      if (!audio?.data) throw new Error('음성 데이터를 수신하지 못했습니다.');
+      const binary = atob(audio.data);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      return new Blob([bytes], { type: audio.mimeType || 'audio/wav' });
+    } catch (err) {
+      if (err?.status === 429) {
+        ttsCooldownUntil = Date.now() + 60000;
+        err.code = 'TTS_COOLDOWN';
+      }
+      throw err;
+    }
+  }
+
+  if (!hasPersonalKey) {
     throw new Error('Gemini API 키가 필요합니다.');
   }
 
@@ -364,14 +457,12 @@ export function encodeWavBase64FromFloat32(chunks, inputSampleRate = 48000, targ
  * to gemini-3.5-transcribe -> gemini-3.5-flash-lite on 429/503/404.
  */
 export async function transcribeAudioWithGemini({
-  apiKey,
+  apiKey = '',
   wavBase64,
   customVocabulary = [],
   languageCodes = ['en-US']
 }) {
-  if (!apiKey || !apiKey.trim()) {
-    throw new Error('고정밀 AI 음성인식을 사용하려면 Gemini API 키가 필요합니다.');
-  }
+  const hasPersonalKey = Boolean(apiKey && apiKey.trim());
   if (!wavBase64) {
     throw new Error('녹음된 오디오 데이터가 없습니다.');
   }
@@ -381,6 +472,22 @@ export async function transcribeAudioWithGemini({
       .map((w) => String(w || '').replace(/[~()]/g, ' ').replace(/\s+/g, ' ').trim())
       .filter((w) => w.length >= 2 && w.length <= 60)
   )].slice(0, 80);
+
+  if (!hasPersonalKey && getCurrentUser()) {
+    await paceApiRequest(550);
+    recordApiCall('stt');
+    const proxyRes = await invokeGeminiProxy({
+      kind: 'stt',
+      wavBase64,
+      customVocabulary: cleanVocab,
+      languageCodes
+    });
+    return { text: extractInteractionText(proxyRes?.data), model: proxyRes?.model || 'gemini-transcribe-1' };
+  }
+
+  if (!hasPersonalKey) {
+    throw new Error('고정밀 AI 음성인식을 사용하려면 로그인하거나 Gemini API 키를 입력해 주세요.');
+  }
 
   const makeTranscribePayload = (modelName) => ({
     model: modelName,
@@ -478,7 +585,7 @@ export async function gradeSingleDrill({ apiKey, model, lesson, drill, userAnswe
     `[학습자 답변] ${userAnswer}`
   ].join('\n');
 
-  return callGemini({ apiKey, model, systemInstruction, input, store: false, temperature: 0.4 });
+  return callGemini({ apiKey, model, task: 'drill_single', systemInstruction, input, store: false, temperature: 0.4 });
 }
 
 export async function gradeAllDrills({ apiKey, model, lesson, answers }) {
@@ -504,7 +611,7 @@ export async function gradeAllDrills({ apiKey, model, lesson, answers }) {
     ...rows
   ].join('\n');
 
-  return callGemini({ apiKey, model, systemInstruction, input, store: false, temperature: 0.4 });
+  return callGemini({ apiKey, model, task: 'drill_batch', systemInstruction, input, store: false, temperature: 0.4 });
 }
 
 export function buildFreeTalkSystemPrompt(lesson, roleMode = 'friend') {
@@ -573,7 +680,7 @@ export async function gradeMonologue({
     `[학습자 원테이크 답변]\n${transcript}`
   ].join('\n\n');
 
-  return callGemini({ apiKey, model, systemInstruction, input, store: false, temperature: 0.4 });
+  return callGemini({ apiKey, model, task: 'monologue_grade', systemInstruction, input, store: false, temperature: 0.4 });
 }
 
 export async function generateLiveCoachingReport({
@@ -613,7 +720,7 @@ export async function generateLiveCoachingReport({
     `[실시간 대화 자막]\n${dialogue}`
   ].join('\n\n');
 
-  return callGemini({ apiKey, model, systemInstruction, input, store: false, temperature: 0.4 });
+  return callGemini({ apiKey, model, task: 'live_report', systemInstruction, input, store: false, temperature: 0.4 });
 }
 
 export async function generateWrapupNotes({ apiKey, model, lesson, drillAnswers, freeTalkHistory }) {
@@ -642,7 +749,7 @@ export async function generateWrapupNotes({ apiKey, model, lesson, drillAnswers,
     `[Step 4 프리토킹 기록]\n${chatLines.length ? chatLines.join('\n') : '(기록 없음)'}`
   ].join('\n\n');
 
-  const res = await callGemini({ apiKey, model, systemInstruction, input, store: false, temperature: 0.3 });
+  const res = await callGemini({ apiKey, model, task: 'wrapup_notes', systemInstruction, input, store: false, temperature: 0.3 });
   const cleaned = res.text.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
   return JSON.parse(cleaned);
 }
@@ -741,8 +848,9 @@ export class GeminiLiveSession {
   }
 
   async connect(initialPrompt = '', resumeHistory = []) {
-    if (!this.apiKey) {
-      throw new Error('Gemini API 키가 필요합니다.');
+    const hasPersonalKey = Boolean(this.apiKey && this.apiKey.trim());
+    if (!hasPersonalKey && !getCurrentUser()) {
+      throw new Error('실시간 Live를 사용하려면 로그인하거나 ⚙️ 설정에서 Gemini API 키를 입력해 주세요.');
     }
     this.closedByUser = false;
     this._resumeHistory = Array.isArray(resumeHistory) ? resumeHistory : [];
@@ -766,7 +874,16 @@ export class GeminiLiveSession {
       }
     });
 
-    const url = `${LIVE_WS_BASE}?key=${encodeURIComponent(this.apiKey.trim())}`;
+    let url = '';
+    if (hasPersonalKey) {
+      url = `${LIVE_WS_BASE}?key=${encodeURIComponent(this.apiKey.trim())}`;
+    } else {
+      const tokenRes = await requestLiveEphemeralToken();
+      if (!tokenRes?.token) {
+        throw new Error('실시간 Live 임시 토큰을 발급받지 못했습니다.');
+      }
+      url = `${LIVE_WS_CONSTRAINED_BASE}?access_token=${encodeURIComponent(tokenRes.token)}`;
+    }
     this.ws = new WebSocket(url);
 
     this.ws.onopen = () => {

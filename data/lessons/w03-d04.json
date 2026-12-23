@@ -117,66 +117,66 @@
     },
     {
       "id": 2,
+      "prompt": "역 근처에 큰 복합 쇼핑몰이 새로 지어졌어.",
+      "hint": "big shopping mall has been built near the station",
+      "modelAnswer": "A big shopping mall has been built near the station.",
+      "altAnswer": "A huge new shopping center has just been built right by the station."
+    },
+    {
+      "id": 3,
       "prompt": "내가 자주 가던 옛날 카페가 새 베이커리로 바뀌어 버렸어.",
       "hint": "old cafe I used to go to has been replaced by a new bakery",
       "modelAnswer": "The old cafe I used to visit has been replaced by a new bakery.",
       "altAnswer": "My old go-to cafe was replaced by a trendy bakery."
     },
     {
-      "id": 3,
+      "id": 4,
+      "prompt": "오래된 창고 건물이 요즘 엄청 힙한 갤러리로 바뀌었대.",
+      "hint": "old warehouse has been turned into a trendy art gallery",
+      "modelAnswer": "That old warehouse has been turned into a trendy art gallery.",
+      "altAnswer": "The abandoned warehouse has been converted into a cool gallery."
+    },
+    {
+      "id": 5,
       "prompt": "조용한 골목 안에 아늑하게 숨어 있는 맛집이 하나 있어.",
       "hint": "great restaurant tucked away in a quiet alley",
       "modelAnswer": "There's a great restaurant tucked away in a quiet alley.",
       "altAnswer": "A hidden gem of a restaurant is tucked away in a quiet backstreet."
     },
     {
-      "id": 4,
+      "id": 6,
+      "prompt": "동네 산책로가 새로 포장돼서 밤에 걷기가 훨씬 편해졌어.",
+      "hint": "local walking trail has been repaved, much easier to walk at night",
+      "modelAnswer": "Our local walking trail has been repaved, so it's much easier to walk at night.",
+      "altAnswer": "The neighborhood path has been newly paved, making evening walks so much nicer."
+    },
+    {
+      "id": 7,
       "prompt": "우리 동네는 나무랑 산책로로 둘러싸여 있어서 공기가 좋아.",
       "hint": "neighborhood is surrounded by trees and walking trails",
       "modelAnswer": "My neighborhood is surrounded by trees and walking trails, so the air feels fresh.",
       "altAnswer": "Our area is surrounded by greenery and parks, which makes it super pleasant."
     },
     {
-      "id": 5,
-      "prompt": "듣기로는 역 앞 오래된 건물이 대형 서점으로 리모델링되고 있대.",
-      "hint": "Apparently, old building near the station is being renovated into a huge bookstore",
-      "modelAnswer": "Apparently, the old building near the station is being renovated into a huge bookstore.",
-      "altAnswer": "Apparently, that old building has been renovated into a big bookstore."
-    },
-    {
-      "id": 6,
-      "prompt": "지난 몇 년 동안 오래된 가게들이 힙한 카페들로 많이 바뀌었어.",
-      "hint": "many old shops have been replaced by trendy cafes over the past few years",
-      "modelAnswer": "Many old shops have been replaced by trendy cafes over the past few years.",
-      "altAnswer": "Over the last few years, lots of small shops have been replaced by hipster cafes."
-    },
-    {
-      "id": 7,
-      "prompt": "그 호텔은 바다가 한눈에 보이는 언덕에 자리 잡고 있고 소나무로 둘러싸여 있어.",
-      "hint": "surrounded by pine trees, tucked away on a hill",
-      "modelAnswer": "That hotel is tucked away on a quiet hill and surrounded by pine trees.",
-      "altAnswer": "The hotel is surrounded by pine trees and tucked away on a peaceful hill."
-    },
-    {
       "id": 8,
-      "prompt": "듣기로는 그 동네 맛집이 더 넓은 곳으로 이전했대.",
-      "hint": "Apparently, local restaurant has been moved / moved to a bigger space",
-      "modelAnswer": "Apparently, that local restaurant has moved to a much bigger space.",
-      "altAnswer": "Apparently, the place was renovated and expanded into a larger space."
+      "prompt": "우리가 어릴 때 가던 작은 문구점이 결국 철거됐어.",
+      "hint": "small stationery shop from our childhood has finally been torn down",
+      "modelAnswer": "The small stationery shop from our childhood has finally been torn down.",
+      "altAnswer": "That old neighborhood shop we loved has been knocked down."
     },
     {
       "id": 9,
-      "prompt": "우리 아파트 헬스장이 리모델링된 이후로 더 자주 가게 됐어.",
-      "hint": "since our apartment gym was renovated, been going more often",
-      "modelAnswer": "Since our apartment gym was renovated, I've been going there much more often.",
-      "altAnswer": "Our complex gym has been renovated, so I've been working out there more lately."
+      "prompt": "듣기로는 그 동네 맛집이 더 넓은 곳으로 확장 이전됐대.",
+      "hint": "Apparently, that local restaurant has been moved to a much bigger space",
+      "modelAnswer": "Apparently, that local restaurant has been moved to a much bigger space.",
+      "altAnswer": "Apparently, that popular spot has been expanded and moved down the street."
     },
     {
       "id": 10,
-      "prompt": "도심 한복판인데도 그 정원 카페는 꽃과 나무로 둘러싸여 있어서 힐링돼.",
-      "hint": "surrounded by flowers and trees, right in the middle of the city",
-      "modelAnswer": "Even though it's in the middle of the city, that garden cafe is surrounded by flowers and trees.",
-      "altAnswer": "The garden cafe is tucked away in the city and surrounded by trees and flowers."
+      "prompt": "최근에 강변 공원에 벤치랑 조명이 훨씬 많이 설치됐어.",
+      "hint": "a lot more benches and lights have been installed at the riverside park lately",
+      "modelAnswer": "A lot more benches and lights have been installed at the riverside park lately.",
+      "altAnswer": "Recently, lots of new benches and streetlamps have been added along the river."
     }
   ],
   "freeTalk": {

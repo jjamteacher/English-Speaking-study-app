@@ -117,66 +117,66 @@
     },
     {
       "id": 2,
+      "prompt": "이 스릴러 영화는 내가 제일 좋아하는 한국 감독이 연출했어.",
+      "hint": "thriller was directed by my favorite Korean director",
+      "modelAnswer": "This thriller was directed by my favorite Korean director.",
+      "altAnswer": "That movie was directed by one of my favorite directors."
+    },
+    {
+      "id": 3,
       "prompt": "이 싱글몰트 위스키는 셰리 캐스크에서 12년 동안 숙성됐어.",
       "hint": "single malt whiskey is aged in sherry casks for 12 years",
       "modelAnswer": "This single malt whiskey is aged in sherry casks for 12 years.",
       "altAnswer": "This whiskey is aged for 12 years in sherry oak casks."
     },
     {
-      "id": 3,
+      "id": 4,
+      "prompt": "내가 몇 달 동안 기다리던 새 게임이 드디어 어제 출시됐어.",
+      "hint": "new game I had been waiting for was finally released yesterday",
+      "modelAnswer": "The new game I had been waiting for was finally released yesterday.",
+      "altAnswer": "That game I was so excited about was finally released yesterday."
+    },
+    {
+      "id": 5,
       "prompt": "솔직히 그 유명한 영화는 소문에 비해 좀 과대평가된 것 같아.",
       "hint": "Honestly, famous movie is a bit overrated",
       "modelAnswer": "Honestly, I think that famous movie is a bit overrated.",
       "altAnswer": "To be honest, that blockbuster felt a little overrated to me."
     },
     {
-      "id": 4,
+      "id": 6,
+      "prompt": "그 판타지 드라마는 19세기 런던을 배경으로 하고 있어.",
+      "hint": "fantasy drama is set in 19th-century London",
+      "modelAnswer": "That fantasy drama is set in 19th-century London.",
+      "altAnswer": "The whole series is set in London during the 1800s."
+    },
+    {
+      "id": 7,
       "prompt": "그 드라마의 아름다운 풍경은 전부 제주도에서 촬영됐대.",
       "hint": "beautiful scenes in that drama were all filmed in Jeju",
       "modelAnswer": "All the beautiful scenes in that drama were filmed in Jeju.",
       "altAnswer": "That drama was mostly filmed in Jeju Island."
     },
     {
-      "id": 5,
-      "prompt": "그 말이 나와서 말인데, 너 요즘 추천할 만한 영화나 드라마 있어?",
-      "hint": "Speaking of which, any movies or shows you'd recommend lately",
-      "modelAnswer": "Speaking of which, do you have any movies or shows you'd recommend lately?",
-      "altAnswer": "Speaking of which, have you watched any good movies lately?"
-    },
-    {
-      "id": 6,
-      "prompt": "그 게임은 인기 판타지 소설을 바탕으로 만들어져서 스토리가 탄탄해.",
-      "hint": "game is based on a popular fantasy novel, solid story",
-      "modelAnswer": "That game is based on a popular fantasy novel, so the story is really solid.",
-      "altAnswer": "Because the game is based on a famous fantasy book, it has a great storyline."
-    },
-    {
-      "id": 7,
-      "prompt": "반대로, 그 인디 영화는 진짜 저평가된 숨은 명작이야.",
-      "hint": "indie movie is seriously underrated",
-      "modelAnswer": "On the other hand, that indie movie is seriously underrated.",
-      "altAnswer": "That indie film is totally underrated—more people should watch it."
-    },
-    {
       "id": 8,
-      "prompt": "오크통에서 오래 숙성된 위스키일수록 향이 더 깊어져.",
-      "hint": "longer whiskey is aged in oak barrels, deeper the aroma",
-      "modelAnswer": "The longer whiskey is aged in oak barrels, the deeper its aroma gets.",
-      "altAnswer": "Whiskey that is aged longer in oak casks has a much richer flavor."
+      "prompt": "이 위스키는 부드러운 바닐라 향이 나고 스코틀랜드의 작은 증류소에서 만들어져.",
+      "hint": "whiskey is made at a small distillery in Scotland, smooth vanilla note",
+      "modelAnswer": "This whiskey is made at a small distillery in Scotland and has a smooth vanilla note.",
+      "altAnswer": "It's produced at a small Scottish distillery and tastes super smooth."
     },
     {
       "id": 9,
-      "prompt": "그 액션 영화는 서울 도심 한복판에서 촬영됐대.",
-      "hint": "action movie was filmed right in downtown Seoul",
-      "modelAnswer": "That action movie was filmed right in the middle of downtown Seoul.",
-      "altAnswer": "Apparently, that action film was filmed in central Seoul."
+      "prompt": "그 말이 나와서 말인데, 그 영화 속편이 내년 여름에 개봉된대.",
+      "hint": "Speaking of which, the sequel is supposed to be released next summer",
+      "modelAnswer": "Speaking of which, the sequel is supposed to be released next summer.",
+      "altAnswer": "Speaking of which, I heard the sequel is being released next summer."
     },
     {
       "id": 10,
-      "prompt": "그 말이 나와서 말인데, SNS에서 유행하는 맛집들 중엔 과대평가된 곳도 많아.",
-      "hint": "Speaking of which, many trendy spots on social media are overrated",
-      "modelAnswer": "Speaking of which, a lot of trendy restaurants on social media are pretty overrated.",
-      "altAnswer": "Speaking of which, many hyped-up places online turn out to be overrated."
+      "prompt": "그 인디 영화는 영상미가 정말 뛰어나다고 극찬받았어.",
+      "hint": "indie movie was praised for its amazing visuals",
+      "modelAnswer": "That indie movie was praised for its amazing visuals.",
+      "altAnswer": "That independent film was really well received for its cinematography."
     }
   ],
   "freeTalk": {

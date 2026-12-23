@@ -111,72 +111,72 @@
     {
       "id": 1,
       "prompt": "일기예보 보니까 이번 일요일에 비가 온대.",
-      "hint": "It's supposed to rain this Sunday",
+      "hint": "According to the forecast, it's supposed to rain this Sunday",
       "modelAnswer": "According to the forecast, it's supposed to rain this Sunday.",
       "altAnswer": "It's supposed to rain this Sunday."
     },
     {
       "id": 2,
-      "prompt": "원래 친구랑 캠핑 가기로 되어 있었는데, 갑자기 비가 와서 취소됐어.",
-      "hint": "We were supposed to go camping with my friend, got canceled",
-      "modelAnswer": "We were supposed to go camping with my friend, but it got canceled because of sudden rain.",
-      "altAnswer": "I was supposed to go camping, yet it rained so we had to cancel."
+      "prompt": "아직 시간이 넉넉하니까 그렇게 오래 걸리진 않을 거야.",
+      "hint": "We still have plenty of time, and it shouldn't take that long",
+      "modelAnswer": "We still have plenty of time, and it shouldn't take that long.",
+      "altAnswer": "It shouldn't take too long to get there."
     },
     {
       "id": 3,
       "prompt": "이번 주말 여행은 빡빡하게 짜지 말고 그냥 상황 봐서 정하자.",
-      "hint": "weekend trip, let's just play it by ear",
+      "hint": "Let's not overplan this weekend trip, we can just play it by ear",
       "modelAnswer": "Let's not overplan this weekend trip—we can just play it by ear.",
       "altAnswer": "For this weekend's trip, let's keep it flexible and play it by ear."
     },
     {
       "id": 4,
+      "prompt": "오후쯤엔 하늘이 갤 거니까 그때 밖에서 만나면 딱 좋을 거야.",
+      "hint": "The sky should clear up by the afternoon, should be great to meet outside",
+      "modelAnswer": "The sky should clear up by the afternoon, so it should be great to meet outside then.",
+      "altAnswer": "The weather should get better this afternoon, so meeting outdoors should be lovely."
+    },
+    {
+      "id": 5,
       "prompt": "차가 좀 막히긴 하는데 7시까지는 도착할 수 있을 거야.",
-      "hint": "traffic is a bit heavy, should be able to make it by 7",
+      "hint": "Traffic is a bit heavy, but I should be able to make it by 7",
       "modelAnswer": "Traffic is a bit heavy, but I should be able to make it by 7.",
       "altAnswer": "There's some traffic, yet I should still make it by 7."
     },
     {
-      "id": 5,
+      "id": 6,
+      "prompt": "지금 출발하면 6시 반 전에는 식당에 도착할 거야.",
+      "hint": "If we leave now, we should arrive at the restaurant before 6:30",
+      "modelAnswer": "If we leave now, we should arrive at the restaurant before 6:30.",
+      "altAnswer": "Leaving now should get us to the restaurant before 6:30."
+    },
+    {
+      "id": 7,
       "prompt": "미안한데 오늘 몸이 좀 안 좋아서 약속 다음 기회로 미뤄도 될까?",
-      "hint": "not feeling well today, can I take a rain check",
+      "hint": "not feeling well today, could I take a rain check",
       "modelAnswer": "I'm really sorry, I'm not feeling well today—could I take a rain check?",
       "altAnswer": "Sorry, I'm a bit under the weather today. Can I take a rain check on dinner?"
     },
     {
-      "id": 6,
-      "prompt": "저 새로 생긴 이탈리안 식당이 파스타가 진짜 맛있다고 하더라.",
-      "hint": "new Italian restaurant is supposed to have amazing pasta",
-      "modelAnswer": "That new Italian restaurant is supposed to have amazing pasta.",
-      "altAnswer": "The pasta at that new Italian spot is supposed to be incredible."
-    },
-    {
-      "id": 7,
-      "prompt": "공정하게 말하면, 그 친구가 늦긴 했지만 미리 연락은 해 줬어.",
-      "hint": "To be fair, he was late, texted me in advance",
-      "modelAnswer": "To be fair, he was late, but he did text me in advance.",
-      "altAnswer": "To be fair, even though he couldn't make it on time, he let me know early."
-    },
-    {
       "id": 8,
-      "prompt": "너 이번 토요일 저녁 모임에 올 수 있어?",
-      "hint": "Can you make it to the dinner gathering this Saturday",
-      "modelAnswer": "Can you make it to the dinner gathering this Saturday?",
-      "altAnswer": "Will you be able to make it this Saturday evening?"
+      "prompt": "일요일 오전은 평소보다 조용해서 주차 자리 찾기가 쉬울 거야.",
+      "hint": "Sunday mornings are usually quieter, so it should be easy to find parking",
+      "modelAnswer": "Sunday mornings are usually quieter, so it should be easy to find parking.",
+      "altAnswer": "Parking shouldn't be a problem on Sunday morning."
     },
     {
       "id": 9,
-      "prompt": "아직 시간이 남았으니까 그렇게 오래 걸리진 않을 거야.",
-      "hint": "shouldn't take that long",
-      "modelAnswer": "We still have plenty of time, and it shouldn't take that long.",
-      "altAnswer": "It shouldn't take too long to get there."
+      "prompt": "공정하게 말하면, 그 친구가 늦긴 했지만 미리 연락은 해 줬어.",
+      "hint": "To be fair, he was late, but he did text me in advance",
+      "modelAnswer": "To be fair, he was late, but he did text me in advance.",
+      "altAnswer": "To be fair, even though he arrived late, he let me know early."
     },
     {
       "id": 10,
-      "prompt": "공정하게 말하면, 즉흥적으로 상황 봐서 움직이는 여행도 나름의 매력이 있어.",
-      "hint": "To be fair, playing it by ear on a trip has its own charm",
-      "modelAnswer": "To be fair, playing it by ear on a trip has its own charm.",
-      "altAnswer": "To be fair, just playing it by ear while traveling can be super fun."
+      "prompt": "두 시간이면 천천히 밥 먹고 커피까지 마시기에 충분할 거야.",
+      "hint": "Two hours should be plenty of time to have dinner and grab coffee",
+      "modelAnswer": "Two hours should be plenty of time to have dinner and grab coffee.",
+      "altAnswer": "We should have enough time to eat and get coffee in two hours."
     }
   ],
   "freeTalk": {

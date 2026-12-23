@@ -113,70 +113,70 @@
       "prompt": "그 인기 파스타 식당은 주말 예약이 완전히 꽉 찼더라.",
       "hint": "popular pasta restaurant, completely booked up for the weekend",
       "modelAnswer": "That popular pasta restaurant was completely booked up for the weekend.",
-      "altAnswer": "That trendy pasta place was fully booked up this weekend."
+      "altAnswer": "That trendy pasta place was completely booked up this weekend."
     },
     {
       "id": 2,
-      "prompt": "믿기 어렵겠지만, 정오에 갔는데 시그니처 빵이 이미 품절됐더라.",
-      "hint": "Believe it or not, signature bread was already sold out by noon",
-      "modelAnswer": "Believe it or not, their signature bread was already sold out by noon.",
-      "altAnswer": "Believe it or not, when I got there at noon, the signature bread was sold out."
+      "prompt": "창가 자리는 이미 다 예약돼 있었어.",
+      "hint": "window seats were already reserved",
+      "modelAnswer": "The window seats were already reserved.",
+      "altAnswer": "All the window tables were already taken."
     },
     {
       "id": 3,
+      "prompt": "원래 먹고 싶던 크루아상이 정오에 이미 품절됐더라.",
+      "hint": "croissant I wanted was already sold out by noon",
+      "modelAnswer": "The croissant I wanted was already sold out by noon.",
+      "altAnswer": "The croissant I was hoping to try was sold out by noon."
+    },
+    {
+      "id": 4,
+      "prompt": "이 빵집 식빵은 매일 아침 갓 구워져 나와.",
+      "hint": "bread at this bakery is freshly baked every morning",
+      "modelAnswer": "The bread at this bakery is freshly baked every morning.",
+      "altAnswer": "Their bread is baked fresh every single morning."
+    },
+    {
+      "id": 5,
       "prompt": "다행히 예약해 둬서 기다리지 않고 바로 자리에 앉았어.",
       "hint": "made a reservation, got seated right away without waiting",
       "modelAnswer": "Thankfully, we made a reservation, so we got seated right away without waiting.",
       "altAnswer": "Because we booked ahead, we got seated immediately."
     },
     {
-      "id": 4,
+      "id": 6,
+      "prompt": "주말 브런치는 오후 2시까지만 제공돼.",
+      "hint": "weekend brunch is only served until 2 p.m.",
+      "modelAnswer": "Weekend brunch is only served until 2 p.m.",
+      "altAnswer": "Their brunch menu is served until two in the afternoon on weekends."
+    },
+    {
+      "id": 7,
       "prompt": "이 카페는 고소한 라떼랑 수제 케이크로 유명해.",
-      "hint": "This cafe is known for its nutty latte and homemade cakes",
+      "hint": "This cafe is known for its rich latte and homemade cakes",
       "modelAnswer": "This cafe is known for its rich latte and homemade cakes.",
       "altAnswer": "This place is really well known for its lattes and homemade cakes."
     },
     {
-      "id": 5,
-      "prompt": "창가 자리는 이미 다 예약이 차 있었어.",
-      "hint": "window seats were already booked up",
-      "modelAnswer": "The window seats were already completely booked up.",
-      "altAnswer": "All the window tables were already reserved."
-    },
-    {
-      "id": 6,
-      "prompt": "우리 40분이나 기다린 뒤에야 겨우 자리에 앉았어.",
-      "hint": "waited for 40 minutes before we finally got seated",
-      "modelAnswer": "We waited for 40 minutes before we finally got seated.",
-      "altAnswer": "We finally got seated after waiting for 40 minutes."
-    },
-    {
-      "id": 7,
-      "prompt": "그 한정판 디저트는 오픈 30분 만에 품절된대.",
-      "hint": "limited-edition dessert is sold out within 30 minutes of opening",
-      "modelAnswer": "That limited-edition dessert is usually sold out within 30 minutes of opening.",
-      "altAnswer": "Their limited dessert gets sold out in just 30 minutes."
-    },
-    {
       "id": 8,
-      "prompt": "믿기 어렵겠지만, 그 작은 식당은 몇 달치 예약이 꽉 차 있어.",
-      "hint": "Believe it or not, booked up for months",
-      "modelAnswer": "Believe it or not, that tiny restaurant is booked up for months.",
-      "altAnswer": "Believe it or not, that small place is booked solid for months."
+      "prompt": "그 식당은 저녁 시간에는 꼭 예약해야 한대.",
+      "hint": "reservations are required for dinner at that restaurant",
+      "modelAnswer": "Reservations are required for dinner at that restaurant.",
+      "altAnswer": "A reservation is needed if you want to eat dinner there."
     },
     {
       "id": 9,
-      "prompt": "그 동네는 분위기 좋은 위스키 바가 많기로 유명해.",
-      "hint": "neighborhood is known for its cozy whiskey bars",
-      "modelAnswer": "That neighborhood is known for its cozy whiskey bars.",
-      "altAnswer": "That area is really known for having great whiskey bars."
+      "prompt": "믿기 어렵겠지만, 그 작은 식당은 벌써 세 번이나 TV에 소개됐대.",
+      "hint": "Believe it or not, that tiny restaurant has been featured on TV three times",
+      "modelAnswer": "Believe it or not, that tiny restaurant has been featured on TV three times.",
+      "altAnswer": "Believe it or not, that small place was featured on TV three times already."
     },
     {
       "id": 10,
-      "prompt": "원래 먹고 싶던 메뉴가 품절돼서 결국 다른 걸 시켰어.",
-      "hint": "menu I wanted was sold out, ended up ordering something else",
-      "modelAnswer": "The dish I wanted was sold out, so I ended up ordering something else.",
-      "altAnswer": "Because my go-to menu item was sold out, we ended up trying something else."
+      "prompt": "이 디저트 가게는 친한 친구한테 추천받아서 와 봤어.",
+      "hint": "dessert shop was recommended to me by a close friend",
+      "modelAnswer": "This dessert shop was recommended to me by a close friend.",
+      "altAnswer": "This place was recommended by a friend, so I came to check it out."
     }
   ],
   "freeTalk": {

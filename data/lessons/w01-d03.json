@@ -110,73 +110,73 @@
   "drills": [
     {
       "id": 1,
+      "prompt": "나 일본에는 세 번 가봤는데, 갈 때마다 음식이 진짜 좋았어.",
+      "hint": "I've been to Japan three times, food was amazing every single time",
+      "modelAnswer": "I've been to Japan three times, and the food was amazing every single time.",
+      "altAnswer": "I've been to Japan three times before, and I loved the food each time."
+    },
+    {
+      "id": 2,
       "prompt": "그러고 보니, 나 겨울에는 제주도에 가본 적이 한 번도 없어.",
       "hint": "Come to think of it, I've never been to Jeju in the winter",
       "modelAnswer": "Come to think of it, I've never been to Jeju in the winter.",
       "altAnswer": "Come to think of it, I haven't been to Jeju during winter before."
     },
     {
-      "id": 2,
-      "prompt": "너 해외여행 갔다가 우연히 아는 사람 마주친 적 있어?",
-      "hint": "Have you ever run into someone you know while traveling abroad",
-      "modelAnswer": "Have you ever run into someone you know while traveling abroad?",
-      "altAnswer": "Have you ever randomly run into a friend on an overseas trip?"
-    },
-    {
       "id": 3,
-      "prompt": "나 일본에는 세 번 가봤는데, 갈 때마다 음식이 진짜 좋았어.",
-      "hint": "I've been to Japan three times, every time I went",
-      "modelAnswer": "I've been to Japan three times, and the food was amazing every single time.",
-      "altAnswer": "I've been to Japan three times before, and I loved the food each time."
-    },
-    {
-      "id": 4,
-      "prompt": "요즘 너무 바빠서 주말에 잠깐이라도 어디 떠나고 싶어.",
-      "hint": "so busy lately, want to get away for the weekend",
-      "modelAnswer": "I've been so busy lately that I really want to get away for the weekend.",
-      "altAnswer": "I'm so busy these days, so I really want to get away even for a short weekend trip."
-    },
-    {
-      "id": 5,
-      "prompt": "비행기가 연착돼서 엄청 기대했던 저녁 예약을 아쉽게 놓쳤어.",
-      "hint": "flight was delayed, missed out on the dinner reservation I was looking forward to",
-      "modelAnswer": "My flight was delayed, so I missed out on the dinner reservation I was really looking forward to.",
-      "altAnswer": "Because our flight got delayed, we missed out on the dinner we had been looking forward to."
-    },
-    {
-      "id": 6,
-      "prompt": "그건 내가 살면서 본 것 중에 제일 멋진 일몰이었어.",
-      "hint": "the most amazing sunset I've ever seen",
-      "modelAnswer": "That was the most amazing sunset I've ever seen.",
-      "altAnswer": "It's the best sunset I've ever seen in my life."
-    },
-    {
-      "id": 7,
       "prompt": "너 여행 중에 길을 잃어본 적 있어?",
       "hint": "Have you ever gotten lost while traveling",
       "modelAnswer": "Have you ever gotten lost while traveling?",
       "altAnswer": "Have you ever lost your way on a trip?"
     },
     {
-      "id": 8,
-      "prompt": "그러고 보니, 나 비행기 놓쳐본 적은 한 번도 없어.",
-      "hint": "Come to think of it, I've never missed a flight",
-      "modelAnswer": "Come to think of it, I've never missed a flight before.",
-      "altAnswer": "Come to think of it, I haven't ever missed a flight."
+      "id": 4,
+      "prompt": "너 해외여행 갔다가 우연히 아는 사람 마주친 적 있어?",
+      "hint": "Have you ever run into someone you know while traveling abroad",
+      "modelAnswer": "Have you ever run into someone you know while traveling abroad?",
+      "altAnswer": "Have you ever randomly run into a friend on an overseas trip?"
     },
     {
-      "id": 9,
+      "id": 5,
+      "prompt": "그건 내가 살면서 본 것 중에 제일 멋진 일몰이었어.",
+      "hint": "the most amazing sunset I've ever seen",
+      "modelAnswer": "That was the most amazing sunset I've ever seen.",
+      "altAnswer": "It's the best sunset I've ever seen in my life."
+    },
+    {
+      "id": 6,
+      "prompt": "요즘 너무 바빠서 주말에 잠깐이라도 어디 떠나고 싶어.",
+      "hint": "so busy lately, really want to get away for the weekend",
+      "modelAnswer": "I've been so busy lately that I really want to get away for the weekend.",
+      "altAnswer": "I'm so busy these days, so I really want to get away even for a short weekend trip."
+    },
+    {
+      "id": 7,
+      "prompt": "나 여태까지 비행기를 놓쳐본 적은 한 번도 없어.",
+      "hint": "I've never missed a flight before",
+      "modelAnswer": "I've never missed a flight before.",
+      "altAnswer": "I haven't ever missed a flight in my life."
+    },
+    {
+      "id": 8,
       "prompt": "여행 가서 비 때문에 야외 일정을 놓쳐본 적 많아.",
       "hint": "I've missed out on outdoor plans because of rain on trips many times",
       "modelAnswer": "I've missed out on outdoor plans many times because of rain during my trips.",
       "altAnswer": "I've often missed out on sightseeing plans on trips due to bad weather."
     },
     {
+      "id": 9,
+      "prompt": "너 혼자서 해외여행 다녀온 적 있어?",
+      "hint": "Have you ever traveled abroad by yourself",
+      "modelAnswer": "Have you ever traveled abroad by yourself?",
+      "altAnswer": "Have you ever been on an overseas trip alone?"
+    },
+    {
       "id": 10,
-      "prompt": "다음 달에 휴가 떠나는 걸 엄청 기대하고 있어.",
-      "hint": "really looking forward to getting away next month",
-      "modelAnswer": "I'm really looking forward to getting away on vacation next month.",
-      "altAnswer": "I'm so looking forward to taking a trip next month."
+      "prompt": "다음 달에 휴가 가는 걸 몇 달 전부터 엄청 기대하고 있어.",
+      "hint": "I've been looking forward to taking a vacation next month for months",
+      "modelAnswer": "I've been looking forward to taking a vacation next month for months.",
+      "altAnswer": "I'm really looking forward to going on vacation next month."
     }
   ],
   "freeTalk": {

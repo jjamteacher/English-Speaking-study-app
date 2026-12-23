@@ -8,7 +8,8 @@ const STORAGE_KEYS = {
   SRS: 'esp_srs_v1',
   BANK: 'esp_bank_v1',
   ACTIVITY: 'esp_activity_v1',
-  MONO_HISTORY: 'esp_mono_history_v1'
+  MONO_HISTORY: 'esp_mono_history_v1',
+  API_STATS: 'esp_api_stats_v1'
 };
 
 export const DEFAULT_SETTINGS = {
@@ -16,6 +17,7 @@ export const DEFAULT_SETTINGS = {
   model: 'gemini-4-hydrogen',
   liveVoice: 'Puck',
   liveTurnMode: 'manual', // 'manual' (Push/Toggle turn, never interrupts) | 'relaxed' (2.5s VAD pause)
+  sttEngine: 'browser', // 'browser' (free instant Web Speech) | 'gemini' (high-precision gemini-transcribe-1)
   ttsEngine: 'auto', // 'auto' | 'gemini' | 'browser'
   ttsAccent: 'en-US', // 'en-US' | 'en-GB' | 'mix'
   ttsVoiceName: '', // '' = auto-select browser voice by accent
@@ -55,6 +57,43 @@ export function saveSettings(partial) {
   const next = { ...getSettings(), ...partial };
   localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(next));
   return next;
+}
+
+/* ========================================================================
+ * Local Daily API Usage & TTS Cache Telemetry (never synced to cloud)
+ * ======================================================================== */
+export function getApiUsageStats() {
+  const today = localTodayISO();
+  const empty = { date: today, textCalls: 0, ttsCalls: 0, sttCalls: 0, ttsCacheHits: 0 };
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.API_STATS);
+    if (!raw) return empty;
+    const parsed = JSON.parse(raw);
+    if (parsed.date !== today) return empty;
+    return { ...empty, ...parsed };
+  } catch {
+    return empty;
+  }
+}
+
+export function recordApiCall(kind = 'text') {
+  const stats = getApiUsageStats();
+  if (kind === 'tts') stats.ttsCalls++;
+  else if (kind === 'stt') stats.sttCalls++;
+  else stats.textCalls++;
+  try {
+    localStorage.setItem(STORAGE_KEYS.API_STATS, JSON.stringify(stats));
+  } catch {}
+  return stats;
+}
+
+export function recordTtsCacheHit() {
+  const stats = getApiUsageStats();
+  stats.ttsCacheHits++;
+  try {
+    localStorage.setItem(STORAGE_KEYS.API_STATS, JSON.stringify(stats));
+  } catch {}
+  return stats;
 }
 
 export function getAllProgress() {

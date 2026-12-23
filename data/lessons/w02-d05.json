@@ -110,73 +110,73 @@
   "drills": [
     {
       "id": 1,
-      "prompt": "냉장고에 남은 음식으로 방금 볶음밥을 뚝딱 만들었어.",
-      "hint": "I've just whipped up fried rice with leftovers from the fridge",
-      "modelAnswer": "I've just whipped up some fried rice with leftovers from the fridge.",
-      "altAnswer": "I just whipped up a quick fried rice using our leftovers."
+      "prompt": "나 아직도 오늘 저녁에 뭐 해 먹을지 못 정했어.",
+      "hint": "I still haven't decided what to cook for dinner tonight",
+      "modelAnswer": "I still haven't decided what to cook for dinner tonight.",
+      "altAnswer": "I still haven't figured out what to make for dinner tonight."
     },
     {
       "id": 2,
+      "prompt": "점심으로 방금 간단한 볶음밥을 뚝딱 만들었어.",
+      "hint": "I've just whipped up some quick fried rice for lunch",
+      "modelAnswer": "I've just whipped up some quick fried rice for lunch.",
+      "altAnswer": "I've just whipped up an easy fried rice for lunch."
+    },
+    {
+      "id": 3,
+      "prompt": "나 방금 국 끓이는 걸 다 끝냈으니까 와서 밥 먹어.",
+      "hint": "I've just finished making the soup, come and eat",
+      "modelAnswer": "I've just finished making the soup, so come and eat.",
+      "altAnswer": "I've just finished cooking dinner, so let's eat."
+    },
+    {
+      "id": 4,
       "prompt": "일주일 내내 매콤한 떡볶이가 엄청 당겼어.",
       "hint": "I've been craving spicy tteokbokki all week",
       "modelAnswer": "I've been craving spicy tteokbokki all week.",
       "altAnswer": "I've been craving something spicy like tteokbokki all week long."
     },
     {
-      "id": 3,
+      "id": 5,
+      "prompt": "나 지난주에 새로 산 에어프라이어를 아직도 한 번도 안 써봤어.",
+      "hint": "I still haven't tried the new air fryer I bought last week",
+      "modelAnswer": "I still haven't tried the new air fryer I bought last week.",
+      "altAnswer": "I still haven't used the air fryer I got last week."
+    },
+    {
+      "id": 6,
       "prompt": "이번 주에 먹을 식재료를 이미 넉넉히 장 봐서 쟁여뒀어.",
-      "hint": "I've already stocked up on groceries for this week",
+      "hint": "I've already stocked up on groceries for the week",
       "modelAnswer": "I've already stocked up on groceries for the week.",
       "altAnswer": "I've already stocked up on ingredients for this week's meals."
     },
     {
-      "id": 4,
+      "id": 7,
+      "prompt": "나 오늘 하루 종일 물 한 잔도 제대로 못 마셨어.",
+      "hint": "I still haven't had a proper glass of water all day",
+      "modelAnswer": "I still haven't had a proper glass of water all day.",
+      "altAnswer": "I still haven't drunk enough water today."
+    },
+    {
+      "id": 8,
+      "prompt": "어제 음식이 너무 많이 남아서 오늘도 남은 음식을 먹고 있어.",
+      "hint": "too many leftovers from yesterday, been eating leftovers today",
+      "modelAnswer": "We had so many leftovers from yesterday that we've been eating leftovers all day today.",
+      "altAnswer": "There were tons of leftovers from yesterday, so I've been eating leftovers today too."
+    },
+    {
+      "id": 9,
+      "prompt": "주말에 먹을 샐러드 채소 손질을 방금 다 끝냈어.",
+      "hint": "I've just finished prepping the salad veggies for the weekend",
+      "modelAnswer": "I've just finished prepping the salad veggies for the weekend.",
+      "altAnswer": "I've just finished washing and cutting the vegetables for the weekend."
+    },
+    {
+      "id": 10,
       "prompt": "잠깐만, 나 지난주에 사 온 파스타 면 아직도 안 뜯었네!",
       "hint": "Wait a second, I still haven't opened the pasta I bought last week",
       "modelAnswer": "Wait a second, I still haven't opened the pasta I bought last week!",
       "altAnswer": "Wait a second, I still haven't used the pasta noodles from last week!"
-    },
-    {
-      "id": 5,
-      "prompt": "어제 명절 음식이 너무 많이 남아서 오늘도 남은 음식을 먹고 있어.",
-      "hint": "too many leftovers from yesterday, been eating leftovers today",
-      "modelAnswer": "We had so many leftovers from yesterday that we've been eating leftovers all day today.",
-      "altAnswer": "There were tons of holiday leftovers, so I've been eating leftovers today too."
-    },
-    {
-      "id": 6,
-      "prompt": "나 아직도 오늘 저녁에 뭐 해 먹을지 못 정했어.",
-      "hint": "I still haven't decided what to whip up for dinner tonight",
-      "modelAnswer": "I still haven't decided what to whip up for dinner tonight.",
-      "altAnswer": "I still haven't figured out what to cook for dinner tonight."
-    },
-    {
-      "id": 7,
-      "prompt": "요즘 들어 배달 음식 대신 집에서 간단히 뚝딱 해 먹고 있어.",
-      "hint": "lately, been whipping up quick meals at home instead of ordering delivery",
-      "modelAnswer": "Lately, I've been whipping up quick meals at home instead of ordering delivery.",
-      "altAnswer": "Instead of takeout, I've been whipping up simple meals at home lately."
-    },
-    {
-      "id": 8,
-      "prompt": "너 겨울이 되니까 유독 당기는 음식 있어?",
-      "hint": "food you've been craving since winter started",
-      "modelAnswer": "Is there any food you've been craving since it got cold?",
-      "altAnswer": "What kind of food have you been craving lately in the winter?"
-    },
-    {
-      "id": 9,
-      "prompt": "마트 세일하길래 좋아하는 라면이랑 간식을 잔뜩 쟁여뒀어.",
-      "hint": "on sale, stocked up on my favorite ramen and snacks",
-      "modelAnswer": "The grocery store had a sale, so I've stocked up on my favorite ramen and snacks.",
-      "altAnswer": "I stocked up on my favorite snacks and ramen because they were on sale."
-    },
-    {
-      "id": 10,
-      "prompt": "잠깐만, 나 오늘 하루 종일 물 한 잔도 제대로 못 마셨네!",
-      "hint": "Wait a second, still haven't drunk enough water all day",
-      "modelAnswer": "Wait a second, I still haven't had a proper glass of water all day!",
-      "altAnswer": "Wait a second, I haven't drunk enough water all day today!"
     }
   ],
   "freeTalk": {

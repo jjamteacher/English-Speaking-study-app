@@ -113,70 +113,70 @@
       "prompt": "식당이 너무 바빠서 우리 주문이 옆 테이블이랑 뒤섞여 버렸어.",
       "hint": "restaurant was too busy, our order got mixed up with the next table",
       "modelAnswer": "The restaurant was so busy that our order got mixed up with the next table's.",
-      "altAnswer": "Because the place was packed, our food orders got mixed up."
+      "altAnswer": "Because the place was really busy, our food orders got mixed up."
     },
     {
       "id": 2,
+      "prompt": "카페에 지갑을 두고 나왔는데 다행히 직원이 잘 보관해 뒀더라.",
+      "hint": "wallet was left behind at the cafe, luckily it was kept safely by the staff",
+      "modelAnswer": "My wallet was left behind at the cafe, but luckily it was kept safely by the staff.",
+      "altAnswer": "I left my wallet at the cafe, and thankfully it was found and kept at the counter."
+    },
+    {
+      "id": 3,
       "prompt": "걱정 마, 이번 주말 여행 숙소 예약은 이미 다 처리됐어.",
       "hint": "Don't worry, hotel reservation has already been taken care of",
       "modelAnswer": "Don't worry, the hotel reservation for this weekend's trip has already been taken care of.",
       "altAnswer": "No worries—our weekend hotel booking is already taken care of."
     },
     {
-      "id": 3,
-      "prompt": "나 한 번 쓰레기 버리러 나갔다가 현관문이 잠겨서 못 들어간 적 있어.",
-      "hint": "once got locked out of my place while taking out the trash",
-      "modelAnswer": "I once got locked out of my apartment while taking out the trash.",
-      "altAnswer": "I've gotten locked out of my house once when I stepped out to take out the trash."
+      "id": 4,
+      "prompt": "갑자기 에어컨이 고장 났는데, 기사님이 오셔서 한 시간 만에 수리됐어.",
+      "hint": "AC suddenly stopped working, got fixed in an hour",
+      "modelAnswer": "Our AC suddenly stopped working, but it got fixed in an hour once the technician arrived.",
+      "altAnswer": "The air conditioner broke down, yet it was repaired within an hour."
     },
     {
-      "id": 4,
-      "prompt": "짐도 다 쌌고 티켓도 출력해서 이제 여행 갈 준비 완벽히 끝났어!",
-      "hint": "bags are packed, tickets are printed, all set for the trip",
+      "id": 5,
+      "prompt": "짐도 다 쌌고 티켓도 준비돼서 이제 여행 갈 준비 완벽히 끝났어!",
+      "hint": "bags are packed, tickets are ready, all set for the trip",
       "modelAnswer": "My bags are packed and the tickets are ready, so I'm all set for the trip!",
       "altAnswer": "Everything is packed and booked, so we're all set for our trip!"
     },
     {
-      "id": 5,
-      "prompt": "결국에는 매니저가 직접 나서서 모든 게 깔끔하게 해결됐어.",
-      "hint": "In the end, manager stepped in, everything was taken care of",
-      "modelAnswer": "In the end, the manager stepped in and everything was taken care of smoothly.",
-      "altAnswer": "In the end, everything was taken care of thanks to the friendly manager."
-    },
-    {
       "id": 6,
-      "prompt": "호텔 예약 날짜가 꼬여서 프런트에서 한참 기다려야 했어.",
-      "hint": "hotel reservation dates got mixed up, had to wait at the front desk",
-      "modelAnswer": "Our hotel reservation dates got mixed up, so we had to wait a long time at the front desk.",
-      "altAnswer": "Because our booking got mixed up, we were stuck at the lobby for a while."
+      "prompt": "아침에 흰 셔츠에 커피를 쏟았는데 세탁소에서 깨끗하게 지워졌어.",
+      "hint": "coffee got spilled on my white shirt, stain was completely removed at the dry cleaner's",
+      "modelAnswer": "Coffee got spilled on my white shirt this morning, but the stain was completely removed at the dry cleaner's.",
+      "altAnswer": "My white shirt got stained with coffee, yet it was cleaned out nicely."
     },
     {
       "id": 7,
-      "prompt": "너 여행 중에 방 키를 안에 두고 문이 잠겨본 적 있어?",
-      "hint": "Have you ever gotten locked out of your hotel room while traveling",
-      "modelAnswer": "Have you ever gotten locked out of your hotel room while traveling?",
-      "altAnswer": "Have you ever left your key inside and gotten locked out of your room?"
+      "prompt": "나 한 번 쓰레기 버리러 나갔다가 현관문이 잠겨서 못 들어간 적 있어.",
+      "hint": "once got locked out of my apartment while taking out the trash",
+      "modelAnswer": "I once got locked out of my apartment while taking out the trash.",
+      "altAnswer": "I've gotten locked out of my house once when I stepped out to take out the trash."
     },
     {
       "id": 8,
-      "prompt": "파티 음식도 다 배달됐고 장식도 끝나서 손님 맞을 준비 다 됐어.",
-      "hint": "food has been delivered, decorations are done, all set for our guests",
-      "modelAnswer": "The party food has been delivered and the room is decorated, so we're all set for our guests.",
-      "altAnswer": "Everything has been delivered and tidied up, so we're all set to host!"
+      "prompt": "치과 예약 시간을 착각했는데 다행히 다음 날로 일정이 변경됐어.",
+      "hint": "got the time wrong for my dentist appointment, luckily it was rescheduled for the next day",
+      "modelAnswer": "I got the time wrong for my dentist appointment, but luckily it was rescheduled for the next day.",
+      "altAnswer": "I misread my appointment time, yet it got moved to the following day without any trouble."
     },
     {
       "id": 9,
-      "prompt": "택배가 파손돼서 왔는데, 다행히 환불이 아주 빨리 처리됐어.",
-      "hint": "package arrived damaged, refund was taken care of very quickly",
-      "modelAnswer": "The package got damaged during shipping, but thankfully the refund was taken care of very quickly.",
-      "altAnswer": "My order arrived damaged, yet the refund was taken care of right away."
+      "prompt": "결국에는 방도 업그레이드받고 엄청 기분 좋게 하루를 마무리했어.",
+      "hint": "In the end, our room was upgraded, finished the day on a happy note",
+      "modelAnswer": "In the end, our room was upgraded and we finished the day on a really happy note.",
+      "altAnswer": "In the end, we got upgraded to a better room and everything worked out great."
     },
     {
       "id": 10,
-      "prompt": "결국에는 처음엔 좀 당황스러웠지만 엄청 웃긴 추억으로 남았어.",
-      "hint": "In the end, stressful at first, turned into a funny memory",
-      "modelAnswer": "In the end, it was stressful at first, but it turned into a really funny memory.",
-      "altAnswer": "In the end, everything was taken care of and it became a hilarious story to tell."
+      "prompt": "호텔 체크인할 때 작은 착오가 있었는데 금방 깔끔하게 해결됐어.",
+      "hint": "small mistake during hotel check-in, was sorted out right away",
+      "modelAnswer": "There was a small mistake during hotel check-in, but it was sorted out right away.",
+      "altAnswer": "We ran into a minor issue at check-in, and thankfully it got resolved quickly."
     }
   ],
   "freeTalk": {

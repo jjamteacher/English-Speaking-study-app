@@ -118,65 +118,65 @@
     {
       "id": 2,
       "prompt": "화창한 토요일이니까 한강 공원에 분명히 사람 많을 거야.",
-      "hint": "sunny Saturday, Han River park is bound to be crowded",
+      "hint": "Since it's a sunny Saturday, the Han River park is bound to be crowded",
       "modelAnswer": "Since it's a sunny Saturday, the Han River park is bound to be crowded.",
       "altAnswer": "On a sunny Saturday like this, the park is bound to be packed."
     },
     {
       "id": 3,
-      "prompt": "십중팔구 저녁엔 추워질 테니까 겉옷 챙기는 게 좋겠어.",
-      "hint": "Chances are it'll get chilly tonight, should bring a jacket",
-      "modelAnswer": "Chances are it'll get chilly tonight, so you should bring a jacket.",
-      "altAnswer": "Chances are it might get cold later, so grab a jacket."
-    },
-    {
-      "id": 4,
       "prompt": "그 가게 월요일엔 문 닫았을 수도 있으니까 가기 전에 확인해 보자.",
-      "hint": "shop might be closed on Mondays, check before going",
+      "hint": "That shop might be closed on Mondays, so let's check before we go",
       "modelAnswer": "That shop might be closed on Mondays, so let's check before we go.",
       "altAnswer": "It could be closed on Mondays, so we should check first."
     },
     {
+      "id": 4,
+      "prompt": "십중팔구 저녁엔 추워질 테니까 겉옷 챙기는 게 좋겠어.",
+      "hint": "Chances are it'll get chilly tonight, so you should bring a jacket",
+      "modelAnswer": "Chances are it'll get chilly tonight, so you should bring a jacket.",
+      "altAnswer": "Chances are it might get cold later, so grab a jacket."
+    },
+    {
       "id": 5,
       "prompt": "그렇게 조그만 케이크가 2만 원일 리가 없어!",
-      "hint": "tiny cake can't be 20,000 won",
+      "hint": "A tiny cake like that can't be 20,000 won",
       "modelAnswer": "A tiny cake like that can't be 20,000 won!",
       "altAnswer": "That can't be right—20,000 won for such a small cake?"
     },
     {
       "id": 6,
       "prompt": "사진만 보고는 그 식당이 진짜 맛있는지 아닌지 알기 어렵네.",
-      "hint": "hard to tell from just the photos whether the restaurant is actually good",
+      "hint": "It's hard to tell just from the photos whether the restaurant is actually good",
       "modelAnswer": "It's hard to tell just from the photos whether the restaurant is actually good.",
       "altAnswer": "It's hard to tell if the food is really good just by looking at pictures."
     },
     {
       "id": 7,
-      "prompt": "왜 하필 퇴근 시간마다 비가 오는지 이유를 모르겠어.",
-      "hint": "can't figure out why it always rains right around rush hour",
-      "modelAnswer": "I can't figure out why it always rains right around rush hour.",
-      "altAnswer": "I still can't figure out why it seems to rain every evening when I head home."
-    },
-    {
-      "id": 8,
-      "prompt": "내 짐작엔 연휴 전날이라서 고속도로가 엄청 막힐 수도 있겠어.",
-      "hint": "I guess the highway might be super jammed before the holiday",
-      "modelAnswer": "I guess the highway might be super jammed since it's the day before a holiday.",
-      "altAnswer": "I guess traffic could be crazy because of the holiday weekend."
-    },
-    {
-      "id": 9,
       "prompt": "하루 종일 줄 서서 기다렸으니 너 정말 피곤하겠다.",
-      "hint": "must be exhausted after waiting in line all day",
+      "hint": "You must be exhausted after waiting in line all day",
       "modelAnswer": "You must be exhausted after waiting in line all day.",
       "altAnswer": "Waiting in line for so long—you must be totally wiped out."
     },
     {
+      "id": 8,
+      "prompt": "왜 하필 퇴근 시간마다 비가 오는지 이유를 모르겠어.",
+      "hint": "I can't figure out why it always rains right around rush hour",
+      "modelAnswer": "I can't figure out why it always rains right around rush hour.",
+      "altAnswer": "I still can't figure out why it seems to rain every evening when I head home."
+    },
+    {
+      "id": 9,
+      "prompt": "도로가 완전히 멈춰 있는 걸 보니 앞에서 사고가 난 게 틀림없어.",
+      "hint": "Traffic isn't moving at all, there must be an accident up ahead",
+      "modelAnswer": "Traffic isn't moving at all—there must be an accident up ahead.",
+      "altAnswer": "Since cars are completely stopped, there must be a crash ahead."
+    },
+    {
       "id": 10,
-      "prompt": "십중팔구 지금 출발해도 점심 피크 시간은 피할 수 있을 거야.",
-      "hint": "Chances are we can avoid the lunch rush if we leave now",
-      "modelAnswer": "Chances are we can avoid the lunch rush if we leave right now.",
-      "altAnswer": "If we head out now, chances are we'll beat the lunch crowd."
+      "prompt": "내 짐작엔 연휴 전날이라서 고속도로가 엄청 막힐 수도 있겠어.",
+      "hint": "I guess the highway might be super jammed since it's the day before a holiday",
+      "modelAnswer": "I guess the highway might be super jammed since it's the day before a holiday.",
+      "altAnswer": "I guess traffic could be crazy because of the holiday weekend."
     }
   ],
   "freeTalk": {

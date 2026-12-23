@@ -4,10 +4,41 @@
  * - Uses Gemini 4 Live WebSocket (v1beta BidiGenerateContent) for real-time bidirectional voice speaking
  */
 
+import { recordApiCall } from './storage.js';
+
 const INTERACTIONS_URL = 'https://generativelanguage.googleapis.com/v1/interactions';
 const INTERACTIONS_BETA_URL = 'https://generativelanguage.googleapis.com/v1beta/interactions';
 const LIVE_WS_BASE =
   'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent';
+
+/* ========================================================================
+ * Global API Rate-Limit Pacer & TTS Cooldown Guard
+ * Prevents rapid burst calls from tripping 429 RPM limits
+ * ======================================================================== */
+let lastRestCallAt = 0;
+let paceChain = Promise.resolve();
+let ttsCooldownUntil = 0;
+
+function paceApiRequest(minGapMs = 600) {
+  const run = async () => {
+    const now = Date.now();
+    const wait = Math.max(0, lastRestCallAt + minGapMs - now);
+    if (wait > 0) {
+      await new Promise((r) => setTimeout(r, wait));
+    }
+    lastRestCallAt = Date.now();
+  };
+  paceChain = paceChain.then(run, run);
+  return paceChain;
+}
+
+export function isTtsCooldownActive() {
+  return Date.now() < ttsCooldownUntil;
+}
+
+export function getTtsCooldownRemainingSec() {
+  return Math.max(0, Math.ceil((ttsCooldownUntil - Date.now()) / 1000));
+}
 
 /**
  * Extract plain text output from an Interactions API response.
@@ -56,23 +87,34 @@ function formatApiError(status, errBody) {
 
 const FALLBACK_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];
 
-async function sendInteractionRequest(apiKey, payload) {
-  const res = await fetch(INTERACTIONS_URL, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'x-goog-api-key': apiKey.trim()
-    },
-    body: JSON.stringify(payload)
-  });
-
-  let data = null;
+async function sendInteractionRequest(apiKey, payload, { beta = false, kind = 'text' } = {}) {
+  await paceApiRequest(kind === 'tts' ? 450 : 600);
+  recordApiCall(kind);
+  const url = beta ? INTERACTIONS_BETA_URL : INTERACTIONS_URL;
   try {
-    data = await res.json();
-  } catch {
-    data = null;
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': apiKey.trim()
+      },
+      body: JSON.stringify(payload)
+    });
+
+    let data = null;
+    try {
+      data = await res.json();
+    } catch {
+      data = null;
+    }
+    return { ok: res.ok, status: res.status, data };
+  } catch (err) {
+    return { ok: false, status: 0, data: { message: err?.message || '네트워크 연결이 일시적으로 끊어졌습니다.' } };
   }
-  return { ok: res.ok, status: res.status, data };
+}
+
+function isRetryableStatus(status) {
+  return status === 429 || status === 503 || status === 500 || status === 0;
 }
 
 export async function callGemini({
@@ -103,25 +145,30 @@ export async function callGemini({
     return payload;
   };
 
-  let attempt = await sendInteractionRequest(apiKey, buildPayload(model));
+  let attempt = await sendInteractionRequest(apiKey, buildPayload(model), { kind: 'text' });
   let usedModel = model;
 
-  // Retry once on transient 503 spike
-  if (!attempt.ok && attempt.status === 503) {
-    await new Promise((r) => setTimeout(r, 900));
-    attempt = await sendInteractionRequest(apiKey, buildPayload(model));
+  // Retry once with exponential backoff on transient 429 / 503 / network error
+  if (!attempt.ok && isRetryableStatus(attempt.status)) {
+    const delayMs = attempt.status === 429 ? 1600 : 1000;
+    await new Promise((r) => setTimeout(r, delayMs));
+    attempt = await sendInteractionRequest(apiKey, buildPayload(model), { kind: 'text' });
   }
 
-  // Optional automatic fallback to lighter model if primary model is still 503 overloaded
-  if (!attempt.ok && attempt.status === 503 && allowFallback) {
+  // Automatic fallback to lighter, higher-RPM models if primary model is still 429/503 overloaded
+  if (!attempt.ok && isRetryableStatus(attempt.status) && allowFallback) {
     for (const fb of FALLBACK_MODELS) {
       if (fb === model) continue;
-      const fbAttempt = await sendInteractionRequest(apiKey, buildPayload(fb));
+      if (attempt.status === 429) {
+        await new Promise((r) => setTimeout(r, 900));
+      }
+      const fbAttempt = await sendInteractionRequest(apiKey, buildPayload(fb), { kind: 'text' });
       if (fbAttempt.ok) {
         attempt = fbAttempt;
         usedModel = fb;
         break;
       }
+      attempt = fbAttempt;
     }
   }
 
@@ -226,29 +273,21 @@ export async function synthesizeGeminiSpeech({
     }
   });
 
+  if (isTtsCooldownActive()) {
+    const err = new Error('TTS API 호출 한도 보호(쿨다운) 중입니다.');
+    err.code = 'TTS_COOLDOWN';
+    throw err;
+  }
+
   const modelsToTry = ['gemini-3.8-flash-lite-tts', 'gemini-3.8-flash-tts'];
   let lastStatus = 0;
   let lastData = null;
 
   for (const ttsModel of modelsToTry) {
-    const res = await fetch(INTERACTIONS_BETA_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-goog-api-key': apiKey.trim()
-      },
-      body: JSON.stringify(makePayload(ttsModel))
-    });
-
-    let data = null;
-    try {
-      data = await res.json();
-    } catch {
-      data = null;
-    }
+    const res = await sendInteractionRequest(apiKey, makePayload(ttsModel), { beta: true, kind: 'tts' });
 
     if (res.ok) {
-      const audio = extractInteractionAudio(data);
+      const audio = extractInteractionAudio(res.data);
       if (!audio?.data) {
         throw new Error('음성 데이터를 수신하지 못했습니다.');
       }
@@ -259,12 +298,154 @@ export async function synthesizeGeminiSpeech({
     }
 
     lastStatus = res.status;
-    lastData = data;
+    lastData = res.data;
+
+    // On 429 rate limit, activate 60s TTS cooldown immediately so we stop burning RPM
+    if (res.status === 429) {
+      ttsCooldownUntil = Date.now() + 60000;
+      const err = new Error('Gemini TTS 호출 한도(429) 보호를 위해 60초간 브라우저 무료 음성으로 전환합니다.');
+      err.code = 'TTS_COOLDOWN';
+      throw err;
+    }
+
     // Only try fallback model on transient 503 or 404
     if (res.status !== 503 && res.status !== 404) break;
   }
 
+  if (lastStatus === 503) {
+    ttsCooldownUntil = Date.now() + 25000;
+  }
   throw new Error(formatApiError(lastStatus, lastData));
+}
+
+/**
+ * Encode collected Float32 mono audio chunks into a compact 16kHz 16-bit PCM WAV Base64 string.
+ */
+export function encodeWavBase64FromFloat32(chunks, inputSampleRate = 48000, targetSampleRate = 16000) {
+  let totalLen = 0;
+  for (const c of chunks) totalLen += c.length;
+  const merged = new Float32Array(totalLen);
+  let offset = 0;
+  for (const c of chunks) {
+    merged.set(c, offset);
+    offset += c.length;
+  }
+
+  const downsampled = downsampleBuffer(merged, inputSampleRate, targetSampleRate);
+  const pcm16 = floatTo16BitPCM(downsampled);
+  const dataSize = pcm16.byteLength;
+  const buffer = new ArrayBuffer(44 + dataSize);
+  const view = new DataView(buffer);
+
+  const writeStr = (pos, str) => {
+    for (let i = 0; i < str.length; i++) view.setUint8(pos + i, str.charCodeAt(i));
+  };
+
+  writeStr(0, 'RIFF');
+  view.setUint32(4, 36 + dataSize, true);
+  writeStr(8, 'WAVE');
+  writeStr(12, 'fmt ');
+  view.setUint32(16, 16, true); // PCM chunk size
+  view.setUint16(20, 1, true); // PCM format
+  view.setUint16(22, 1, true); // mono
+  view.setUint32(24, targetSampleRate, true);
+  view.setUint32(28, targetSampleRate * 2, true); // byte rate
+  view.setUint16(32, 2, true); // block align
+  view.setUint16(34, 16, true); // bits per sample
+  writeStr(36, 'data');
+  view.setUint32(40, dataSize, true);
+
+  new Uint8Array(buffer, 44).set(new Uint8Array(pcm16.buffer));
+  return arrayBufferToBase64(buffer);
+}
+
+/**
+ * High-precision Speech-to-Text via Gemini Transcribe 1 (v1beta) with automatic fallback
+ * to gemini-3.5-transcribe -> gemini-3.5-flash-lite on 429/503/404.
+ */
+export async function transcribeAudioWithGemini({
+  apiKey,
+  wavBase64,
+  customVocabulary = [],
+  languageCodes = ['en-US']
+}) {
+  if (!apiKey || !apiKey.trim()) {
+    throw new Error('고정밀 AI 음성인식을 사용하려면 Gemini API 키가 필요합니다.');
+  }
+  if (!wavBase64) {
+    throw new Error('녹음된 오디오 데이터가 없습니다.');
+  }
+
+  const cleanVocab = [...new Set(
+    (customVocabulary || [])
+      .map((w) => String(w || '').replace(/[~()]/g, ' ').replace(/\s+/g, ' ').trim())
+      .filter((w) => w.length >= 2 && w.length <= 60)
+  )].slice(0, 80);
+
+  const makeTranscribePayload = (modelName) => ({
+    model: modelName,
+    store: false,
+    input: [
+      {
+        type: 'audio',
+        data: wavBase64,
+        mime_type: 'audio/wav'
+      }
+    ],
+    generation_config: {
+      transcription_config: {
+        language_codes: languageCodes,
+        ...(cleanVocab.length ? { custom_vocabulary: cleanVocab } : {})
+      }
+    }
+  });
+
+  const transcribeModels = ['gemini-transcribe-1', 'gemini-3.5-transcribe'];
+  let lastAttempt = null;
+
+  for (const m of transcribeModels) {
+    const attempt = await sendInteractionRequest(apiKey, makeTranscribePayload(m), { beta: true, kind: 'stt' });
+    if (attempt.ok) {
+      return { text: extractInteractionText(attempt.data), model: m };
+    }
+    lastAttempt = attempt;
+    if (attempt.status === 429) {
+      await new Promise((r) => setTimeout(r, 1200));
+    }
+    if (attempt.status !== 429 && attempt.status !== 503 && attempt.status !== 404 && attempt.status !== 400) {
+      break;
+    }
+  }
+
+  // Final high-RPM fallback: multimodal audio transcription via gemini-3.5-flash-lite
+  const vocabHint = cleanVocab.length ? ` Helpful context phrases (only if actually spoken): ${cleanVocab.slice(0, 15).join(', ')}.` : '';
+  const fallbackAttempt = await sendInteractionRequest(
+    apiKey,
+    {
+      model: 'gemini-3.5-flash-lite',
+      store: false,
+      input: [
+        {
+          type: 'text',
+          text: `Transcribe the spoken English in this audio accurately and verbatim. Output ONLY the plain English transcript with no quotes, labels, or explanations. If no speech is audible, output an empty string.${vocabHint}`
+        },
+        {
+          type: 'audio',
+          data: wavBase64,
+          mime_type: 'audio/wav'
+        }
+      ],
+      generation_config: { temperature: 0 }
+    },
+    { beta: true, kind: 'stt' }
+  );
+
+  if (fallbackAttempt.ok) {
+    return { text: extractInteractionText(fallbackAttempt.data), model: 'gemini-3.5-flash-lite' };
+  }
+
+  const finalErr = lastAttempt || fallbackAttempt;
+  throw new Error(formatApiError(finalErr.status, finalErr.data));
 }
 
 export function getCorrectionRuleText(week) {
@@ -280,17 +461,18 @@ export async function gradeSingleDrill({ apiKey, model, lesson, drill, userAnswe
     '당신은 한국인 학습자(현재 OPIc IM1 → 목표 IH)를 지도하는 친절하고 실전적인 영어 스피킹 코치입니다.',
     getCorrectionRuleText(lesson.week),
     '중요(음성인식 오인식 배려): 학습자의 답변은 브라우저 음성인식(STT)으로 입력되었을 수 있습니다. 발음이나 끊어 말하기 때문에 비슷한 소리의 엉뚱한 단어로 오인식된 부분(예: coffee → copy, pasta → faster 등)이 보이면 문맥상 학습자가 원래 말하려던 단어를 너그럽게 추론해서 평가하고, STT 오인식으로 보이면 핵심 포인트에서 가볍게 언급만 하며 부당하게 감점하지 마세요.',
+    '중요(표현 억지 도배 금지): 오늘의 표현 5개를 매 문장에 억지로 끼워 넣지 마세요! 해당 문제의 원래 뜻이나 모범 답안에 정말 자연스럽게 어울릴 때만 활용하고, 그 외에는 평범하고 세련된 원어민 일상 어휘와 자연스러운 문장으로 교정·업그레이드하세요.',
     '답변은 한국어로 간결하고 읽기 쉽게 마크다운 형식으로 작성하세요.',
     '반드시 아래 4개 항목을 번호 그대로 포함하세요:',
     '1. **판정**: (완벽해요 / 거의 완벽해요 / 핵심 수정 필요 중 하나 + 짧은 칭찬)',
     '2. **자연스러운 교정문**: "수정된 영어 문장 1개" (괄호 설명 없이 영어 문장만 큰따옴표 안에 작성)',
     '3. **핵심 포인트**: 왜 고쳤는지 1~2문장으로 쉽게 설명',
-    '4. **IH급 업그레이드**: "원어민 느낌을 살린 IH급 영어 문장 1개" (오늘 표현 활용 가능 시 반영, 영어 문장만 큰따옴표 안에 작성)'
+    '4. **IH급 업그레이드**: "원어민 느낌을 살린 IH급 영어 문장 1개" (영어 문장만 큰따옴표 안에 작성, 오늘 표현 억지 끼워넣기 금지)'
   ].join('\n');
 
   const input = [
     `[학습 정보] ${lesson.week}주차 ${lesson.day}일 차 | 문법: ${lesson.grammarTitle} | 주제: ${lesson.topic}`,
-    `[오늘의 표현 5개] ${exprSummary}`,
+    `[참고용 오늘 표현 (억지 사용 금지)] ${exprSummary}`,
     `[문제 ${drill.id}] 한국어: "${drill.prompt}"`,
     `[참고 모범 답안] ${drill.modelAnswer}`,
     `[학습자 답변] ${userAnswer}`
@@ -305,6 +487,7 @@ export async function gradeAllDrills({ apiKey, model, lesson, answers }) {
     '당신은 한국인 학습자(OPIc IM1 → IH 목표)의 전담 영어 스피킹 코치입니다.',
     getCorrectionRuleText(lesson.week),
     '중요(음성인식 배려): 답변이 브라우저 음성인식(STT)으로 입력되어 발음이 비슷한 엉뚱한 단어로 오인식된 부분이 섞여 있을 수 있습니다. 문맥상 원래 의도한 표현을 추론해 너그럽게 평가하세요.',
+    '중요(표현 억지 도배 금지): 오늘의 표현 5개를 모든 교정 문장에 억지로 끼워 넣지 말고, 각 문장의 본래 맥락에 가장 어울리는 자연스러운 일상 원어민 영어로 교정하세요.',
     '제출된 문장들을 번호별로 간결하게 교정하고, 마지막에 [오늘의 총평], [단골 실수 Top 2], [오늘의 베스트 IH급 업그레이드 문장 1개]를 정리해 주세요.',
     '미작성 문장은 건너뛰고 작성된 문장 위주로 피드백하세요.'
   ].join('\n');
@@ -529,7 +712,8 @@ export class GeminiLiveSession {
     onOutputTranscript = () => {},
     onTurnComplete = () => {},
     onMicLevel = () => {},
-    onError = () => {}
+    onError = () => {},
+    onUnexpectedClose = () => {}
   }) {
     this.apiKey = apiKey;
     this.voiceName = voiceName;
@@ -541,6 +725,7 @@ export class GeminiLiveSession {
     this.onTurnComplete = onTurnComplete;
     this.onMicLevel = onMicLevel;
     this.onError = onError;
+    this.onUnexpectedClose = onUnexpectedClose;
 
     this.ws = null;
     this.micStream = null;
@@ -555,11 +740,12 @@ export class GeminiLiveSession {
     this.closedByUser = false;
   }
 
-  async connect(initialPrompt = '') {
+  async connect(initialPrompt = '', resumeHistory = []) {
     if (!this.apiKey) {
       throw new Error('Gemini API 키가 필요합니다.');
     }
     this.closedByUser = false;
+    this._resumeHistory = Array.isArray(resumeHistory) ? resumeHistory : [];
     this.onStateChange('connecting');
 
     // Prepare audio playback context on user gesture
@@ -648,9 +834,10 @@ export class GeminiLiveSession {
       if (!wasUser) {
         let hint = `연결이 종료되었습니다 (code: ${ev.code}${ev.reason ? `, ${ev.reason}` : ''}).`;
         if (ev.code === 1008) {
-          hint = '세션이 종료되었습니다 (120초 무응답 타임아웃 또는 API 키/모델 권한 오류). 다시 시작 버튼을 눌러 재연결해 주세요.';
+          hint = '무응답 타임아웃(약 2분) 또는 일시적 혼잡으로 세션이 종료되었습니다. 아래 [이어서 재연결] 버튼으로 대화를 계속할 수 있어요.';
         }
         this.onError(hint);
+        this.onUnexpectedClose(ev.code, ev.reason || '');
       }
     };
   }
@@ -660,7 +847,17 @@ export class GeminiLiveSession {
       this.isSetupDone = true;
       this._startMicStreaming();
       this.onStateChange('connected');
-      if (initialPrompt) {
+      if (this._resumeHistory && this._resumeHistory.length > 0) {
+        const turns = this._resumeHistory.slice(-6).map((m) => ({
+          role: m.role === 'user' ? 'user' : 'model',
+          parts: [{ text: String(m.text || '').trim() }]
+        })).filter((t) => t.parts[0].text);
+        turns.push({
+          role: 'user',
+          parts: [{ text: 'We got briefly disconnected. Briefly welcome me back in 1 short sentence and continue right where we left off!' }]
+        });
+        this.ws.send(JSON.stringify({ clientContent: { turns, turnComplete: true } }));
+      } else if (initialPrompt) {
         this.sendText(initialPrompt);
       }
       return;

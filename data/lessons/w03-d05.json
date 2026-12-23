@@ -117,66 +117,66 @@
     },
     {
       "id": 2,
+      "prompt": "저녁 식사가 전부 친구가 직접 정성껏 준비한 거였어.",
+      "hint": "whole dinner was prepared by my friend from scratch",
+      "modelAnswer": "The whole dinner was prepared by my friend from scratch.",
+      "altAnswer": "All the food for the party was cooked by my friend at home."
+    },
+    {
+      "id": 3,
       "prompt": "그 와인 페스티벌은 강변 공원에서 열렸어.",
       "hint": "wine festival was held at the riverside park",
       "modelAnswer": "That wine festival was held at the riverside park.",
       "altAnswer": "The wine festival was held outdoors at a park by the river."
     },
     {
-      "id": 3,
+      "id": 4,
+      "prompt": "손님들이 도착하자마자 시원한 웰컴 드링크가 제공됐어.",
+      "hint": "cold welcome drinks were served as soon as the guests arrived",
+      "modelAnswer": "Cold welcome drinks were served as soon as the guests arrived.",
+      "altAnswer": "As soon as everyone walked in, refreshing drinks were offered."
+    },
+    {
+      "id": 5,
       "prompt": "식당 안이 따뜻한 조명과 예쁜 꽃들로 꾸며져 있었어.",
       "hint": "restaurant was decorated with warm lights and pretty flowers",
       "modelAnswer": "The restaurant was decorated with warm lights and pretty flowers.",
       "altAnswer": "Inside, the place was beautifully decorated with soft lighting and flowers."
     },
     {
-      "id": 4,
+      "id": 6,
+      "prompt": "그 깜짝 생일 파티는 몇 주 전부터 비밀리에 계획됐어.",
+      "hint": "surprise birthday party was planned in secret weeks in advance",
+      "modelAnswer": "The surprise birthday party was planned in secret weeks in advance.",
+      "altAnswer": "Her surprise party was organized weeks ahead without her knowing."
+    },
+    {
+      "id": 7,
       "prompt": "옛날 얘기하느라 너무 빠져들어서 막차 시간을 놓칠 뻔했어.",
       "hint": "got so caught up in talking about old memories, almost missed the last train",
       "modelAnswer": "We got so caught up in talking about old memories that I almost missed the last train.",
       "altAnswer": "I got caught up in chatting with everyone and nearly missed my last subway."
     },
     {
-      "id": 5,
-      "prompt": "그런데 말이야, 너 최근에 기억에 남는 파티나 모임에 초대받은 적 있어?",
-      "hint": "By the way, have you been invited to any memorable party or gathering lately",
-      "modelAnswer": "By the way, have you been invited to any memorable party or gathering lately?",
-      "altAnswer": "By the way, have you gotten invited to any fun gatherings recently?"
-    },
-    {
-      "id": 6,
-      "prompt": "우리 가족 송년 모임은 매년 할머니 댁에서 열려.",
-      "hint": "family year-end gathering is held at my grandmother's house every year",
-      "modelAnswer": "Our family year-end gathering is held at my grandmother's house every year.",
-      "altAnswer": "Every year, our family gathering is held at my grandma's place."
-    },
-    {
-      "id": 7,
-      "prompt": "친구 집 거실이 센스 있는 포스터랑 식물들로 꾸며져 있더라.",
-      "hint": "living room was decorated with stylish posters and plants",
-      "modelAnswer": "My friend's living room was decorated with stylish posters and plants.",
-      "altAnswer": "The living room was nicely decorated with cool posters and lots of plants."
-    },
-    {
       "id": 8,
-      "prompt": "파티 분위기에 푹 빠져들어서 시간 가는 줄 몰랐어.",
-      "hint": "got caught up in the party vibe, lost track of time",
-      "modelAnswer": "I got completely caught up in the party vibe and lost track of time.",
-      "altAnswer": "We got so caught up in the atmosphere that we lost track of time."
+      "prompt": "식사하는 내내 부드러운 재즈 음악이 배경으로 틀어져 있었어.",
+      "hint": "soft jazz music was played in the background throughout dinner",
+      "modelAnswer": "Soft jazz music was played in the background throughout dinner.",
+      "altAnswer": "Gentle jazz was being played in the living room while we ate."
     },
     {
       "id": 9,
-      "prompt": "그 야외 콘서트는 비가 와서 실내 공연장으로 옮겨져 열렸어.",
-      "hint": "outdoor concert was held indoors instead because of the rain",
-      "modelAnswer": "Because of the rain, the concert was held at an indoor venue instead.",
-      "altAnswer": "The concert had to be held indoors due to the rain."
+      "prompt": "그런데 말이야, 지난번 모임 사진들은 단톡방에 다 공유됐어?",
+      "hint": "By the way, were the photos from our last gathering shared in the group chat",
+      "modelAnswer": "By the way, were the photos from our last gathering shared in the group chat?",
+      "altAnswer": "By the way, have all the pictures from the party been shared yet?"
     },
     {
       "id": 10,
-      "prompt": "그런데 말이야, 집들이에 초대받으면 보통 무슨 선물을 챙겨가?",
-      "hint": "By the way, when you're invited to a housewarming, what gift",
-      "modelAnswer": "By the way, when you're invited to a housewarming party, what gift do you usually bring?",
-      "altAnswer": "By the way, what do you usually pick up when you get invited to a housewarming?"
+      "prompt": "갑자기 비가 와서 바비큐 파티가 실내로 옮겨졌어.",
+      "hint": "barbecue party was moved indoors because of the sudden rain",
+      "modelAnswer": "The barbecue party was moved indoors because of the sudden rain.",
+      "altAnswer": "Because it started raining, our outdoor BBQ was moved inside."
     }
   ],
   "freeTalk": {

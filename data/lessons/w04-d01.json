@@ -110,73 +110,73 @@
   "drills": [
     {
       "id": 1,
-      "prompt": "이왕 여기까지 온 거 시그니처 디저트도 같이 시키는 게 낫겠다.",
-      "hint": "Since we're already here, we might as well order the signature dessert",
-      "modelAnswer": "Since we're already here, we might as well order the signature dessert too.",
-      "altAnswer": "We're here anyway, so we might as well try their signature dessert."
-    },
-    {
-      "id": 2,
-      "prompt": "한 시간 줄 서서 기다릴 바엔 차라리 다른 식당 가는 게 낫겠어.",
-      "hint": "I'd rather go to another restaurant than wait in line for an hour",
-      "modelAnswer": "I'd rather go to another restaurant than wait in line for an hour.",
-      "altAnswer": "I would rather try another place than stand in line for an hour."
-    },
-    {
-      "id": 3,
-      "prompt": "지금 시원한 아이스 라떼 한 잔이면 진짜 딱 좋겠다!",
-      "hint": "I could really go for a cold iced latte right now",
-      "modelAnswer": "I could really go for a cold iced latte right now!",
-      "altAnswer": "I could really go for an iced latte right about now."
-    },
-    {
-      "id": 4,
-      "prompt": "오늘 밤엔 요리하고 싶은 기분이 별로 안 들어서 그냥 배달 시킬까 봐.",
-      "hint": "don't feel like cooking tonight, might just order delivery",
-      "modelAnswer": "I don't really feel like cooking tonight, so I might just order delivery.",
-      "altAnswer": "I don't feel like cooking tonight, so we might as well get takeout."
-    },
-    {
-      "id": 5,
-      "prompt": "내 생각엔 파스타 하나랑 피자 하나 시켜서 나눠 먹는 게 좋을 것 같아.",
-      "hint": "If you ask me, we could order one pasta and one pizza to share",
-      "modelAnswer": "If you ask me, we could order one pasta and one pizza to share.",
-      "altAnswer": "If you ask me, we should share a pasta and a pizza."
-    },
-    {
-      "id": 6,
       "prompt": "저기요, 혹시 창가 쪽 자리로 옮길 수 있을까요?",
       "hint": "Excuse me, could we possibly move to a table by the window",
       "modelAnswer": "Excuse me, could we possibly move to a table by the window?",
       "altAnswer": "Excuse me, would it be possible to sit by the window?"
     },
     {
+      "id": 2,
+      "prompt": "이왕 여기까지 온 거 시그니처 디저트도 같이 시키는 게 낫겠다.",
+      "hint": "Since we're already here, we might as well order the signature dessert",
+      "modelAnswer": "Since we're already here, we might as well order the signature dessert too.",
+      "altAnswer": "We're here anyway, so we might as well try their signature dessert."
+    },
+    {
+      "id": 3,
+      "prompt": "혹시 드레싱은 따로 담아 주실 수 있으신가요?",
+      "hint": "Would you mind putting the dressing on the side",
+      "modelAnswer": "Would you mind putting the dressing on the side, please?",
+      "altAnswer": "Could we get the dressing on the side?"
+    },
+    {
+      "id": 4,
+      "prompt": "한 시간 줄 서서 기다릴 바엔 차라리 다른 식당 가는 게 낫겠어.",
+      "hint": "I'd rather go to another restaurant than wait in line for an hour",
+      "modelAnswer": "I'd rather go to another restaurant than wait in line for an hour.",
+      "altAnswer": "I would rather try another place than stand in line for an hour."
+    },
+    {
+      "id": 5,
+      "prompt": "양이 꽤 많을 수도 있으니까 일단 두 개만 먼저 시켜볼까?",
+      "hint": "portions might be pretty big, we could just order two dishes first",
+      "modelAnswer": "The portions might be pretty big, so we could just order two dishes first.",
+      "altAnswer": "It might be a lot of food, so maybe we could start with just two dishes."
+    },
+    {
+      "id": 6,
+      "prompt": "오늘 밤엔 요리하고 싶은 기분이 별로 안 들어서 그냥 배달 시킬까 봐.",
+      "hint": "don't really feel like cooking tonight, might just order delivery",
+      "modelAnswer": "I don't really feel like cooking tonight, so I might just order delivery.",
+      "altAnswer": "I don't feel like cooking tonight, so I might just get takeout instead."
+    },
+    {
       "id": 7,
-      "prompt": "시끄러운 술집 가느니 차라리 조용한 위스키 바에 가는 게 더 좋겠어.",
-      "hint": "I'd rather go to a quiet whiskey bar than a noisy pub",
-      "modelAnswer": "I'd rather go to a quiet whiskey bar than a noisy pub.",
-      "altAnswer": "I would rather unwind at a quiet whiskey bar than go to a loud pub."
+      "prompt": "저는 아이스 아메리카노 한 잔이랑 따뜻한 크루아상 하나 주시면 좋겠어요.",
+      "hint": "I'd like an iced Americano and a warm croissant, please",
+      "modelAnswer": "I'd like an iced Americano and a warm croissant, please.",
+      "altAnswer": "Could I get an iced Americano and a warm croissant, please?"
     },
     {
       "id": 8,
-      "prompt": "날씨가 이렇게 좋은데 기왕이면 테라스 자리에 앉자!",
-      "hint": "weather is so nice, might as well sit on the terrace",
-      "modelAnswer": "The weather is so nice today—we might as well sit outside on the terrace!",
-      "altAnswer": "Since the weather is great, we might as well grab a terrace seat."
+      "prompt": "지금 시원한 아이스 라떼 한 잔이면 진짜 딱 좋겠다!",
+      "hint": "I could really go for a cold iced latte right now",
+      "modelAnswer": "I could really go for a cold iced latte right now!",
+      "altAnswer": "I could really go for an iced latte right about now."
     },
     {
       "id": 9,
-      "prompt": "오늘 저녁은 매콤한 게 당기는데, 한식 어때?",
-      "hint": "feel like having something spicy tonight, how about Korean food",
-      "modelAnswer": "I feel like having something spicy tonight—how about Korean food?",
-      "altAnswer": "I could really go for something spicy tonight. Would you like Korean food?"
+      "prompt": "저녁 먹고 나서 소화도 시킬 겸 근처 조용한 찻집에 들를 수도 있겠네.",
+      "hint": "After dinner, we could stop by a quiet tea house nearby",
+      "modelAnswer": "After dinner, we could stop by a quiet tea house nearby to unwind.",
+      "altAnswer": "We might stop by a cozy tea place nearby after dinner."
     },
     {
       "id": 10,
-      "prompt": "내 생각엔 여기 커피가 정말 맛있으니까 원두도 한 봉지 사 가는 게 낫겠어.",
-      "hint": "If you ask me, might as well pick up a bag of coffee beans",
-      "modelAnswer": "If you ask me, the coffee here is so good that we might as well pick up a bag of beans.",
-      "altAnswer": "If you ask me, you might as well grab a bag of beans while we're here."
+      "prompt": "내 생각엔 파스타 하나랑 피자 하나 시켜서 나눠 먹는 게 좋을 것 같아.",
+      "hint": "If you ask me, we could order one pasta and one pizza to share",
+      "modelAnswer": "If you ask me, we could order one pasta and one pizza to share.",
+      "altAnswer": "If you ask me, we should share a pasta and a pizza."
     }
   ],
   "freeTalk": {

@@ -1,5 +1,5 @@
-import { getSettings, saveSettings } from './storage.js';
-import { testGeminiConnection, synthesizeGeminiSpeech } from './gemini.js';
+import { getSettings, saveSettings, getApiUsageStats, recordTtsCacheHit } from './storage.js';
+import { testGeminiConnection, synthesizeGeminiSpeech, isTtsCooldownActive } from './gemini.js';
 import { pushCloudSync, pullCloudSync } from './cloud-sync.js';
 import { icon } from './icons.js';
 
@@ -168,6 +168,42 @@ let activeUtterance = null;
 let speakSeqToken = 0;
 let mixToggleIndex = 0;
 const geminiAudioCache = new Map(); // key -> objectURL
+const TTS_DISK_CACHE_NAME = 'esp-tts-cache-v1';
+
+function buildTtsCacheUrl(cacheKey) {
+  return `https://esp-tts.local/${encodeURIComponent(cacheKey)}`;
+}
+
+async function readTtsDiskCache(cacheKey) {
+  if (typeof caches === 'undefined') return null;
+  try {
+    const cache = await caches.open(TTS_DISK_CACHE_NAME);
+    const res = await cache.match(buildTtsCacheUrl(cacheKey));
+    if (!res) return null;
+    const blob = await res.blob();
+    return blob && blob.size > 0 ? blob : null;
+  } catch {
+    return null;
+  }
+}
+
+async function writeTtsDiskCache(cacheKey, blob) {
+  if (typeof caches === 'undefined' || !blob) return;
+  try {
+    const cache = await caches.open(TTS_DISK_CACHE_NAME);
+    await cache.put(
+      buildTtsCacheUrl(cacheKey),
+      new Response(blob, { headers: { 'Content-Type': blob.type || 'audio/wav' } })
+    );
+    // Prune oldest entries if cache grows beyond 240 clips
+    const keys = await cache.keys();
+    if (keys.length > 240) {
+      for (let i = 0; i < keys.length - 200; i++) {
+        await cache.delete(keys[i]);
+      }
+    }
+  } catch {}
+}
 
 function loadVoices() {
   if (!('speechSynthesis' in window)) return;
@@ -301,10 +337,11 @@ export async function speakText(text, { speed = 1.0, btnEl = null, onEnd = null,
     return;
   }
 
-  // Gemini AI TTS with in-memory WAV cache & graceful browser fallback
+  // Gemini AI TTS with persistent CacheStorage + in-memory WAV cache + 429 cooldown guard
   const voice = settings.geminiTtsVoice || settings.liveVoice || 'Aoede';
   const cacheKey = `${text}::${voice}::${effectiveAccent}`;
 
+  // If TTS is in 429 cooldown and clip isn't cached in memory, check disk cache first; if miss, use browser TTS immediately
   if (btnEl) {
     activePlayButton = btnEl;
     btnEl.classList.add('is-playing');
@@ -312,18 +349,39 @@ export async function speakText(text, { speed = 1.0, btnEl = null, onEnd = null,
 
   try {
     let audioUrl = geminiAudioCache.get(cacheKey);
-    if (!audioUrl) {
-      if (btnEl) btnEl.classList.add('opacity-70');
-      const wavBlob = await synthesizeGeminiSpeech({
-        apiKey: settings.apiKey,
-        text,
-        voice,
-        accent: effectiveAccent
-      });
-      if (myToken !== speakSeqToken) return; // User cancelled or clicked another button
-      audioUrl = URL.createObjectURL(wavBlob);
-      geminiAudioCache.set(cacheKey, audioUrl);
-      if (btnEl) btnEl.classList.remove('opacity-70');
+    if (audioUrl) {
+      recordTtsCacheHit();
+    } else {
+      const diskBlob = await readTtsDiskCache(cacheKey);
+      if (myToken !== speakSeqToken) return;
+      if (diskBlob) {
+        audioUrl = URL.createObjectURL(diskBlob);
+        geminiAudioCache.set(cacheKey, audioUrl);
+        recordTtsCacheHit();
+      } else if (isTtsCooldownActive()) {
+        speakWithBrowser(text, {
+          speed,
+          accent: effectiveAccent,
+          preferredVoiceName: settings.ttsAccent === 'mix' ? '' : settings.ttsVoiceName,
+          btnEl,
+          onEnd,
+          token: myToken
+        });
+        return;
+      } else {
+        if (btnEl) btnEl.classList.add('opacity-70');
+        const wavBlob = await synthesizeGeminiSpeech({
+          apiKey: settings.apiKey,
+          text,
+          voice,
+          accent: effectiveAccent
+        });
+        if (myToken !== speakSeqToken) return; // User cancelled or clicked another button
+        audioUrl = URL.createObjectURL(wavBlob);
+        geminiAudioCache.set(cacheKey, audioUrl);
+        writeTtsDiskCache(cacheKey, wavBlob);
+        if (btnEl) btnEl.classList.remove('opacity-70');
+      }
     }
 
     const audio = new Audio(audioUrl);
@@ -354,7 +412,11 @@ export async function speakText(text, { speed = 1.0, btnEl = null, onEnd = null,
   } catch (err) {
     if (myToken !== speakSeqToken) return;
     console.warn('Gemini TTS failed, falling back to browser TTS:', err);
-    showToast('Gemini 음성 일시 지연으로 브라우저 음성으로 재생합니다.');
+    if (err?.code === 'TTS_COOLDOWN') {
+      showToast('⚡ API 호출 한도 보호: 60초간 브라우저 무료 음성으로 자동 전환합니다.');
+    } else {
+      showToast('Gemini 음성 일시 지연으로 브라우저 음성으로 재생합니다.');
+    }
     speakWithBrowser(text, {
       speed,
       accent: effectiveAccent,
@@ -447,6 +509,31 @@ export function mountSettingsModal(onSaved = () => {}) {
               <option value="Fenrir">Fenrir (활기찬 톤)</option>
             </select>
           </div>
+        </div>
+
+        <!-- Speech Recognition (STT) & API Quota Saver -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h3 class="text-xs font-extrabold text-slate-800">🎤 내 말하기 음성인식(STT) &amp; API 절약</h3>
+              <p class="text-[11px] text-slate-500">고정밀 AI 인식은 한국인 억양 영어 인식률이 높으며, 예문 TTS는 브라우저 디스크에 자동 캐시되어 재재생 시 API를 쓰지 않습니다.</p>
+            </div>
+            <button id="apply-quota-saver-btn" type="button"
+              class="shrink-0 px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[11px] font-bold transition">
+              ⚡ API 절약 세팅
+            </button>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1" for="setting-stt-engine">Step 3 · 모놀로그 음성인식 엔진</label>
+            <select id="setting-stt-engine"
+              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold bg-white">
+              <option value="browser">브라우저 즉시 인식 (무료 · API 0회 · 가장 빠름)</option>
+              <option value="gemini">고정밀 AI 음성인식 (gemini-transcribe-1 · 한국인 억양 강함)</option>
+            </select>
+          </div>
+
+          <p id="api-usage-summary" class="text-[11px] font-medium text-slate-500"></p>
         </div>
 
         <!-- Example TTS Voice Settings -->
@@ -574,6 +661,7 @@ export function mountSettingsModal(onSaved = () => {}) {
   const keyInput = modal.querySelector('#setting-api-key');
   const modelSelect = modal.querySelector('#setting-model');
   const voiceSelect = modal.querySelector('#setting-live-voice');
+  const sttEngineSelect = modal.querySelector('#setting-stt-engine');
   const ttsEngineSelect = modal.querySelector('#setting-tts-engine');
   const ttsAccentSelect = modal.querySelector('#setting-tts-accent');
   const geminiTtsVoiceSelect = modal.querySelector('#setting-gemini-tts-voice');
@@ -623,6 +711,12 @@ export function mountSettingsModal(onSaved = () => {}) {
       btn.disabled = false;
       btn.textContent = '⬇️ 불러오기';
     }
+  });
+
+  modal.querySelector('#apply-quota-saver-btn').addEventListener('click', () => {
+    modelSelect.value = 'gemini-3.5-flash-lite';
+    ttsEngineSelect.value = 'browser';
+    showToast('⚡ 절약 추천(flash-lite + 브라우저 무료 TTS)을 적용했습니다. [저장하기]를 눌러주세요!');
   });
 
   modal.querySelector('#preview-tts-btn').addEventListener('click', (e) => {
@@ -688,6 +782,7 @@ export function mountSettingsModal(onSaved = () => {}) {
       apiKey: keyInput.value.trim(),
       model: modelSelect.value,
       liveVoice: voiceSelect.value,
+      sttEngine: sttEngineSelect.value,
       ttsEngine: ttsEngineSelect.value,
       ttsAccent: ttsAccentSelect.value,
       geminiTtsVoice: geminiTtsVoiceSelect.value,
@@ -710,7 +805,14 @@ export function openSettingsModal() {
   modal.querySelector('#setting-api-key').value = s.apiKey || '';
   modal.querySelector('#setting-model').value = s.model || 'gemini-4-hydrogen';
   modal.querySelector('#setting-live-voice').value = s.liveVoice || 'Puck';
+  modal.querySelector('#setting-stt-engine').value = s.sttEngine || 'browser';
   modal.querySelector('#setting-tts-engine').value = s.ttsEngine || 'auto';
+  const usage = getApiUsageStats();
+  const totalCalls = usage.textCalls + usage.ttsCalls + usage.sttCalls;
+  const usageEl = modal.querySelector('#api-usage-summary');
+  if (usageEl) {
+    usageEl.textContent = `오늘 API 호출: 총 ${totalCalls}회 (교정/채팅 ${usage.textCalls} · TTS ${usage.ttsCalls} · AI STT ${usage.sttCalls}) | 디스크 캐시로 절약한 TTS: ${usage.ttsCacheHits}회`;
+  }
   modal.querySelector('#setting-tts-accent').value = s.ttsAccent || 'en-US';
   modal.querySelector('#setting-gemini-tts-voice').value = s.geminiTtsVoice || 'Aoede';
   modal.querySelector('#setting-browser-voice').value = s.ttsVoiceName || '';

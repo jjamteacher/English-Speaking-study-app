@@ -110,73 +110,73 @@
   "drills": [
     {
       "id": 1,
-      "prompt": "나 방금 저녁 설거지를 마무리했어.",
-      "hint": "I've just wrapped up doing the dishes",
-      "modelAnswer": "I've just wrapped up doing the dishes.",
-      "altAnswer": "I've just finished wrapping up the kitchen dishes."
-    },
-    {
-      "id": 2,
-      "prompt": "거실은 이미 깔끔하게 치워놨어.",
-      "hint": "I've already tidied up the living room",
-      "modelAnswer": "I've already tidied up the living room.",
-      "altAnswer": "I already tidied up the living room."
-    },
-    {
-      "id": 3,
-      "prompt": "사실대로 말하자면, 나 아직 빨래를 못 했어.",
-      "hint": "To tell you the truth, haven't gotten around to doing the laundry yet",
-      "modelAnswer": "To tell you the truth, I haven't gotten around to doing the laundry yet.",
-      "altAnswer": "To tell you the truth, I haven't done the laundry yet."
-    },
-    {
-      "id": 4,
-      "prompt": "나 옷장 정리를 몇 주째 계속 미뤄왔어.",
-      "hint": "I've put off organizing my closet for weeks",
-      "modelAnswer": "I've put off organizing my closet for weeks.",
-      "altAnswer": "I've been putting off cleaning out my closet for weeks."
-    },
-    {
-      "id": 5,
       "prompt": "너 오늘 저녁 이미 먹었어?",
       "hint": "Have you already had dinner tonight / eaten yet",
       "modelAnswer": "Have you already had dinner tonight?",
       "altAnswer": "Have you eaten dinner yet?"
     },
     {
-      "id": 6,
+      "id": 2,
+      "prompt": "나 방금 저녁 설거지를 마무리했어.",
+      "hint": "I've just wrapped up doing the dishes",
+      "modelAnswer": "I've just wrapped up doing the dishes.",
+      "altAnswer": "I've just wrapped up washing the dinner dishes."
+    },
+    {
+      "id": 3,
       "prompt": "나 방금 장 본 것들 냉장고에 다 정리해 넣었어.",
-      "hint": "I've just put away the groceries",
+      "hint": "I've just put away all the groceries in the fridge",
       "modelAnswer": "I've just put away all the groceries in the fridge.",
-      "altAnswer": "I've just wrapped up putting the groceries away."
+      "altAnswer": "I've just finished putting the groceries away in the fridge."
+    },
+    {
+      "id": 4,
+      "prompt": "거실은 이미 깔끔하게 치워놨어.",
+      "hint": "I've already tidied up the living room",
+      "modelAnswer": "I've already tidied up the living room.",
+      "altAnswer": "I've already tidied up the whole living room."
+    },
+    {
+      "id": 5,
+      "prompt": "나 아직 분리수거를 안 내다 버렸어.",
+      "hint": "I haven't taken out the recycling yet",
+      "modelAnswer": "I haven't taken out the recycling yet.",
+      "altAnswer": "I haven't taken the trash and recycling out yet."
+    },
+    {
+      "id": 6,
+      "prompt": "나 아직 시간이 안 나서 빨래를 못 했어.",
+      "hint": "I haven't gotten around to doing the laundry yet",
+      "modelAnswer": "I haven't gotten around to doing the laundry yet.",
+      "altAnswer": "I haven't gotten around to washing my clothes yet."
     },
     {
       "id": 7,
-      "prompt": "주말 내내 미뤘던 화장실 청소를 드디어 끝냈어.",
-      "hint": "finally wrapped up cleaning the bathroom that I've put off",
-      "modelAnswer": "I've finally wrapped up cleaning the bathroom that I put off all weekend.",
-      "altAnswer": "I finally got around to cleaning the bathroom after putting it off all weekend."
+      "prompt": "손님 오기 전에 바닥 청소기는 이미 다 돌려놨어.",
+      "hint": "I've already vacuumed the floor before our guests arrive",
+      "modelAnswer": "I've already vacuumed the floor before our guests arrive.",
+      "altAnswer": "I've already finished vacuuming the place for our guests."
     },
     {
       "id": 8,
-      "prompt": "사실대로 말하면, 아직 분리수거 버리러 안 나갔어.",
-      "hint": "To tell you the truth, haven't taken out the recycling yet",
-      "modelAnswer": "To tell you the truth, I haven't taken out the recycling yet.",
-      "altAnswer": "To tell you the truth, I haven't gotten around to taking out the trash yet."
+      "prompt": "나 옷장 정리를 몇 주째 계속 미뤄왔어.",
+      "hint": "I've put off organizing my closet for weeks",
+      "modelAnswer": "I've put off organizing my closet for weeks.",
+      "altAnswer": "I've been putting off cleaning out my closet for weeks."
     },
     {
       "id": 9,
-      "prompt": "손님 오기 전에 집안을 이미 싹 정돈해 뒀어.",
-      "hint": "I've already tidied up the house before the guests arrive",
-      "modelAnswer": "I've already tidied up the whole house before our guests arrive.",
-      "altAnswer": "I've already got the place all tidied up for our guests."
+      "prompt": "나 방금 샤워하고 나와서 이제 편하게 쉴 수 있어.",
+      "hint": "I've just taken a shower, can finally relax now",
+      "modelAnswer": "I've just taken a shower, so I can finally relax now.",
+      "altAnswer": "I've just finished showering, and now I can unwind."
     },
     {
       "id": 10,
-      "prompt": "오늘 할 일은 다 마무리해서 이제 편하게 쉴 수 있어.",
-      "hint": "I've wrapped up everything for today, can relax now",
-      "modelAnswer": "I've wrapped up everything I needed to do today, so I can relax now.",
-      "altAnswer": "I've already wrapped up my chores for the day, so now I can unwind."
+      "prompt": "사실대로 말하자면, 나 아직 캐리어 짐도 안 풀었어.",
+      "hint": "To tell you the truth, I haven't unpacked my suitcase yet",
+      "modelAnswer": "To tell you the truth, I haven't unpacked my suitcase yet.",
+      "altAnswer": "To tell you the truth, I haven't even opened my luggage yet."
     }
   ],
   "freeTalk": {

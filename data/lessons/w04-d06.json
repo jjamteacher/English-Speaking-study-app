@@ -110,73 +110,73 @@
   "drills": [
     {
       "id": 1,
+      "prompt": "기회만 되면 스코틀랜드 위스키 증류소 투어는 꼭 가보고 싶어!",
+      "hint": "I would love to go on a whiskey distillery tour in Scotland",
+      "modelAnswer": "I would love to go on a whiskey distillery tour in Scotland if I get the chance!",
+      "altAnswer": "I'd love to try a whiskey distillery tour in Scotland someday!"
+    },
+    {
+      "id": 2,
       "prompt": "공포 영화는 내 취향이 별로 아니야.",
-      "hint": "Horror movies are not really my cup of tea",
+      "hint": "Horror movies aren't really my cup of tea",
       "modelAnswer": "Horror movies aren't really my cup of tea.",
       "altAnswer": "To be honest, horror movies are not my cup of tea."
     },
     {
-      "id": 2,
-      "prompt": "이번 토요일에 브런치 먹으러 갈래? — 너무 좋지, 언제든 콜이야!",
-      "hint": "Would you be up for brunch, I'd love to, always up for",
-      "modelAnswer": "I'd love to! I'm always up for a good brunch on Saturday.",
-      "altAnswer": "Sure, I'd love to! I'm definitely up for brunch this Saturday."
-    },
-    {
       "id": 3,
-      "prompt": "오해하지 마, 캠핑도 멋지긴 한데 나는 편한 호텔이 더 좋아.",
-      "hint": "Don't get me wrong, camping is cool, would rather stay at a comfy hotel",
-      "modelAnswer": "Don't get me wrong, camping is cool, but I'd rather stay at a comfortable hotel.",
-      "altAnswer": "Don't get me wrong, camping sounds fun, yet it's not really my cup of tea."
+      "prompt": "정말 같이 가고 싶은데, 이번 금요일엔 시간이 안 될 것 같아.",
+      "hint": "I'd love to join you, but I might not be free this Friday",
+      "modelAnswer": "I'd love to join you, but I might not be free this Friday.",
+      "altAnswer": "I would love to come along, though I might not be available this Friday."
     },
     {
       "id": 4,
-      "prompt": "오늘 밤엔 술자리는 패스하고 그냥 집에서 편하게 쉴까 봐.",
-      "hint": "think I'll pass on drinks tonight and just take it easy at home",
-      "modelAnswer": "I think I'll pass on drinks tonight and just take it easy at home.",
-      "altAnswer": "I'd love to join, but I might pass tonight and take it easy at home."
-    },
-    {
-      "id": 5,
       "prompt": "너 주말에 가볍게 산책하거나 커피 마실 마음 있어?",
-      "hint": "Would you be up for a walk or grabbing coffee this weekend",
+      "hint": "Would you be up for going for a walk or grabbing coffee this weekend",
       "modelAnswer": "Would you be up for going for a walk or grabbing coffee this weekend?",
       "altAnswer": "Are you up for a quick walk and some coffee this weekend?"
     },
     {
+      "id": 5,
+      "prompt": "등산도 좋긴 한데, 나한테는 새벽 5시 출발이 조금 무리일 수도 있겠어.",
+      "hint": "Hiking sounds fun, but leaving at 5 a.m. might not be right for me",
+      "modelAnswer": "Hiking sounds fun, but leaving at 5 a.m. might not be right for me.",
+      "altAnswer": "I like hiking, though waking up at 5 a.m. might be a bit too much for me."
+    },
+    {
       "id": 6,
       "prompt": "배가 너무 불러서 디저트는 이번엔 정중히 사양할게.",
-      "hint": "too full, think I'll pass on dessert this time",
+      "hint": "I'm completely full, so I think I'll pass on dessert this time",
       "modelAnswer": "I'm completely full, so I think I'll pass on dessert this time.",
       "altAnswer": "It looks amazing, but I'll pass on dessert tonight because I'm stuffed."
     },
     {
       "id": 7,
+      "prompt": "초대해 줘서 고마워! 토요일 저녁에 꼭 가고 싶어.",
+      "hint": "Thanks for inviting me, I'd love to come over on Saturday night",
+      "modelAnswer": "Thanks for inviting me! I'd love to come over on Saturday night.",
+      "altAnswer": "I would love to join you on Saturday evening—thanks for asking!"
+    },
+    {
+      "id": 8,
       "prompt": "이번 주에 너무 바빴어서 일요일엔 아무것도 안 하고 푹 쉴래.",
-      "hint": "so busy this week, just want to take it easy on Sunday",
+      "hint": "so busy this week, I just want to take it easy on Sunday",
       "modelAnswer": "I've been so busy this week that I just want to take it easy on Sunday.",
       "altAnswer": "After such a busy week, I might just take it easy all Sunday."
     },
     {
-      "id": 8,
-      "prompt": "오해하지 마, 달달한 커피도 가끔은 괜찮은데 매일 마시기엔 내 취향이 아니야.",
-      "hint": "Don't get me wrong, sweet coffee is fine sometimes, not my cup of tea every day",
-      "modelAnswer": "Don't get me wrong, sweet coffee is nice occasionally, but it's not my cup of tea every day.",
-      "altAnswer": "Don't get me wrong, I don't hate sweet lattes, they're just not my cup of tea."
-    },
-    {
       "id": 9,
-      "prompt": "기회만 되면 스코틀랜드 위스키 증류소 투어는 꼭 가보고 싶어!",
-      "hint": "would love to go on a whiskey distillery tour in Scotland",
-      "modelAnswer": "I would love to go on a whiskey distillery tour in Scotland if I get the chance!",
-      "altAnswer": "I'd definitely be up for a whiskey distillery tour in Scotland someday!"
+      "prompt": "영화 보러 가고 싶긴 한데, 오늘 좀 피곤해서 그냥 일찍 잘까 봐.",
+      "hint": "I'd love to catch a movie, but I'm a bit tired and might just turn in early",
+      "modelAnswer": "I'd love to catch a movie, but I'm a bit tired and might just turn in early tonight.",
+      "altAnswer": "I would love to go, though I might just stay home and sleep early tonight."
     },
     {
       "id": 10,
-      "prompt": "너무 시끄러운 클럽 같은 곳은 내 취향이 아니라서 보통 패스해.",
-      "hint": "loud clubs aren't my cup of tea, usually pass on them",
-      "modelAnswer": "Super loud clubs aren't really my cup of tea, so I usually pass on them.",
-      "altAnswer": "I usually pass on noisy clubs because they're just not my cup of tea."
+      "prompt": "오해하지 마, 캠핑도 멋지긴 한데 나는 편한 호텔이 더 좋아.",
+      "hint": "Don't get me wrong, camping is cool, but I'd rather stay at a comfortable hotel",
+      "modelAnswer": "Don't get me wrong, camping is cool, but I'd rather stay at a comfortable hotel.",
+      "altAnswer": "Don't get me wrong, camping sounds fun, yet I still prefer a cozy hotel."
     }
   ],
   "freeTalk": {

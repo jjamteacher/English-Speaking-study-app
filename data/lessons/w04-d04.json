@@ -110,73 +110,73 @@
   "drills": [
     {
       "id": 1,
-      "prompt": "교토에 가면 작은 골목에 숨어 있는 찻집을 꼭 한번 가봐야 해.",
-      "hint": "should definitely check out the tea houses tucked away in small alleys",
-      "modelAnswer": "When you go to Kyoto, you should definitely check out the tea houses tucked away in small alleys.",
-      "altAnswer": "If you visit Kyoto, you ought to check out the hidden tea shops."
-    },
-    {
-      "id": 2,
       "prompt": "미리 예약하는 게 좋을걸, 안 그러면 자리 다 찰 거야!",
-      "hint": "You'd better book in advance, or it'll be booked up",
+      "hint": "You'd better book in advance, or it'll be completely booked up",
       "modelAnswer": "You'd better book in advance, or it'll be completely booked up!",
       "altAnswer": "You had better make a reservation early, or all the seats will be gone."
     },
     {
+      "id": 2,
+      "prompt": "교토에 가면 작은 골목에 숨어 있는 찻집을 꼭 한번 가봐야 해.",
+      "hint": "When you go to Kyoto, you should definitely check out the tea houses in small alleys",
+      "modelAnswer": "When you go to Kyoto, you should definitely check out the tea houses tucked away in small alleys.",
+      "altAnswer": "If you visit Kyoto, you ought to check out the hidden tea shops."
+    },
+    {
       "id": 3,
-      "prompt": "주말 오후에는 너무 붐비니까 그 쇼핑몰은 피하는 게 좋아.",
-      "hint": "should steer clear of that mall on weekend afternoons",
-      "modelAnswer": "You should steer clear of that mall on weekend afternoons because it gets way too crowded.",
-      "altAnswer": "You'd better steer clear of that shopping mall on weekends."
-    },
-    {
-      "id": 4,
-      "prompt": "한 가지 염두에 둬야 할 건, 그 동네는 주차가 정말 어렵다는 거야.",
-      "hint": "One thing you should keep in mind is that parking is tough",
-      "modelAnswer": "One thing you should keep in mind is that parking is really tough in that neighborhood.",
-      "altAnswer": "You should keep in mind that it's super hard to park around there."
-    },
-    {
-      "id": 5,
-      "prompt": "식당 후보가 너무 많으니까 세 군데로 먼저 추려내는 게 좋겠어.",
-      "hint": "too many restaurant options, should narrow them down to three",
-      "modelAnswer": "We have too many restaurant options, so we should narrow them down to three.",
-      "altAnswer": "Let's narrow down our list of restaurants to just three places."
-    },
-    {
-      "id": 6,
-      "prompt": "개인적으로는 비싼 면세점보다 동네 편집숍을 구경해 보는 걸 추천해.",
-      "hint": "Personally, I'd recommend checking out local boutiques over duty-free shops",
-      "modelAnswer": "Personally, I'd recommend checking out local boutiques rather than pricey duty-free shops.",
-      "altAnswer": "Personally, you should check out small local shops instead of big malls."
-    },
-    {
-      "id": 7,
       "prompt": "편한 운동화 신는 게 좋을걸, 안 그러면 하루 종일 걸어서 발 아플 거야.",
       "hint": "You'd better wear comfortable sneakers, or your feet will hurt",
       "modelAnswer": "You'd better wear comfortable sneakers, or your feet will hurt from walking all day.",
       "altAnswer": "You had better put on comfy shoes, or you'll get tired walking all day."
     },
     {
+      "id": 4,
+      "prompt": "주말 오후에는 너무 붐비니까 그 쇼핑몰은 피하는 게 좋아.",
+      "hint": "You should steer clear of that mall on weekend afternoons",
+      "modelAnswer": "You should steer clear of that mall on weekend afternoons because it gets way too crowded.",
+      "altAnswer": "You'd better steer clear of that shopping mall on weekends."
+    },
+    {
+      "id": 5,
+      "prompt": "온라인으로 사기 전에 오프라인 매장에서 사이즈를 먼저 입어보는 게 좋아.",
+      "hint": "You should try on the size at a store before buying it online",
+      "modelAnswer": "You should try on the size at a store before buying it online.",
+      "altAnswer": "You ought to try it on in person first before ordering online."
+    },
+    {
+      "id": 6,
+      "prompt": "한 가지 염두에 둬야 할 건, 그 동네는 주차가 정말 어렵다는 거야.",
+      "hint": "One thing you should keep in mind is that parking is really tough",
+      "modelAnswer": "One thing you should keep in mind is that parking is really tough in that neighborhood.",
+      "altAnswer": "You should keep in mind that it's super hard to park around there."
+    },
+    {
+      "id": 7,
+      "prompt": "부산에 가면 해 질 무렵에 광안리 해변을 꼭 걸어봐야 해.",
+      "hint": "If you go to Busan, you ought to take a walk along Gwangalli Beach at sunset",
+      "modelAnswer": "If you go to Busan, you ought to take a walk along Gwangalli Beach at sunset.",
+      "altAnswer": "When you visit Busan, you should definitely walk by Gwangalli Beach at sunset."
+    },
+    {
       "id": 8,
-      "prompt": "관광지 한복판에 있는 바가지 식당들은 피하는 게 좋아.",
-      "hint": "should steer clear of overpriced restaurants right in the tourist zone",
-      "modelAnswer": "You should steer clear of overpriced tourist traps right in the center.",
-      "altAnswer": "You ought to steer clear of restaurants in the middle of the tourist area."
+      "prompt": "식당 후보가 너무 많으니까 세 군데로 먼저 추려내는 게 좋겠어.",
+      "hint": "too many restaurant options, so we should narrow down the list to three",
+      "modelAnswer": "We have too many restaurant options, so we should narrow down the list to three.",
+      "altAnswer": "Let's narrow down our list of restaurants to just three places."
     },
     {
       "id": 9,
-      "prompt": "위스키 입문자라면 부드러운 것부터 두세 개로 후보를 좁혀보는 게 좋아.",
-      "hint": "narrow down your options to two or three smooth whiskeys",
-      "modelAnswer": "If you're new to whiskey, you should narrow down your choices to two or three smooth ones.",
-      "altAnswer": "You should narrow it down to a couple of smooth bottles first."
+      "prompt": "비행기 타기 전에 보조배터리 챙기는 게 좋을걸, 안 그러면 길 찾다가 배터리 다 닳아.",
+      "hint": "You'd better pack a portable charger, or your phone will die",
+      "modelAnswer": "You'd better pack a portable charger, or your phone will die while you're looking up directions.",
+      "altAnswer": "You had better bring a power bank, or you'll run out of battery during the trip."
     },
     {
       "id": 10,
-      "prompt": "개인적으로는 여행 갈 때 현금을 조금 챙겨가는 걸 염두에 둬야 한다고 생각해.",
-      "hint": "Personally, should keep in mind to bring a little cash when traveling",
-      "modelAnswer": "Personally, I think you should keep in mind to carry a little cash when traveling.",
-      "altAnswer": "Personally, you'd better keep some cash on hand while traveling."
+      "prompt": "개인적으로는 큰 백화점보다 아기자기한 동네 가게에서 쇼핑하는 걸 추천해.",
+      "hint": "Personally, I'd recommend shopping at cozy local stores instead of big department stores",
+      "modelAnswer": "Personally, I'd recommend shopping at cozy local stores instead of big department stores.",
+      "altAnswer": "Personally, you should visit small neighborhood shops rather than huge malls."
     }
   ],
   "freeTalk": {

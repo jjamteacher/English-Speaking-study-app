@@ -124,10 +124,10 @@
     },
     {
       "id": 3,
-      "prompt": "요즘에는 아침 루틴을 3주째 꾸준히 지키고 있어.",
-      "hint": "These days, I've stuck to my morning routine for three weeks",
-      "modelAnswer": "These days, I've stuck to my morning routine for three weeks.",
-      "altAnswer": "I've kept sticking to my morning routine for three weeks now."
+      "prompt": "우리 둘은 2018년부터 친한 친구로 지내왔어.",
+      "hint": "We've been close friends since 2018",
+      "modelAnswer": "We've been close friends since 2018.",
+      "altAnswer": "The two of us have known each other closely since 2018."
     },
     {
       "id": 4,
@@ -138,45 +138,45 @@
     },
     {
       "id": 5,
+      "prompt": "나 두 달 동안 매일 밤 11시 전에 자려고 노력해 왔어.",
+      "hint": "I've tried to go to bed before eleven for two months",
+      "modelAnswer": "I've tried to go to bed before eleven for two months.",
+      "altAnswer": "I've been trying to sleep before eleven every night for two months."
+    },
+    {
+      "id": 6,
       "prompt": "나는 작년 여름부터 매일 저녁 산책하는 걸 계속 이어오고 있어.",
       "hint": "I've kept going for a walk every evening since last summer",
       "modelAnswer": "I've kept going for a walk every evening since last summer.",
       "altAnswer": "Since last summer, I've kept taking an evening walk every day."
     },
     {
-      "id": 6,
-      "prompt": "요즘 들어 커피를 하루 한 잔으로 줄였어.",
-      "hint": "lately, cut back on coffee to one cup a day",
-      "modelAnswer": "I've cut back on coffee to one cup a day lately.",
-      "altAnswer": "Lately, I've cut back to just one cup of coffee a day."
-    },
-    {
       "id": 7,
-      "prompt": "우리 둘은 2018년부터 친한 친구로 지내왔어.",
-      "hint": "We've been close friends since 2018",
-      "modelAnswer": "We've been close friends since 2018.",
-      "altAnswer": "The two of us have known each other closely since 2018."
+      "prompt": "월요일부터 날씨가 너무 추워서 집에만 있었어.",
+      "hint": "been so cold since Monday, stayed home",
+      "modelAnswer": "It's been so cold since Monday, so I've just stayed home.",
+      "altAnswer": "Since Monday, the weather has been freezing, so I've stayed inside."
     },
     {
       "id": 8,
-      "prompt": "나 최근에 잠을 잘 못 자서 좀 피곤했어.",
-      "hint": "haven't slept well lately, a bit tired",
-      "modelAnswer": "I haven't slept well lately, so I've been a bit tired.",
-      "altAnswer": "I've been pretty tired lately because I haven't gotten enough sleep."
+      "prompt": "나는 3주째 아침 루틴을 꾸준히 지키고 있어.",
+      "hint": "I've stuck to my morning routine for three weeks",
+      "modelAnswer": "I've stuck to my morning routine for three weeks.",
+      "altAnswer": "I've managed to stick to my morning routine for three weeks now."
     },
     {
       "id": 9,
-      "prompt": "건강 때문에 설탕을 몇 달째 줄이고 있어.",
-      "hint": "I've cut back on sugar for a few months for my health",
-      "modelAnswer": "I've cut back on sugar for a few months for my health.",
-      "altAnswer": "For my health, I've cut back on sugary drinks for a few months."
+      "prompt": "나 일주일 넘게 잠을 푹 못 자서 좀 피곤했어.",
+      "hint": "haven't slept well for over a week, a bit tired",
+      "modelAnswer": "I haven't slept well for over a week, so I've been a bit tired.",
+      "altAnswer": "I've been pretty tired because I haven't gotten good sleep for more than a week."
     },
     {
       "id": 10,
-      "prompt": "요즘에는 일찍 일어나는 습관을 지키려고 계속 노력하고 있어.",
-      "hint": "These days, keep trying to stick to waking up early",
-      "modelAnswer": "These days, I've kept trying to stick to waking up early.",
-      "altAnswer": "These days, I've tried to stick to my habit of getting up early."
+      "prompt": "요즘에는 저녁에 폰을 덜 보려고 노력해 왔어.",
+      "hint": "These days, I've tried to spend less time on my phone at night",
+      "modelAnswer": "These days, I've tried to spend less time on my phone at night.",
+      "altAnswer": "These days, I've been trying to use my phone less in the evening."
     }
   ],
   "freeTalk": {

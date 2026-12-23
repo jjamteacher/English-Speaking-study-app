@@ -110,73 +110,73 @@
   "drills": [
     {
       "id": 1,
+      "prompt": "전에 여러 운동을 시도해 봤는데, 수영을 제일 오래 해왔어.",
+      "hint": "I've tried many different workouts before, done swimming the longest",
+      "modelAnswer": "I've tried many different workouts before, but I've done swimming the longest.",
+      "altAnswer": "I've tried several exercises, yet I've been swimming for the longest time."
+    },
+    {
+      "id": 2,
       "prompt": "매일 조금씩 연습한 게 진짜 효과가 나타나기 시작했어.",
       "hint": "Practicing a little every day has really started to pay off",
       "modelAnswer": "Practicing a little every day has really started to pay off.",
       "altAnswer": "My daily practice has finally begun to pay off."
     },
     {
-      "id": 2,
+      "id": 3,
+      "prompt": "나 아직도 이번 주 운동 루틴을 한 번도 안 빠졌어!",
+      "hint": "I still haven't missed a single workout this week",
+      "modelAnswer": "I still haven't missed a single workout this week!",
+      "altAnswer": "I haven't skipped a single workout session all week!"
+    },
+    {
+      "id": 4,
       "prompt": "이번 주에는 SNS에서 잠시 쉬고 있어.",
       "hint": "I've taken a break from social media this week",
       "modelAnswer": "I've taken a break from social media this week.",
       "altAnswer": "I've been taking a break from Instagram this week."
     },
     {
-      "id": 3,
+      "id": 5,
+      "prompt": "너 아침 일찍 일어나서 산책해 본 적 있어? 나 이번 주에 벌써 세 번이나 했어.",
+      "hint": "Have you ever gone for an early morning walk, already done it three times",
+      "modelAnswer": "Have you ever gone for an early morning walk? I've already done it three times this week.",
+      "altAnswer": "Have you ever tried walking early in the morning? I've already been three times this week."
+    },
+    {
+      "id": 6,
+      "prompt": "며칠 바빠서 독서 목표가 좀 밀렸는데, 오늘 다시 따라잡았어.",
+      "hint": "fell behind on my reading goal, caught up today",
+      "modelAnswer": "I fell behind on my reading goal for a few days, but I've caught up today.",
+      "altAnswer": "I fell a bit behind on reading, yet I've already gotten back on track today."
+    },
+    {
+      "id": 7,
+      "prompt": "2주 동안 매일 영어를 공부해 왔고, 방금 오늘 분량을 다 끝냈어.",
+      "hint": "I've studied English every day for two weeks, just finished today's lesson",
+      "modelAnswer": "I've studied English every day for two weeks, and I've just finished today's lesson.",
+      "altAnswer": "I've been practicing English every day for two weeks, and I've just finished today's session."
+    },
+    {
+      "id": 8,
+      "prompt": "오늘 계획한 걸 이미 다 끝냈으니까 이제 마무리할래.",
+      "hint": "already finished everything I planned today, call it a day",
+      "modelAnswer": "I've already finished everything I planned today, so I'm going to call it a day.",
+      "altAnswer": "Since I've already done everything for today, I'll call it a day."
+    },
+    {
+      "id": 9,
+      "prompt": "전에는 일기를 써본 적이 없는데, 올해부터 매일 조금씩 쓰고 있어.",
+      "hint": "I've never written a journal before, been writing a little every day since this year started",
+      "modelAnswer": "I've never written a journal before, but I've been writing a little every day since this year started.",
+      "altAnswer": "I've never tried journaling before, but I've written a few lines every night since January."
+    },
+    {
+      "id": 10,
       "prompt": "전반적으로, 정말 알차고 보람찬 2주였어.",
       "hint": "All in all, it's been a really productive two weeks",
       "modelAnswer": "All in all, it's been a really productive and rewarding two weeks.",
       "altAnswer": "All in all, the past two weeks have been super productive."
-    },
-    {
-      "id": 4,
-      "prompt": "며칠 바빠서 독서 목표가 좀 밀렸는데, 오늘 다시 따라잡았어.",
-      "hint": "fell behind on my reading goal, caught up today",
-      "modelAnswer": "I fell behind on my reading goal for a few days, but I've caught up today.",
-      "altAnswer": "I fell a bit behind on reading, yet I've already got back on track today."
-    },
-    {
-      "id": 5,
-      "prompt": "오늘 계획한 걸 이미 다 끝냈으니까 이제 마무리할래.",
-      "hint": "already wrapped up everything I planned, call it a day",
-      "modelAnswer": "I've already wrapped up everything I planned today, so I'm going to call it a day.",
-      "altAnswer": "Since I've finished everything for today, let's call it a day."
-    },
-    {
-      "id": 6,
-      "prompt": "전에 여러 운동을 시도해 봤는데, 수영을 제일 오래 꾸준히 해왔어.",
-      "hint": "I've tried out many workouts, stuck to swimming the longest",
-      "modelAnswer": "I've tried out many different workouts before, but I've stuck to swimming the longest.",
-      "altAnswer": "I've tried several exercises, yet I've kept up with swimming for the longest time."
-    },
-    {
-      "id": 7,
-      "prompt": "카페인에서 잠시 쉬어본 이후로 밤에 훨씬 깊게 자고 있어.",
-      "hint": "slept much more deeply since I took a break from caffeine",
-      "modelAnswer": "I've slept much more deeply since I took a break from caffeine.",
-      "altAnswer": "Since taking a break from caffeine, I've been sleeping way better at night."
-    },
-    {
-      "id": 8,
-      "prompt": "나 아직도 이번 주 운동 루틴을 한 번도 안 빠졌어!",
-      "hint": "still haven't missed a single workout this week",
-      "modelAnswer": "I still haven't missed a single workout this week!",
-      "altAnswer": "So far, I haven't skipped a single workout session this week!"
-    },
-    {
-      "id": 9,
-      "prompt": "집에서 요리하는 습관을 들인 게 돈도 아끼고 건강에도 결실을 맺었어.",
-      "hint": "cooking at home has really paid off for my wallet and health",
-      "modelAnswer": "Sticking to cooking at home has really paid off for both my wallet and my health.",
-      "altAnswer": "My habit of cooking at home has paid off by saving money and keeping me healthy."
-    },
-    {
-      "id": 10,
-      "prompt": "전반적으로, 2주차까지 끝내고 나니까 영어로 말하는 게 전보다 덜 떨려.",
-      "hint": "All in all, finishing Week 2, less nervous speaking English",
-      "modelAnswer": "All in all, since finishing Week 2, I've felt much less nervous speaking English.",
-      "altAnswer": "All in all, I've already finished Week 2, and speaking English feels more comfortable now."
     }
   ],
   "freeTalk": {

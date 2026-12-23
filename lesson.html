@@ -223,11 +223,17 @@
           </p>
         </div>
 
-        <!-- 3-Level Anti-Translation Ladder -->
-        <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 self-start md:self-auto shrink-0" role="group">
-          <button type="button" data-drill-lv="1" class="drill-lv-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm transition">Lv.1 한국어</button>
-          <button type="button" data-drill-lv="2" class="drill-lv-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">Lv.2 키워드</button>
-          <button type="button" data-drill-lv="3" class="drill-lv-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">Lv.3 오디오</button>
+        <!-- 3-Level Anti-Translation Ladder + Inline STT Engine Toggle -->
+        <div class="flex flex-wrap items-center gap-2 self-start md:self-auto shrink-0">
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200" role="group" title="음성인식 엔진 선택">
+            <button type="button" data-stt-engine="browser" class="stt-engine-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm transition">브라우저 STT (무료)</button>
+            <button type="button" data-stt-engine="gemini" class="stt-engine-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">AI 고정밀 STT</button>
+          </div>
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200" role="group">
+            <button type="button" data-drill-lv="1" class="drill-lv-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm transition">Lv.1 한국어</button>
+            <button type="button" data-drill-lv="2" class="drill-lv-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">Lv.2 키워드</button>
+            <button type="button" data-drill-lv="3" class="drill-lv-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">Lv.3 오디오</button>
+          </div>
         </div>
       </div>
 
@@ -329,6 +335,10 @@
               <div class="flex items-center gap-2 shrink-0">
                 <button id="live-mute-btn" type="button" disabled
                   class="hidden px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition">음소거</button>
+                <button id="live-reconnect-btn" type="button"
+                  class="hidden px-3.5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-bold transition">
+                  🔄 이어서 재연결
+                </button>
                 <button id="live-connect-btn" type="button"
                   class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-bold transition">
                   실시간 대화 시작

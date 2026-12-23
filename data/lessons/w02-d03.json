@@ -110,73 +110,73 @@
   "drills": [
     {
       "id": 1,
-      "prompt": "요즘 매일 아침을 핸드드립 커피로 시작하고 있어.",
-      "hint": "I've been kicking off every morning with hand-drip coffee",
-      "modelAnswer": "I've been kicking off every morning with hand-drip coffee.",
-      "altAnswer": "Lately, I've been starting my mornings with pour-over coffee."
-    },
-    {
-      "id": 2,
-      "prompt": "아이스 아메리카노는 몇 년째 내 최애 단골 음료야.",
-      "hint": "Iced Americano has been my go-to drink for years",
-      "modelAnswer": "Iced Americano has been my go-to drink for years.",
-      "altAnswer": "An iced Americano has been my go-to order for a long time."
-    },
-    {
-      "id": 3,
-      "prompt": "최근에 오후에는 디카페인 커피로 갈아탔어.",
-      "hint": "I've recently switched to decaf coffee in the afternoon",
-      "modelAnswer": "I've recently switched to decaf coffee in the afternoon.",
-      "altAnswer": "Lately, I've switched to drinking decaf in the afternoons."
-    },
-    {
-      "id": 4,
-      "prompt": "집에 원두가 방금 다 떨어져서 주말에 사러 가야 해.",
-      "hint": "I've just run out of coffee beans at home, buy some this weekend",
-      "modelAnswer": "I've just run out of coffee beans at home, so I need to buy some this weekend.",
-      "altAnswer": "We've run out of beans at home, so I'll pick some up this weekend."
-    },
-    {
-      "id": 5,
-      "prompt": "기본적으로, 매주 토요일마다 같은 동네 카페를 쭉 가고 있어.",
-      "hint": "Basically, I've been going to the same neighborhood cafe every Saturday",
-      "modelAnswer": "Basically, I've been going to the same neighborhood cafe every Saturday.",
-      "altAnswer": "Basically, I've been visiting my go-to local cafe every Saturday."
-    },
-    {
-      "id": 6,
       "prompt": "너 요즘 집에서 커피 직접 내려 마시고 있어?",
       "hint": "Have you been brewing / making coffee at home lately",
       "modelAnswer": "Have you been brewing coffee at home lately?",
       "altAnswer": "Have you been making your own coffee at home these days?"
     },
     {
+      "id": 2,
+      "prompt": "요즘 매일 아침을 핸드드립 커피로 시작하고 있어.",
+      "hint": "I've been kicking off every morning with hand-drip coffee",
+      "modelAnswer": "I've been kicking off every morning with hand-drip coffee.",
+      "altAnswer": "Lately, I've been kicking off my mornings with pour-over coffee."
+    },
+    {
+      "id": 3,
+      "prompt": "나 몇 달째 주말마다 집 근처 아늑한 카페에 다니고 있어.",
+      "hint": "I've been visiting a cozy cafe near my house every weekend for months",
+      "modelAnswer": "I've been visiting a cozy cafe near my house every weekend for months.",
+      "altAnswer": "For a few months, I've been stopping by a quiet local cafe on weekends."
+    },
+    {
+      "id": 4,
+      "prompt": "아이스 아메리카노는 몇 년째 내 최애 단골 음료야.",
+      "hint": "Iced Americano has been my go-to drink for years",
+      "modelAnswer": "Iced Americano has been my go-to drink for years.",
+      "altAnswer": "An iced Americano has been my go-to order for a long time."
+    },
+    {
+      "id": 5,
+      "prompt": "요즘 주말마다 동네의 새로운 카페들을 찾아다니고 있어.",
+      "hint": "I've been exploring new cafes in my neighborhood on weekends lately",
+      "modelAnswer": "I've been exploring new cafes in my neighborhood on weekends lately.",
+      "altAnswer": "Lately, I've been checking out different local cafes every weekend."
+    },
+    {
+      "id": 6,
+      "prompt": "최근에 오후에는 디카페인 커피로 갈아탔어.",
+      "hint": "I've recently switched to decaf coffee in the afternoon",
+      "modelAnswer": "I've recently switched to decaf coffee in the afternoon.",
+      "altAnswer": "Lately, I've switched to drinking decaf in the afternoons."
+    },
+    {
       "id": 7,
-      "prompt": "난 원래 단 음료를 좋아했는데, 작년부터 블랙커피로 갈아탔어.",
-      "hint": "used to like sweet drinks, switched to black coffee since last year",
-      "modelAnswer": "I used to like sweet drinks, but I've switched to black coffee since last year.",
-      "altAnswer": "I used to order sweet lattes, but I've been drinking black coffee since last year."
+      "prompt": "잠을 더 잘 자려고 요즘은 커피 대신 따뜻한 차를 마시고 있어.",
+      "hint": "I've been drinking warm tea instead of coffee lately to sleep better",
+      "modelAnswer": "I've been drinking warm tea instead of coffee lately to sleep better.",
+      "altAnswer": "Lately, I've been having herbal tea instead of coffee so I can sleep better."
     },
     {
       "id": 8,
-      "prompt": "그 베이커리는 몇 달째 우리 동네 최애 브런치 단골집이야.",
-      "hint": "That bakery has been my go-to brunch spot for months",
-      "modelAnswer": "That bakery has been my go-to brunch spot for months.",
-      "altAnswer": "That bakery has been our go-to place for brunch for a few months."
+      "prompt": "집에 원두가 방금 다 떨어져서 주말에 사러 가야 해.",
+      "hint": "I've just run out of coffee beans at home, buy some this weekend",
+      "modelAnswer": "I've just run out of coffee beans at home, so I need to buy some this weekend.",
+      "altAnswer": "We've run out of beans at home, so I'll pick some up this weekend."
     },
     {
       "id": 9,
-      "prompt": "우유가 다 떨어져서 오늘은 어쩔 수 없이 아메리카노를 마셨어.",
-      "hint": "ran out of milk, ended up drinking an Americano today",
-      "modelAnswer": "I've run out of milk, so I ended up drinking an Americano today.",
-      "altAnswer": "Because I ran out of milk, I just had an Americano today."
+      "prompt": "커피값 아끼려고 이번 달부터 텀블러에 커피를 싸 다니고 있어.",
+      "hint": "I've been bringing coffee in a tumbler since this month to save money",
+      "modelAnswer": "I've been bringing coffee in a tumbler since this month to save money.",
+      "altAnswer": "To save money, I've been packing my own coffee in a tumbler all month."
     },
     {
       "id": 10,
-      "prompt": "기본적으로, 요즘 카페 투어하는 재미에 푹 빠져 지내고 있어.",
-      "hint": "Basically, I've been enjoying cafe-hopping lately",
-      "modelAnswer": "Basically, I've been really enjoying going cafe-hopping lately.",
-      "altAnswer": "Basically, I've been exploring new cafes on weekends lately."
+      "prompt": "기본적으로, 매주 토요일마다 같은 동네 카페에서 책을 읽고 있어.",
+      "hint": "Basically, I've been reading at the same neighborhood cafe every Saturday",
+      "modelAnswer": "Basically, I've been reading at the same neighborhood cafe every Saturday.",
+      "altAnswer": "Basically, I've been spending every Saturday morning at the same local cafe."
     }
   ],
   "freeTalk": {

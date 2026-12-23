@@ -110,73 +110,73 @@
   "drills": [
     {
       "id": 1,
-      "prompt": "난 원래 스포츠를 엄청 좋아하는 편은 아니었는데, 최근에 골프에 푹 빠졌어.",
-      "hint": "I've never been a big fan of sports, recently got into golf",
-      "modelAnswer": "I've never been a big fan of sports, but I recently got into golf.",
-      "altAnswer": "I haven't really been a big fan of sports, yet I've gotten into golf lately."
-    },
-    {
-      "id": 2,
       "prompt": "그건 내가 살면서 마셔본 것 중에 제일 부드러운 위스키였어.",
-      "hint": "the smoothest whiskey I've ever had / tasted",
+      "hint": "the smoothest whiskey I've ever tasted",
       "modelAnswer": "That was the smoothest whiskey I've ever tasted.",
       "altAnswer": "It's the smoothest whiskey I've ever had in my life."
     },
     {
-      "id": 3,
-      "prompt": "있잖아, 나 사실 영화관에 혼자 가서 영화 본 적 몇 번 있어.",
-      "hint": "You know what, I've gone to the movies alone a few times",
-      "modelAnswer": "You know what, I've actually been to the movie theater alone a few times.",
-      "altAnswer": "You know what, I've watched movies at the theater by myself a couple of times."
+      "id": 2,
+      "prompt": "나 최근에 골프에 푹 빠져서 주말마다 연습장에 가.",
+      "hint": "I've recently gotten into golf, go to the driving range every weekend",
+      "modelAnswer": "I've recently gotten into golf, so I go to the driving range every weekend.",
+      "altAnswer": "I got into golf recently, and I practice every weekend now."
     },
     {
-      "id": 4,
+      "id": 3,
       "prompt": "너 밤새도록 게임해 본 적 있어?",
-      "hint": "Have you ever stayed up all night playing a game",
+      "hint": "Have you ever stayed up all night playing a video game",
       "modelAnswer": "Have you ever stayed up all night playing a video game?",
       "altAnswer": "Have you ever played games all night long?"
     },
     {
+      "id": 4,
+      "prompt": "있잖아, 나 사실 영화관에 혼자 가서 영화 본 적 몇 번 있어.",
+      "hint": "You know what, I've been to the movie theater alone a few times",
+      "modelAnswer": "You know what, I've actually been to the movie theater alone a few times.",
+      "altAnswer": "You know what, I've watched movies at the theater by myself a couple of times."
+    },
+    {
       "id": 5,
-      "prompt": "그 영화 반전이 진짜 소름 돋게 충격적이었어.",
-      "hint": "plot twist, totally blew my mind",
-      "modelAnswer": "The plot twist in that movie totally blew my mind.",
-      "altAnswer": "That movie's twist really blew my mind."
-    },
-    {
-      "id": 6,
-      "prompt": "주말 밤에 좋아하는 영화 보면서 위스키 한 잔 마시면 피로가 싹 풀려.",
-      "hint": "helps me unwind, watching my favorite movie with a glass of whiskey",
-      "modelAnswer": "Watching my favorite movie with a glass of whiskey on a weekend night really helps me unwind.",
-      "altAnswer": "Having a glass of whiskey while watching a good movie helps me unwind on weekends."
-    },
-    {
-      "id": 7,
       "prompt": "네가 살면서 해본 게임 중에 제일 재밌었던 게 뭐야?",
-      "hint": "What's the most fun / best game you've ever played",
+      "hint": "What's the best game you've ever played",
       "modelAnswer": "What's the best game you've ever played?",
       "altAnswer": "What's the most entertaining game you've ever played?"
     },
     {
-      "id": 8,
+      "id": 6,
+      "prompt": "그 영화 반전이 진짜 소름 돋게 충격적이었어.",
+      "hint": "plot twist in that movie, totally blew my mind",
+      "modelAnswer": "The plot twist in that movie totally blew my mind.",
+      "altAnswer": "That movie's twist really blew my mind."
+    },
+    {
+      "id": 7,
       "prompt": "나 필드에서 비 맞으면서 골프 쳐본 적 딱 한 번 있어.",
-      "hint": "I've played golf in the rain once before",
+      "hint": "I've played golf in the rain on a course once before",
       "modelAnswer": "I've played golf in the rain on a course once before.",
       "altAnswer": "I've only played golf in the rain once."
     },
     {
+      "id": 8,
+      "prompt": "주말 밤에 좋아하는 영화 보면서 위스키 한 잔 마시면 피로가 싹 풀려.",
+      "hint": "watching my favorite movie with a glass of whiskey, helps me unwind",
+      "modelAnswer": "Watching my favorite movie with a glass of whiskey on a weekend night really helps me unwind.",
+      "altAnswer": "Having a glass of whiskey while watching a good movie helps me unwind on weekends."
+    },
+    {
       "id": 9,
       "prompt": "난 어릴 때부터 액션 영화의 열렬한 팬이었어.",
-      "hint": "I've been a big fan of action movies since I was young",
+      "hint": "I've been a big fan of action movies since I was a kid",
       "modelAnswer": "I've been a big fan of action movies since I was a kid.",
       "altAnswer": "I've always been a huge fan of action movies."
     },
     {
       "id": 10,
-      "prompt": "있잖아, 나 사실 최근에 새로운 취미를 시작해 본 적은 없는데, 위스키 테이스팅은 한번 해보고 싶어.",
-      "hint": "You know what, haven't started a new hobby lately, whiskey tasting",
-      "modelAnswer": "You know what, I haven't really started a new hobby lately, but I'd love to try out a whiskey tasting.",
-      "altAnswer": "You know what, I've never been to a whiskey tasting, so I really want to give it a shot."
+      "prompt": "나 위스키 테이스팅에 가본 적은 한 번도 없는데, 꼭 한번 가보고 싶어.",
+      "hint": "I've never been to a whiskey tasting, really want to go to one",
+      "modelAnswer": "I've never been to a whiskey tasting, but I really want to go to one.",
+      "altAnswer": "I've never tried a whiskey tasting before, so I'd love to experience it someday."
     }
   ],
   "freeTalk": {

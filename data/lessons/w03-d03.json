@@ -117,10 +117,10 @@
     },
     {
       "id": 2,
-      "prompt": "유리 컵을 주문했는데 배송 중에 깨져 버렸어.",
-      "hint": "ordered a glass cup, got damaged during shipping",
-      "modelAnswer": "I ordered a glass cup, and it got damaged during shipping.",
-      "altAnswer": "The glass cup I bought online got damaged during delivery."
+      "prompt": "어젯밤에 주문한 옷이 벌써 오늘 아침에 출고됐더라.",
+      "hint": "clothes I ordered last night were already shipped this morning",
+      "modelAnswer": "The clothes I ordered last night were already shipped this morning.",
+      "altAnswer": "My order from last night was sent out first thing this morning."
     },
     {
       "id": 3,
@@ -131,52 +131,52 @@
     },
     {
       "id": 4,
-      "prompt": "이 가격에 배송비도 포함되어 있나요?",
-      "hint": "Is shipping included in this price",
-      "modelAnswer": "Is shipping included in this price?",
-      "altAnswer": "Does this price mean delivery is included?"
+      "prompt": "반품 신청하고 이틀 만에 카드 결제가 환불됐어.",
+      "hint": "payment was refunded to my card just two days after I requested a return",
+      "modelAnswer": "My payment was refunded to my card just two days after I requested a return.",
+      "altAnswer": "I got refunded on my card two days after returning the item."
     },
     {
       "id": 5,
-      "prompt": "배달이 30분이나 늦었는데, 설상가상으로 음식이 다 식어 있었어.",
-      "hint": "delivery was 30 minutes late, On top of that, food was cold",
-      "modelAnswer": "The delivery was 30 minutes late, and on top of that, the food was completely cold.",
-      "altAnswer": "Our food was delivered late, and on top of that, it arrived cold."
+      "prompt": "이 가격에 배송비도 포함되어 있나요?",
+      "hint": "Is shipping included in this price",
+      "modelAnswer": "Is shipping included in this price?",
+      "altAnswer": "Is standard shipping included in this total?"
     },
     {
       "id": 6,
-      "prompt": "너 택배가 엉뚱한 집으로 잘못 배송된 적 있어?",
-      "hint": "Has your package ever been delivered to the wrong address",
-      "modelAnswer": "Has your package ever been delivered to the wrong address?",
-      "altAnswer": "Have you ever had a package delivered to the wrong house?"
+      "prompt": "다행히 고객센터에 연락했더니 바로 새 제품으로 교환해 줬어.",
+      "hint": "contacted customer service, it was replaced with a new one right away",
+      "modelAnswer": "Thankfully, I contacted customer service, and it was replaced with a new one right away.",
+      "altAnswer": "I called customer service, and the faulty item got exchanged immediately."
     },
     {
       "id": 7,
-      "prompt": "다행히 고객센터에 연락했더니 바로 새 제품으로 교환해 줬어.",
-      "hint": "contacted customer service, it was replaced right away",
-      "modelAnswer": "Thankfully, I contacted customer service, and it was replaced with a new one right away.",
-      "altAnswer": "I called customer service, and my damaged item got exchanged immediately."
+      "prompt": "유리 컵을 주문했는데 배송 중에 깨져 버렸어.",
+      "hint": "ordered a glass cup, got damaged during shipping",
+      "modelAnswer": "I ordered a glass cup, and it got damaged during shipping.",
+      "altAnswer": "The glass cup I bought online got damaged on the way."
     },
     {
       "id": 8,
-      "prompt": "그 호텔은 위치도 좋았고, 게다가 무료 조식까지 포함되어 있었어.",
-      "hint": "great location, on top of that, free breakfast was included",
-      "modelAnswer": "The hotel had a great location, and on top of that, free breakfast was included.",
-      "altAnswer": "The hotel was in an awesome spot, and on top of that, breakfast was included."
+      "prompt": "선물용으로 시켰는데 상자가 정말 정성스럽게 포장돼 있었어.",
+      "hint": "ordered it as a gift, box was wrapped really carefully",
+      "modelAnswer": "I ordered it as a gift, and the box was wrapped really carefully.",
+      "altAnswer": "It was packed so neatly in a gift box when it arrived."
     },
     {
       "id": 9,
-      "prompt": "인기 있는 컬러는 벌써 다 재고가 소진됐더라.",
-      "hint": "popular colors were already out of stock",
-      "modelAnswer": "All the popular colors were already out of stock.",
-      "altAnswer": "The most popular colors are already out of stock."
+      "prompt": "배달이 30분이나 늦었는데, 설상가상으로 사이드 메뉴까지 빠져 있었어.",
+      "hint": "food arrived 30 minutes late, on top of that, the side dish was left out",
+      "modelAnswer": "Our food arrived 30 minutes late, and on top of that, the side dish was left out.",
+      "altAnswer": "The order came half an hour late, and on top of that, one item was missing."
     },
     {
       "id": 10,
-      "prompt": "포장이 꼼꼼하게 되어 있어서 깨지지 않고 안전하게 배송됐어.",
-      "hint": "packed carefully, delivered safely without getting damaged",
-      "modelAnswer": "It was packed really carefully, so it was delivered safely without getting damaged.",
-      "altAnswer": "Because it was wrapped well, it got delivered safely and didn't get damaged."
+      "prompt": "영수증을 확인해 보니 배송비가 두 번 결제돼 있더라.",
+      "hint": "checked the receipt, shipping fee was charged twice",
+      "modelAnswer": "When I checked the receipt, the shipping fee was charged twice.",
+      "altAnswer": "I noticed on my receipt that I got charged twice for shipping."
     }
   ],
   "freeTalk": {

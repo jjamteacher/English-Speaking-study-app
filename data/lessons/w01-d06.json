@@ -110,73 +110,73 @@
   "drills": [
     {
       "id": 1,
+      "prompt": "그거 좀 비쌌는데, 산 걸 한 번도 후회해 본 적 없어.",
+      "hint": "pretty expensive, I've never regretted buying it",
+      "modelAnswer": "It was pretty expensive, but I've never regretted buying it.",
+      "altAnswer": "Even though it was pricey, I've never regretted getting it."
+    },
+    {
+      "id": 2,
       "prompt": "너 온라인 쇼핑하다가 완전 바가지 써본 적 있어?",
       "hint": "Have you ever bought something online that was a total rip-off",
       "modelAnswer": "Have you ever bought something online that turned out to be a total rip-off?",
       "altAnswer": "Have you ever felt like something you bought online was a rip-off?"
     },
     {
-      "id": 2,
+      "id": 3,
+      "prompt": "너 충동적으로 엄청 비싼 물건을 사본 적 있어?",
+      "hint": "Have you ever bought something super expensive on impulse",
+      "modelAnswer": "Have you ever bought something super expensive on impulse?",
+      "altAnswer": "Have you ever made an impulse purchase that cost a lot?"
+    },
+    {
+      "id": 4,
       "prompt": "나 한 번 큰맘 먹고 좋은 커피머신을 질러본 적 있어.",
-      "hint": "I've splurged on a nice coffee machine once",
+      "hint": "I've splurged on a really nice coffee machine once",
       "modelAnswer": "I've splurged on a really nice coffee machine once.",
       "altAnswer": "I once splurged on a good espresso machine."
     },
     {
-      "id": 3,
-      "prompt": "그거 비쌌는데, 나 한 번도 후회해 본 적 없어.",
-      "hint": "expensive, I've never regretted buying it",
-      "modelAnswer": "It was pretty expensive, but I've never regretted buying it.",
-      "altAnswer": "Even though it was pricey, I've never regretted splurging on it."
-    },
-    {
-      "id": 4,
-      "prompt": "여행 중에 산 그 가벼운 재킷이 진짜 요긴하게 잘 쓰였어.",
-      "hint": "light jacket I picked up on my trip, has really come in handy",
-      "modelAnswer": "That light jacket I picked up during my trip has really come in handy.",
-      "altAnswer": "The lightweight jacket I bought while traveling has come in so handy."
-    },
-    {
       "id": 5,
-      "prompt": "너 충동적으로 엄청 비싼 물건을 사본 적 있어?",
-      "hint": "Have you ever impulse-bought / splurged on something super expensive",
-      "modelAnswer": "Have you ever splurged on something super expensive on impulse?",
-      "altAnswer": "Have you ever made an impulse purchase that cost a lot?"
+      "prompt": "나 중고 거래 앱으로 물건 사본 적 몇 번 있어.",
+      "hint": "I've bought secondhand items on a local app a few times",
+      "modelAnswer": "I've bought secondhand items on a local app a few times.",
+      "altAnswer": "I've bought used stuff online a couple of times before."
     },
     {
       "id": 6,
-      "prompt": "결국에는 싼 거 여러 번 사는 것보다 좋은 거 하나 사는 게 낫더라.",
-      "hint": "At the end of the day, better to buy one good item than cheap ones",
-      "modelAnswer": "At the end of the day, it's better to buy one good item than keep buying cheap ones.",
-      "altAnswer": "At the end of the day, investing in one quality thing is totally worth it."
+      "prompt": "여행 중에 산 그 가벼운 재킷이 진짜 요긴하게 잘 쓰였어.",
+      "hint": "light jacket I bought during my trip, has really come in handy",
+      "modelAnswer": "That light jacket I bought during my trip has really come in handy.",
+      "altAnswer": "The lightweight jacket I got while traveling has come in so handy."
     },
     {
       "id": 7,
+      "prompt": "그 무선 이어폰이 내가 지금까지 산 것 중에 제일 잘 산 물건이야.",
+      "hint": "Those wireless earbuds are the best thing I've ever bought",
+      "modelAnswer": "Those wireless earbuds are the best thing I've ever bought.",
+      "altAnswer": "Those earbuds are definitely the best purchase I've ever made."
+    },
+    {
+      "id": 8,
       "prompt": "집에 오는 길에 세일하길래 원두를 좀 사 왔어.",
       "hint": "picked up some coffee beans on sale on my way home",
       "modelAnswer": "I picked up some coffee beans on sale on my way home.",
       "altAnswer": "On my way home, I picked up a bag of coffee beans because they were on sale."
     },
     {
-      "id": 8,
-      "prompt": "그건 내가 지금까지 사본 것 중에 제일 돈 아까운 바가지였어.",
-      "hint": "the biggest rip-off I've ever bought",
-      "modelAnswer": "That was the biggest rip-off I've ever bought.",
-      "altAnswer": "It's the worst rip-off I've ever spent money on."
-    },
-    {
       "id": 9,
-      "prompt": "나 당근마켓 같은 중고 거래로 물건 사본 적 몇 번 있어.",
-      "hint": "I've picked up / bought secondhand items a few times",
-      "modelAnswer": "I've picked up secondhand items on a local app a few times.",
-      "altAnswer": "I've bought used stuff online a couple of times before."
+      "prompt": "너 산 물건이 마음에 안 들어서 바로 환불해 본 적 있어?",
+      "hint": "Have you ever returned something right away because you didn't like it",
+      "modelAnswer": "Have you ever returned something right away because you didn't like it?",
+      "altAnswer": "Have you ever asked for a refund right after buying something online?"
     },
     {
       "id": 10,
-      "prompt": "결국에는 내가 매일 쓰는 물건에 돈을 쓰는 게 제일 아깝지 않더라고.",
-      "hint": "At the end of the day, splurging on things I use every day, worth it",
-      "modelAnswer": "At the end of the day, splurging on things I use every single day is always worth it.",
-      "altAnswer": "At the end of the day, spending money on everyday items has always come in handy."
+      "prompt": "결국에는 싼 거 여러 번 사는 것보다 좋은 거 하나 사는 게 낫더라.",
+      "hint": "At the end of the day, better to buy one good item than cheap ones",
+      "modelAnswer": "At the end of the day, it's better to buy one good item than keep buying cheap ones.",
+      "altAnswer": "At the end of the day, buying one quality item is much smarter."
     }
   ],
   "freeTalk": {

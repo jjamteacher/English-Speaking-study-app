@@ -110,73 +110,73 @@
   "drills": [
     {
       "id": 1,
+      "prompt": "밤 10시에 커피를 마시지 말았어야 했는데, 잠을 못 잤어.",
+      "hint": "I shouldn't have drunk coffee at 10 p.m., couldn't sleep at all",
+      "modelAnswer": "I shouldn't have drunk coffee at 10 p.m.—I couldn't sleep at all.",
+      "altAnswer": "I shouldn't have had coffee so late at night."
+    },
+    {
+      "id": 2,
       "prompt": "지나고 나서 보니 우산을 챙겼어야 했어.",
       "hint": "In hindsight, I should've brought an umbrella",
       "modelAnswer": "In hindsight, I should've brought an umbrella.",
       "altAnswer": "In hindsight, I really should have packed an umbrella."
     },
     {
-      "id": 2,
-      "prompt": "밤 10시에 커피를 마시지 말았어야 했는데, 잠을 못 잤어.",
-      "hint": "I shouldn't have drunk coffee at 10 p.m., couldn't sleep",
-      "modelAnswer": "I shouldn't have drunk coffee at 10 p.m.—I couldn't sleep at all.",
-      "altAnswer": "I shouldn't have had coffee so late at night."
-    },
-    {
       "id": 3,
-      "prompt": "주말에 그 인기 카페가 붐빌 거라는 걸 진작에 알았어야 했는데!",
-      "hint": "I should've known that popular cafe would be crowded on the weekend",
-      "modelAnswer": "I should've known that popular cafe would be packed on the weekend!",
-      "altAnswer": "I should have known it would be crowded on a Saturday."
-    },
-    {
-      "id": 4,
-      "prompt": "돌아보면, 우리 30분만 일찍 출발했으면 줄을 안 설 수도 있었을 텐데.",
-      "hint": "Looking back, we could've avoided the line",
-      "modelAnswer": "Looking back, we could've avoided the line by leaving 30 minutes earlier.",
-      "altAnswer": "Looking back, we could have skipped the wait if we left earlier."
-    },
-    {
-      "id": 5,
-      "prompt": "충동구매는 후회한다는 걸 직접 당해보고 뼈저리게 배웠어.",
-      "hint": "learned the hard way not to buy things on impulse",
-      "modelAnswer": "I learned the hard way that I shouldn't buy expensive things on impulse.",
-      "altAnswer": "I learned the hard way about impulse shopping."
-    },
-    {
-      "id": 6,
-      "prompt": "이미 예약해 놓고 호텔 선택을 계속 뒤늦게 의심했어.",
-      "hint": "kept second-guessing my hotel choice after booking",
-      "modelAnswer": "Even after booking, I kept second-guessing my hotel choice.",
-      "altAnswer": "I kept second-guessing whether I picked the right hotel."
-    },
-    {
-      "id": 7,
-      "prompt": "지나고 나서 보니 그 한정판 신발을 세일할 때 샀어야 했어!",
-      "hint": "In hindsight, I should've bought those sneakers while they were on sale",
-      "modelAnswer": "In hindsight, I should've bought those limited sneakers while they were on sale!",
-      "altAnswer": "In hindsight, I should have picked up those shoes on sale."
-    },
-    {
-      "id": 8,
-      "prompt": "너 여행 가기 전에 날씨를 확인했어야 했는데, 너무 얇게 입었더라.",
-      "hint": "should've checked the weather before the trip, dressed too lightly",
+      "prompt": "여행 가기 전에 날씨를 확인했어야 했는데, 너무 얇게 입었어.",
+      "hint": "I should've checked the weather before the trip, dressed way too lightly",
       "modelAnswer": "I should've checked the weather before the trip—I dressed way too lightly.",
       "altAnswer": "I should have checked the forecast because my jacket was too thin."
     },
     {
+      "id": 4,
+      "prompt": "주말에 그 인기 카페가 붐빌 거라는 걸 진작에 알았어야 했는데!",
+      "hint": "I should've known that popular cafe would be packed on the weekend",
+      "modelAnswer": "I should've known that popular cafe would be packed on the weekend!",
+      "altAnswer": "I should have known it would be crowded on a Saturday."
+    },
+    {
+      "id": 5,
+      "prompt": "조금만 더 일찍 예매했으면 비행기 표를 훨씬 싸게 살 수도 있었을 텐데.",
+      "hint": "We could've gotten much cheaper flight tickets if we had booked earlier",
+      "modelAnswer": "We could've gotten much cheaper flight tickets if we had booked a bit earlier.",
+      "altAnswer": "I could have saved a lot on flights if I'd booked sooner."
+    },
+    {
+      "id": 6,
+      "prompt": "돌아보면, 우리 30분만 일찍 출발했으면 줄을 안 설 수도 있었을 텐데.",
+      "hint": "Looking back, we could've avoided the line by leaving 30 minutes earlier",
+      "modelAnswer": "Looking back, we could've avoided the line by leaving 30 minutes earlier.",
+      "altAnswer": "Looking back, we could have skipped the wait if we left earlier."
+    },
+    {
+      "id": 7,
+      "prompt": "세일한다고 해서 그 재킷을 충동적으로 사지 말았어야 했어.",
+      "hint": "I shouldn't have bought that jacket just because it was on sale",
+      "modelAnswer": "I shouldn't have bought that jacket just because it was on sale.",
+      "altAnswer": "I shouldn't have impulse-bought that jacket during the sale."
+    },
+    {
+      "id": 8,
+      "prompt": "맛집 브레이크 타임을 꼭 확인해야 한다는 걸 뼈저리게 배웠어.",
+      "hint": "I learned the hard way that you should always check restaurant break times",
+      "modelAnswer": "I learned the hard way that you should always check restaurant break times first.",
+      "altAnswer": "I learned the hard way to check opening hours before going to a restaurant."
+    },
+    {
       "id": 9,
-      "prompt": "돌아보면, 그때 혼자서라도 그 콘서트에 갈 수도 있었을 텐데 아쉽네.",
-      "hint": "Looking back, I could've gone to that concert even by myself",
-      "modelAnswer": "Looking back, I could've gone to that concert even by myself.",
-      "altAnswer": "Looking back, I should've just gone to the concert alone."
+      "prompt": "그 한정판 운동화 세일할 때 살 걸 그랬어, 지금은 다 품절이래.",
+      "hint": "I should've bought those limited sneakers while they were on sale, sold out now",
+      "modelAnswer": "I should've bought those limited sneakers while they were on sale—they're sold out now.",
+      "altAnswer": "I could've grabbed those sneakers on sale, and now they're all gone."
     },
     {
       "id": 10,
-      "prompt": "맛집 브레이크 타임을 꼭 확인해야 한다는 걸 뼈저리게 배웠어.",
-      "hint": "learned the hard way to always check restaurant break times",
-      "modelAnswer": "I learned the hard way that you should always check restaurant break times first.",
-      "altAnswer": "I learned the hard way to check opening hours before going to a restaurant."
+      "prompt": "이미 예약해 놓고 호텔 선택을 계속 뒤늦게 의심했어.",
+      "hint": "Even after booking, I kept second-guessing my hotel choice",
+      "modelAnswer": "Even after booking, I kept second-guessing my hotel choice.",
+      "altAnswer": "I kept second-guessing whether I picked the right hotel."
     }
   ],
   "freeTalk": {

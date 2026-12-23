@@ -20,6 +20,8 @@ import {
   buildFreeTalkSystemPrompt,
   generateWrapupNotes,
   getCorrectionRuleText,
+  encodeWavBase64FromFloat32,
+  transcribeAudioWithGemini,
   GeminiLiveSession
 } from './gemini.js';
 import {
@@ -157,6 +159,17 @@ function onSettingsUpdated(settings) {
       : 'w-2 h-2 rounded-full bg-slate-400';
   }
   applyAccentUI(settings.ttsAccent || 'en-US');
+  applySttEngineUI(settings.sttEngine || 'browser');
+}
+
+function applySttEngineUI(engine) {
+  const activeEngine = engine === 'gemini' ? 'gemini' : 'browser';
+  document.querySelectorAll('.stt-engine-btn').forEach((btn) => {
+    const active = btn.dataset.sttEngine === activeEngine;
+    btn.className = active
+      ? 'stt-engine-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm transition'
+      : 'stt-engine-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+  });
 }
 
 function showNotice(msg) {
@@ -385,6 +398,25 @@ function bindGlobalControls() {
       saveSettings({ drillLevel });
       applyDrillLevelUI(drillLevel);
       renderDrills();
+    });
+  });
+
+  applySttEngineUI(getSettings().sttEngine || 'browser');
+  document.querySelectorAll('.stt-engine-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const nextEngine = btn.dataset.sttEngine === 'gemini' ? 'gemini' : 'browser';
+      if (nextEngine === 'gemini' && !getSettings().apiKey) {
+        showToast('AI 고정밀 음성인식을 사용하려면 ⚙️ AI 설정에서 API 키를 입력해 주세요.', true);
+        openSettingsModal();
+        return;
+      }
+      saveSettings({ sttEngine: nextEngine });
+      applySttEngineUI(nextEngine);
+      showToast(
+        nextEngine === 'gemini'
+          ? '🎯 AI 고정밀 음성인식(gemini-transcribe-1)으로 전환되었습니다. 말하기 종료 시 정확하게 변환합니다.'
+          : '⚡ 브라우저 무료 즉시 인식으로 전환되었습니다. (API 호출 0회)'
+      );
     });
   });
 
@@ -1167,15 +1199,166 @@ function bindFeedbackAudioButtons(rootEl) {
   });
 }
 
-function toggleSpeechRecognition(targetKey, textarea, micBtn, labelEl = null, iconEl = null, onUpdate = () => {}) {
-  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SpeechRec) {
-    showNotice('이 브라우저는 마이크 음성 인식(STT)을 지원하지 않습니다. Chrome/Edge 브라우저를 쓰거나 직접 타이핑해 주세요.');
-    showToast('음성 인식을 지원하지 않는 브라우저입니다.', true);
-    return;
+function buildCustomSttVocabulary(targetKey) {
+  const vocab = [];
+  if (lesson?.expressions) {
+    for (const e of lesson.expressions) {
+      if (e.expression) vocab.push(e.expression);
+      if (Array.isArray(e.keywords)) vocab.push(...e.keywords);
+    }
   }
+  if (targetKey && targetKey.startsWith('drill-') && lesson?.drills) {
+    const id = Number(targetKey.replace('drill-', ''));
+    const d = lesson.drills.find((item) => item.id === id);
+    if (d?.modelAnswer) {
+      // Include notable proper/content words from the target drill to improve ASR recall without forcing
+      const tokens = d.modelAnswer
+        .replace(/[^A-Za-z0-9'\s-]/g, ' ')
+        .split(/\s+/)
+        .filter((w) => w.length >= 4);
+      vocab.push(...tokens);
+    }
+  }
+  return vocab;
+}
 
-  // Clicking the active mic button stops recording cleanly
+function startGeminiAudioRecording(targetKey, textarea, micBtn, labelEl, iconEl, onUpdate) {
+  const settings = getSettings();
+  const previousText = textarea.value;
+  const maxDurationSec = targetKey === 'monologue' ? 65 : 30;
+  let stream = null;
+  let audioCtx = null;
+  let processor = null;
+  let chunks = [];
+  let elapsedSec = 0;
+  let secTimer = null;
+  let stopped = false;
+
+  recordingTarget = targetKey;
+  micBtn.classList.add('is-recording');
+  if (iconEl) iconEl.textContent = '⏹';
+  if (labelEl) labelEl.textContent = '말하기 완료 (0s)';
+
+  const cleanupCapture = () => {
+    if (secTimer) {
+      clearInterval(secTimer);
+      secTimer = null;
+    }
+    if (processor) {
+      try { processor.disconnect(); } catch {}
+      processor = null;
+    }
+    if (audioCtx) {
+      try { audioCtx.close(); } catch {}
+      audioCtx = null;
+    }
+    if (stream) {
+      for (const track of stream.getTracks()) track.stop();
+      stream = null;
+    }
+  };
+
+  const resetUi = () => {
+    micBtn.classList.remove('is-recording');
+    micBtn.disabled = false;
+    if (iconEl) iconEl.textContent = '🎤';
+    if (labelEl) labelEl.textContent = textarea.value.trim() ? '다시 말하기' : '말하기';
+    if (recordingTarget === targetKey) {
+      recordingTarget = null;
+      sttStopCurrent = null;
+    }
+  };
+
+  sttStopCurrent = async () => {
+    if (stopped) return;
+    stopped = true;
+    const sampleRate = audioCtx?.sampleRate || 48000;
+    const capturedChunks = chunks;
+    chunks = [];
+    cleanupCapture();
+
+    micBtn.classList.remove('is-recording');
+
+    if (!capturedChunks.length) {
+      resetUi();
+      return;
+    }
+
+    micBtn.disabled = true;
+    if (iconEl) iconEl.textContent = '⏳';
+    if (labelEl) labelEl.textContent = 'AI 인식 중...';
+    textarea.placeholder = '고정밀 AI가 방금 녹음한 영어를 변환 중입니다...';
+
+    try {
+      const wavBase64 = encodeWavBase64FromFloat32(capturedChunks, sampleRate, 16000);
+      const res = await transcribeAudioWithGemini({
+        apiKey: settings.apiKey,
+        wavBase64,
+        customVocabulary: buildCustomSttVocabulary(targetKey),
+        languageCodes: ['en-US']
+      });
+      const text = (res.text || '').trim();
+      if (text) {
+        textarea.value = text;
+        onUpdate();
+      } else {
+        if (!textarea.value.trim() && previousText.trim()) textarea.value = previousText;
+        showToast('목소리가 감지되지 않았습니다. 마이크에 조금 더 가까이 대고 말해 보세요.', true);
+      }
+    } catch (err) {
+      if (!textarea.value.trim() && previousText.trim()) textarea.value = previousText;
+      showToast(`AI 음성인식 실패: ${err.message} (브라우저 STT로 전환해 사용하실 수 있어요)`, true);
+    } finally {
+      textarea.placeholder = '마이크 버튼을 눌러 영어로 말하거나, 여기에 직접 적어보세요...';
+      resetUi();
+    }
+  };
+
+  (async () => {
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          channelCount: 1,
+          echoCancellation: true,
+          noiseSuppression: true,
+          autoGainControl: true
+        }
+      });
+      if (stopped) {
+        cleanupCapture();
+        resetUi();
+        return;
+      }
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioCtx();
+      const source = audioCtx.createMediaStreamSource(stream);
+      processor = audioCtx.createScriptProcessor(4096, 1, 1);
+      processor.onaudioprocess = (ev) => {
+        if (stopped) return;
+        chunks.push(new Float32Array(ev.inputBuffer.getChannelData(0)));
+      };
+      source.connect(processor);
+      processor.connect(audioCtx.destination);
+
+      textarea.value = '';
+      secTimer = setInterval(() => {
+        elapsedSec++;
+        if (labelEl) labelEl.textContent = `말하기 완료 (${elapsedSec}s)`;
+        if (elapsedSec >= maxDurationSec && sttStopCurrent) {
+          sttStopCurrent();
+        }
+      }, 1000);
+    } catch (err) {
+      cleanupCapture();
+      if (!textarea.value.trim() && previousText.trim()) textarea.value = previousText;
+      showToast('마이크 권한을 허용해 주세요. (' + (err?.message || '접근 불가') + ')', true);
+      resetUi();
+    }
+  })();
+}
+
+function toggleSpeechRecognition(targetKey, textarea, micBtn, labelEl = null, iconEl = null, onUpdate = () => {}) {
+  // Clicking the active mic button stops recording cleanly (works for both browser & Gemini STT)
   if (recordingTarget === targetKey && sttStopCurrent) {
     sttStopCurrent();
     return;
@@ -1184,6 +1367,19 @@ function toggleSpeechRecognition(targetKey, textarea, micBtn, labelEl = null, ic
   // If another mic is currently recording, stop it first
   if (sttStopCurrent) {
     sttStopCurrent();
+  }
+
+  const settings = getSettings();
+  if (settings.sttEngine === 'gemini' && settings.apiKey && navigator.mediaDevices?.getUserMedia) {
+    startGeminiAudioRecording(targetKey, textarea, micBtn, labelEl, iconEl, onUpdate);
+    return;
+  }
+
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRec) {
+    showNotice('이 브라우저는 마이크 음성 인식(STT)을 지원하지 않습니다. Chrome/Edge 브라우저를 쓰거나 직접 타이핑해 주세요.');
+    showToast('음성 인식을 지원하지 않는 브라우저입니다.', true);
+    return;
   }
 
   const previousText = textarea.value;
@@ -1542,6 +1738,7 @@ function detectTargetExpressionsInSpeech(text) {
 /* ---------- Mode A: Gemini 4 Live Real-Time Voice ---------- */
 function bindGeminiLiveControls() {
   const connectBtn = document.getElementById('live-connect-btn');
+  const reconnectBtn = document.getElementById('live-reconnect-btn');
   const muteBtn = document.getElementById('live-mute-btn');
   const manualBar = document.getElementById('live-manual-turn-bar');
   const turnBtn = document.getElementById('live-turn-btn');
@@ -1791,21 +1988,7 @@ function bindGeminiLiveControls() {
     transcriptBox.scrollTop = transcriptBox.scrollHeight;
   };
 
-  connectBtn.addEventListener('click', async () => {
-    if (liveSession) {
-      liveSession.disconnect();
-      liveSession = null;
-      // Save live transcript into freeTalkHistory for wrap-up auto-summary
-      if (liveTranscriptLog.length) {
-        progress = saveLessonProgress(lesson.id, (cur) => ({
-          ...cur,
-          freeTalkHistory: [...(cur.freeTalkHistory || []), ...liveTranscriptLog].slice(-40)
-        }));
-      }
-      showToast('실시간 음성 대화가 종료되었습니다. 마무리 노트에서 AI 자동 요약을 눌러보세요!');
-      return;
-    }
-
+  const startLiveConnection = async (resumePrevious = false) => {
     const settings = getSettings();
     if (!settings.apiKey) {
       showToast('실시간 Gemini Live를 사용하려면 ⚙️ AI 설정에서 API 키를 입력해 주세요.', true);
@@ -1813,12 +1996,16 @@ function bindGeminiLiveControls() {
       return;
     }
 
-    liveTranscriptLog = [];
+    const priorHistory = resumePrevious ? [...liveTranscriptLog] : [];
+    if (!resumePrevious) {
+      liveTranscriptLog = [];
+      liveElapsed = 0;
+      document.getElementById('live-timer').textContent = '00:00';
+    }
     liveCurrentUserEl = null;
     liveCurrentAiEl = null;
-    liveElapsed = 0;
     activeSessionTurnMode = liveTurnMode;
-    document.getElementById('live-timer').textContent = '00:00';
+    reconnectBtn?.classList.add('hidden');
 
     liveSession = new GeminiLiveSession({
       apiKey: settings.apiKey,
@@ -1850,18 +2037,47 @@ function bindGeminiLiveControls() {
       },
       onError: (msg) => {
         showToast(msg, true);
+      },
+      onUnexpectedClose: () => {
+        if (liveTranscriptLog.length > 0 && reconnectBtn) {
+          reconnectBtn.classList.remove('hidden');
+        }
       }
     });
 
     try {
       await liveSession.connect(
-        `Start our casual English chat now. Give a brief, warm greeting and ask this opening question naturally (1–2 short sentences, no need to use today's target expressions): "${lesson.freeTalk.starterQuestion}"`
+        `Start our casual English chat now. Give a brief, warm greeting and ask this opening question naturally (1–2 short sentences, no need to use today's target expressions): "${lesson.freeTalk.starterQuestion}"`,
+        priorHistory
       );
     } catch (err) {
       liveSession = null;
       updateLiveUI('disconnected');
       showToast(err.message || '마이크 권한 또는 연결에 실패했습니다.', true);
     }
+  };
+
+  connectBtn.addEventListener('click', async () => {
+    if (liveSession) {
+      liveSession.disconnect();
+      liveSession = null;
+      reconnectBtn?.classList.add('hidden');
+      // Save live transcript into freeTalkHistory for wrap-up auto-summary
+      if (liveTranscriptLog.length) {
+        progress = saveLessonProgress(lesson.id, (cur) => ({
+          ...cur,
+          freeTalkHistory: [...(cur.freeTalkHistory || []), ...liveTranscriptLog].slice(-40)
+        }));
+      }
+      showToast('실시간 음성 대화가 종료되었습니다. 마무리 노트에서 AI 자동 요약을 눌러보세요!');
+      return;
+    }
+    await startLiveConnection(false);
+  });
+
+  reconnectBtn?.addEventListener('click', async () => {
+    if (liveSession) return;
+    await startLiveConnection(true);
   });
 
   muteBtn.addEventListener('click', () => {

@@ -110,73 +110,73 @@
   "drills": [
     {
       "id": 1,
+      "prompt": "거기 두 번 가봤고 최근에 리모델링도 돼서, 주말에 한번 가보면 좋을 거야.",
+      "hint": "I've been there twice, has recently been renovated, should definitely visit this weekend",
+      "modelAnswer": "I've been there twice and it has recently been renovated, so you should definitely visit this weekend.",
+      "altAnswer": "I've been there twice—it was renovated recently, so you ought to drop by."
+    },
+    {
+      "id": 2,
       "prompt": "친구 집들이 선물로는 괜찮은 와인이나 위스키 한 병이면 절대 실패할 리가 없어.",
       "hint": "You can't go wrong with a nice bottle of wine or whiskey for a housewarming gift",
       "modelAnswer": "You can't go wrong with a nice bottle of wine or whiskey for a housewarming gift.",
       "altAnswer": "For a housewarming gift, you really can't go wrong with a good bottle of whiskey."
     },
     {
-      "id": 2,
+      "id": 3,
+      "prompt": "올해 초부터 매일 저녁에 산책을 해 왔는데, 너도 한번 해보면 정말 좋을 거야.",
+      "hint": "I've been taking evening walks since early this year, you should definitely give it a try",
+      "modelAnswer": "I've been taking evening walks since early this year, and you should definitely give it a try.",
+      "altAnswer": "I've gone for a walk every evening this year—you might really enjoy it too."
+    },
+    {
+      "id": 4,
       "prompt": "언뜻 보기엔 평범한 골목 식당인데, 알고 보면 현지인 맛집으로 유명해.",
-      "hint": "At first glance, looks ordinary, is known as a local favorite",
+      "hint": "At first glance, looks like an ordinary alley restaurant, is known as a local favorite",
       "modelAnswer": "At first glance, it looks like an ordinary alley restaurant, but it's known as a local favorite.",
       "altAnswer": "At first glance, the place seems simple, yet it's really known for amazing food."
     },
     {
-      "id": 3,
+      "id": 5,
+      "prompt": "갑자기 폭우 때문에 야외 콘서트가 취소됐대, 미리 일기예보를 확인했어야 했는데!",
+      "hint": "outdoor concert got canceled because of heavy rain, should've checked the forecast",
+      "modelAnswer": "The outdoor concert got canceled because of heavy rain—we should've checked the forecast earlier!",
+      "altAnswer": "The concert was canceled due to the storm, and I should have checked the weather first."
+    },
+    {
+      "id": 6,
       "prompt": "이번 주말엔 날씨가 따뜻할 거라니까 밖에서 최대한 알차게 보내야지!",
-      "hint": "supposed to be warm this weekend, should make the most of it outside",
+      "hint": "supposed to be warm this weekend, so we should make the most of it outdoors",
       "modelAnswer": "It's supposed to be warm this weekend, so we should make the most of it outdoors!",
       "altAnswer": "Since the weather is supposed to be nice, let's make the most of the weekend."
     },
     {
-      "id": 4,
+      "id": 7,
+      "prompt": "우리 동네에 새 빵집이 생겼는데, 벌써 소문이 나서 매일 오후면 빵이 다 팔린대.",
+      "hint": "new bakery has opened in my neighborhood, bread gets sold out every afternoon",
+      "modelAnswer": "A new bakery has opened in my neighborhood, and their bread gets sold out every afternoon.",
+      "altAnswer": "A great bakery has just opened nearby, and everything is usually sold out by afternoon."
+    },
+    {
+      "id": 8,
       "prompt": "호랑이도 제 말 하면 온다더니, 방금 네가 얘기한 그 친구한테서 전화 왔네!",
-      "hint": "Speak of the devil, friend you were just talking about is calling",
+      "hint": "Speak of the devil, the friend you were just talking about is calling",
       "modelAnswer": "Speak of the devil—the friend you were just talking about is calling right now!",
       "altAnswer": "Speak of the devil, he just called!"
     },
     {
-      "id": 5,
-      "prompt": "여러 가지를 다 고려해 보면, 지난 한 달 동안 영어 스피킹 실력이 정말 많이 늘었어.",
-      "hint": "All things considered, improved a lot over the past month",
-      "modelAnswer": "All things considered, my English speaking has really improved over the past month.",
-      "altAnswer": "All things considered, I've made great progress with my speaking this month."
-    },
-    {
-      "id": 6,
-      "prompt": "거기 두 번 가봤고 최근에 리모델링도 돼서, 주말에 한번 가보면 좋을 거야.",
-      "hint": "I've been there twice, has recently been renovated, should check it out",
-      "modelAnswer": "I've been there twice and it has recently been renovated, so you should definitely check it out this weekend.",
-      "altAnswer": "I've been there twice—it was renovated recently, so you ought to check it out."
-    },
-    {
-      "id": 7,
-      "prompt": "언뜻 보기엔 영어 문법이 복잡해 보였는데, 매일 말로 써보니까 훨씬 쉬워졌어.",
-      "hint": "At first glance, English grammar looked complicated, much easier",
-      "modelAnswer": "At first glance, English grammar looked complicated, but it has gotten much easier by speaking every day.",
-      "altAnswer": "At first glance, grammar seemed tough, yet using it out loud has made it much easier."
-    },
-    {
-      "id": 8,
-      "prompt": "예약이 꼬여서 당황하긴 했지만, 결국 남은 여행 시간을 최대한 알차게 즐겼어.",
-      "hint": "booking got mixed up, made the most of the rest of the trip",
-      "modelAnswer": "Our booking got mixed up at first, but in the end, we made the most of the rest of the trip.",
-      "altAnswer": "Even though our reservation got mixed up, we still made the most of our vacation."
-    },
-    {
       "id": 9,
-      "prompt": "메뉴 고르기 어려울 땐 여기 시그니처 파스타 고르면 절대 실패 없어.",
-      "hint": "hard to choose, can't go wrong with their signature pasta",
-      "modelAnswer": "When it's hard to choose, you can't go wrong with their signature pasta.",
-      "altAnswer": "You can't go wrong with ordering their signature pasta here."
+      "prompt": "벌써 세 시간째 요리하고 있으니 너 진짜 배고프겠다—내가 테이블 세팅 도와줄까?",
+      "hint": "You've been cooking for three hours, must be starving, could I help set the table",
+      "modelAnswer": "You've been cooking for three hours, so you must be starving—could I help set the table?",
+      "altAnswer": "Since you've been in the kitchen all afternoon, you must be tired. Could I help set up?"
     },
     {
       "id": 10,
-      "prompt": "여러 가지를 다 고려해 보면, 하루 30분이라도 꾸준히 말해보는 게 제일 효과가 좋았어.",
-      "hint": "All things considered, speaking even 30 minutes a day has paid off the most",
-      "modelAnswer": "All things considered, speaking even for 30 minutes a day has paid off the most.",
-      "altAnswer": "All things considered, sticking to speaking practice every day has been totally worth it."
+      "prompt": "여러 가지를 다 고려해 보면, 지난 한 달 동안 영어 스피킹 실력이 정말 많이 늘었어.",
+      "hint": "All things considered, my English speaking has really improved over the past month",
+      "modelAnswer": "All things considered, my English speaking has really improved over the past month.",
+      "altAnswer": "All things considered, I've made great progress with my speaking this month."
     }
   ],
   "freeTalk": {

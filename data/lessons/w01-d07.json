@@ -110,73 +110,73 @@
   "drills": [
     {
       "id": 1,
-      "prompt": "나 그 브런치 가게 두 번 가봤는데, 무조건 또 가고 싶어.",
-      "hint": "I've been to that brunch spot twice, definitely want to go back",
-      "modelAnswer": "I've been to that brunch spot twice, and I definitely want to go back.",
-      "altAnswer": "I've tried out that brunch place twice before, and I'd love to go back."
+      "prompt": "나 부산에 몇 번 가봤는데, 지난번에 갔을 때 해산물을 실컷 먹었어.",
+      "hint": "I've been to Busan a few times, last time I went, ate so much fresh seafood",
+      "modelAnswer": "I've been to Busan a few times, and last time I went, I ate so much fresh seafood.",
+      "altAnswer": "I've visited Busan several times, and on my last trip, I had amazing seafood."
     },
     {
       "id": 2,
-      "prompt": "어쩐지 거기 줄이 그렇게 길더라! 기다린 보람이 완전 있었어.",
-      "hint": "No wonder the line was so long, totally worth the wait",
-      "modelAnswer": "No wonder the line was so long! The wait was totally worth it.",
-      "altAnswer": "No wonder it was so crowded! It was definitely worth it."
+      "prompt": "나 그 브런치 가게 두 번 가봤는데, 무조건 또 가고 싶어.",
+      "hint": "I've been to that brunch spot twice, definitely want to go back",
+      "modelAnswer": "I've been to that brunch spot twice, and I definitely want to go back.",
+      "altAnswer": "I've visited that brunch place twice before, and I'd love to go back."
     },
     {
       "id": 3,
+      "prompt": "너 새로 생긴 카페 가봤어? 난 어제 갔는데 분위기가 진짜 좋더라.",
+      "hint": "Have you been to that new cafe yet, went there yesterday, vibe was really nice",
+      "modelAnswer": "Have you been to that new cafe yet? I went there yesterday, and the vibe was really nice.",
+      "altAnswer": "Have you visited the new cafe? I stopped by yesterday and loved the atmosphere."
+    },
+    {
+      "id": 4,
+      "prompt": "어쩐지 거기 줄이 그렇게 길더라! 먹어 보니까 진짜 맛있었어.",
+      "hint": "No wonder the line was so long, food was amazing",
+      "modelAnswer": "No wonder the line was so long! Once I tried it, the food was amazing.",
+      "altAnswer": "No wonder it was so crowded! The food was seriously delicious."
+    },
+    {
+      "id": 5,
+      "prompt": "나 친구들이랑 캠핑 가본 적 두 번 있는데, 지난번에는 밤에 별이 엄청 잘 보였어.",
+      "hint": "I've been camping with my friends twice, last time we went, saw so many stars",
+      "modelAnswer": "I've been camping with my friends twice, and last time we went, we saw so many stars at night.",
+      "altAnswer": "I've gone camping with friends a couple of times, and the night sky was full of stars last time."
+    },
+    {
+      "id": 6,
       "prompt": "처음엔 블랙커피가 별로였는데, 마실수록 점점 좋아졌어.",
       "hint": "didn't like black coffee at first, has really grown on me",
       "modelAnswer": "I didn't like black coffee at first, but it has really grown on me.",
       "altAnswer": "At first I wasn't a fan of black coffee, yet it's grown on me over time."
     },
     {
-      "id": 4,
-      "prompt": "짧게 줄여서 말하면, 계획은 다 틀어졌는데 결국 엄청 신나게 놀았어.",
-      "hint": "Long story short, plans changed, ended up having a blast",
-      "modelAnswer": "Long story short, our plans fell apart, but we ended up having a blast.",
-      "altAnswer": "Long story short, everything changed, yet we still had a blast."
-    },
-    {
-      "id": 5,
-      "prompt": "나 친구들이랑 캠핑 가본 적 두 번 있는데, 지난번에 갔을 때 진짜 재밌었어.",
-      "hint": "I've been camping with friends twice, last time we went, had a blast",
-      "modelAnswer": "I've been camping with my friends twice, and last time we went, we had a blast.",
-      "altAnswer": "I've gone camping with friends a couple of times, and we had a blast last time."
-    },
-    {
-      "id": 6,
-      "prompt": "너 처음엔 별로였는데 갈수록 정이 든 음식이나 취미가 있어?",
-      "hint": "something you didn't like at first, has grown on you",
-      "modelAnswer": "Is there a food or hobby you didn't like at first, but that has grown on you?",
-      "altAnswer": "Have you ever tried something you disliked at first that later grew on you?"
-    },
-    {
       "id": 7,
-      "prompt": "어쩐지 네가 그 식당을 그렇게 추천하더라! 파스타가 진짜 내 취향 딱이었어.",
-      "hint": "No wonder you recommended that restaurant, pasta really hit the spot",
-      "modelAnswer": "No wonder you recommended that restaurant so much! The pasta really hit the spot.",
-      "altAnswer": "No wonder you love that place! The pasta completely hit the spot."
+      "prompt": "나 혼자 영화관에 가본 적 몇 번 있는데, 지난 주말에도 혼자 영화 한 편 봤어.",
+      "hint": "I've been to the movies alone a few times, watched a movie last weekend too",
+      "modelAnswer": "I've been to the movies alone a few times, and I watched a great film by myself last weekend too.",
+      "altAnswer": "I've gone to the theater alone several times, and last weekend I saw a movie on my own."
     },
     {
       "id": 8,
-      "prompt": "나 부산에 몇 번 가봤는데, 갈 때마다 새로운 카페 가보는 걸 좋아해.",
-      "hint": "I've been to Busan a few times, love trying out new cafes",
-      "modelAnswer": "I've been to Busan a few times, and I love trying out new cafes whenever I go back.",
-      "altAnswer": "I've been to Busan several times, and I always enjoy trying out new cafes there."
+      "prompt": "나 야외 페스티벌에 몇 번 가봤는데, 지난 주말에 갔을 때 진짜 끝내주게 재밌게 놀았어.",
+      "hint": "I've been to outdoor festivals a few times, had a blast last weekend",
+      "modelAnswer": "I've been to outdoor festivals a few times, and we had a blast last weekend.",
+      "altAnswer": "I've gone to a few music festivals before, and last weekend I really had a blast."
     },
     {
       "id": 9,
-      "prompt": "짧게 말하면, 가격 때문에 망설였는데 사길 정말 잘했고 엄청 요긴하게 썼어.",
-      "hint": "Long story short, hesitated, never regretted, come in handy",
-      "modelAnswer": "Long story short, I hesitated because of the price, but it has really come in handy.",
-      "altAnswer": "Long story short, I almost didn't buy it, yet I've never regretted it and it's come in handy."
+      "prompt": "짧게 줄여서 말하면, 비가 와서 계획이 다 바뀌었는데 오히려 더 재밌었어.",
+      "hint": "Long story short, plans changed because of the rain, turned out even more fun",
+      "modelAnswer": "Long story short, our plans changed because of the rain, but it turned out even more fun.",
+      "altAnswer": "Long story short, the rain changed all our plans, yet we actually enjoyed it even more."
     },
     {
       "id": 10,
       "prompt": "이번 주에 영어 스피킹 연습해 본 게 지금까지 해본 공부 중에 제일 재밌었어.",
       "hint": "most fun way of studying I've ever tried",
       "modelAnswer": "Practicing English speaking this week has been the most fun way of studying I've ever tried.",
-      "altAnswer": "To be honest, this week's speaking practice is the best English study I've ever done."
+      "altAnswer": "This week's speaking practice is the best English study I've ever done."
     }
   ],
   "freeTalk": {

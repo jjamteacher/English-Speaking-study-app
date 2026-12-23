@@ -110,73 +110,73 @@
   "drills": [
     {
       "id": 1,
-      "prompt": "운동을 시작한 이후로 잠을 훨씬 더 잘 자고 있어.",
-      "hint": "I've slept much better since I started working out",
-      "modelAnswer": "I've slept much better since I started working out.",
-      "altAnswer": "I've been sleeping so much better since I began working out."
-    },
-    {
-      "id": 2,
-      "prompt": "지금까지는 주 3회 운동 목표를 잘 따라가고 있어.",
-      "hint": "So far, I've kept up with my goal of working out three times a week",
-      "modelAnswer": "So far, I've kept up with my goal of working out three times a week.",
-      "altAnswer": "So far, I've managed to keep up with working out three times a week."
-    },
-    {
-      "id": 3,
-      "prompt": "건강을 유지하려고 몇 달째 꾸준히 걷고 있어.",
-      "hint": "I've been walking regularly for a few months to stay in shape",
-      "modelAnswer": "I've been walking regularly for a few months to stay in shape.",
-      "altAnswer": "To stay in shape, I've been going on walks for several months."
-    },
-    {
-      "id": 4,
-      "prompt": "한 달 넘게 주말에 늦잠을 한 번도 못 자봤어.",
-      "hint": "I haven't slept in on the weekend for over a month",
-      "modelAnswer": "I haven't slept in on the weekend for over a month.",
-      "altAnswer": "I haven't been able to sleep in on weekends for more than a month."
-    },
-    {
-      "id": 5,
-      "prompt": "겨울이 온 이후로 야외 운동을 꾸준히 이어가기가 힘들었어.",
-      "hint": "hard to keep up with outdoor workouts since winter started",
-      "modelAnswer": "It's been hard to keep up with outdoor workouts since winter started.",
-      "altAnswer": "I've struggled to keep up with exercising outside since it got cold."
-    },
-    {
-      "id": 6,
       "prompt": "새해가 시작된 이후로 매일 스트레칭을 하고 있어.",
       "hint": "I've been stretching every day since the new year began",
       "modelAnswer": "I've been stretching every day since the new year began.",
       "altAnswer": "Since the new year started, I've done stretching every single day."
     },
     {
-      "id": 7,
-      "prompt": "지금까지는 이번 주에 패스트푸드를 한 번도 안 먹었어.",
-      "hint": "So far, I haven't eaten fast food at all this week",
-      "modelAnswer": "So far, I haven't eaten fast food at all this week.",
-      "altAnswer": "So far this week, I haven't had any fast food."
+      "id": 2,
+      "prompt": "운동을 시작한 이후로 잠을 훨씬 더 잘 자고 있어.",
+      "hint": "I've slept much better since I started working out",
+      "modelAnswer": "I've slept much better since I started working out.",
+      "altAnswer": "I've been sleeping so much better since I began working out."
     },
     {
-      "id": 8,
+      "id": 3,
       "prompt": "야식을 끊은 이후로 아침에 훨씬 가볍게 일어나고 있어.",
       "hint": "felt much lighter in the morning since I stopped eating late",
       "modelAnswer": "I've felt much lighter in the mornings since I stopped eating late at night.",
       "altAnswer": "Since I quit late-night snacks, I've been waking up feeling much better."
     },
     {
+      "id": 4,
+      "prompt": "건강을 유지하려고 몇 달째 꾸준히 걷고 있어.",
+      "hint": "I've been walking regularly for a few months to stay in shape",
+      "modelAnswer": "I've been walking regularly for a few months to stay in shape.",
+      "altAnswer": "To stay in shape, I've been going on walks for several months."
+    },
+    {
+      "id": 5,
+      "prompt": "이 동네로 이사 온 이후로 공원에서 자주 조깅하고 있어.",
+      "hint": "I've been jogging in the park often since I moved to this neighborhood",
+      "modelAnswer": "I've been jogging in the park often since I moved to this neighborhood.",
+      "altAnswer": "Since I moved here, I've gone jogging at the park pretty often."
+    },
+    {
+      "id": 6,
+      "prompt": "겨울이 온 이후로 야외 러닝을 꾸준히 따라가기가 힘들었어.",
+      "hint": "hard to keep up with outdoor running since winter started",
+      "modelAnswer": "It's been hard to keep up with outdoor running since winter started.",
+      "altAnswer": "I've struggled to keep up with running outside since it got cold."
+    },
+    {
+      "id": 7,
+      "prompt": "물을 더 많이 마시기 시작한 이후로 피부가 훨씬 좋아졌어.",
+      "hint": "My skin has gotten much better since I started drinking more water",
+      "modelAnswer": "My skin has gotten much better since I started drinking more water.",
+      "altAnswer": "Since I began drinking more water, my skin has looked a lot healthier."
+    },
+    {
+      "id": 8,
+      "prompt": "한 달 넘게 주말에 늦잠을 한 번도 못 자봤어.",
+      "hint": "I haven't slept in on the weekend for over a month",
+      "modelAnswer": "I haven't slept in on the weekend for over a month.",
+      "altAnswer": "I haven't been able to sleep in on weekends for more than a month."
+    },
+    {
       "id": 9,
-      "prompt": "이번 일요일에는 알람 끄고 푹 늦잠 자고 싶어.",
-      "hint": "turn off my alarm and sleep in this Sunday",
-      "modelAnswer": "This Sunday, I really want to turn off my alarm and sleep in.",
-      "altAnswer": "I'm looking forward to turning off my alarm and sleeping in this Sunday."
+      "prompt": "새해 다짐을 세운 이후로 매일 만 보씩 걸어왔어.",
+      "hint": "I've walked ten thousand steps every day since I made my New Year's resolution",
+      "modelAnswer": "I've walked ten thousand steps every day since I made my New Year's resolution.",
+      "altAnswer": "Since I set my New Year's goal, I've been walking ten thousand steps a day."
     },
     {
       "id": 10,
-      "prompt": "지금까지 건강 관리하면서 체력이 진짜 많이 좋아졌어.",
-      "hint": "So far, gotten in much better shape",
-      "modelAnswer": "So far, I've gotten in much better shape by taking care of my health.",
-      "altAnswer": "So far, my stamina has really improved since I started staying in shape."
+      "prompt": "지금까지는 이번 주에 패스트푸드를 한 번도 안 먹었어.",
+      "hint": "So far, I haven't eaten fast food at all this week",
+      "modelAnswer": "So far, I haven't eaten fast food at all this week.",
+      "altAnswer": "So far this week, I haven't had any fast food."
     }
   ],
   "freeTalk": {

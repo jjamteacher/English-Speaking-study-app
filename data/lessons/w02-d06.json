@@ -124,59 +124,59 @@
     },
     {
       "id": 3,
+      "prompt": "너 위스키에 관심 가진 지 얼마나 됐어?",
+      "hint": "How long have you been into whiskey",
+      "modelAnswer": "How long have you been into whiskey?",
+      "altAnswer": "How long have you been collecting whiskey?"
+    },
+    {
+      "id": 4,
       "prompt": "주말 내내 넷플릭스 새 드라마를 정주행하고 있어.",
       "hint": "I've been binge-watching a new Netflix drama all weekend",
       "modelAnswer": "I've been binge-watching a new Netflix drama all weekend.",
       "altAnswer": "I've been binge-watching this new series on Netflix all weekend."
     },
     {
-      "id": 4,
+      "id": 5,
+      "prompt": "난 대학생 때부터 한국 영화를 엄청 좋아해 왔어.",
+      "hint": "I've loved Korean movies since I was in college",
+      "modelAnswer": "I've loved Korean movies since I was in college.",
+      "altAnswer": "I've been a huge fan of Korean movies since college."
+    },
+    {
+      "id": 6,
       "prompt": "지난주부터 이 게임에 완전히 꽂혔어.",
       "hint": "I've been totally hooked on this game since last week",
       "modelAnswer": "I've been totally hooked on this game since last week.",
       "altAnswer": "Since last week, I've been completely hooked on this game."
     },
     {
-      "id": 5,
-      "prompt": "지금 생각해 보니까, 나 위스키에 관심 가진 지 벌써 3년 됐네.",
-      "hint": "Now that I think about it, been into whiskey for three years already",
-      "modelAnswer": "Now that I think about it, I've been into whiskey for three years already.",
-      "altAnswer": "Now that I think about it, it's already been three years since I got into whiskey."
+      "id": 7,
+      "prompt": "너 그 드라마 본 지 얼마나 됐어? 재밌어?",
+      "hint": "How long have you been watching that drama, is it good",
+      "modelAnswer": "How long have you been watching that drama? Is it good?",
+      "altAnswer": "How long have you been following that show? Are you enjoying it?"
     },
     {
-      "id": 6,
+      "id": 8,
       "prompt": "아무리 바빠도 주말엔 내 취미 생활 할 시간을 일부러 내고 있어.",
       "hint": "no matter how busy, been making time for my hobbies on weekends",
       "modelAnswer": "No matter how busy I get, I've been making time for my hobbies on weekends.",
       "altAnswer": "Even when I'm busy, I've tried to make time for my hobbies every weekend."
     },
     {
-      "id": 7,
-      "prompt": "너 그 시리즈 이미 다 정주행 끝냈어?",
-      "hint": "Have you already finished binge-watching that series",
-      "modelAnswer": "Have you already finished binge-watching that series?",
-      "altAnswer": "Have you already binge-watched the whole season?"
-    },
-    {
-      "id": 8,
-      "prompt": "요즘 영화 볼 시간을 거의 못 냈어.",
-      "hint": "haven't really made time for watching movies lately",
-      "modelAnswer": "I haven't really made time for watching movies lately.",
-      "altAnswer": "Lately, I haven't had much time to watch movies."
-    },
-    {
       "id": 9,
-      "prompt": "지금 생각해 보니까, 나 영어 스피킹 공부 꾸준히 한 지 벌써 2주째야.",
-      "hint": "Now that I think about it, been practicing English speaking for two weeks",
-      "modelAnswer": "Now that I think about it, I've been practicing English speaking for two weeks already.",
-      "altAnswer": "Now that I think about it, I've kept up with my English speaking practice for two weeks."
+      "prompt": "요즘 너무 바빠서 몇 주째 영화관에 못 갔어.",
+      "hint": "so busy that I haven't been to a movie theater for weeks",
+      "modelAnswer": "I've been so busy that I haven't been to a movie theater for weeks.",
+      "altAnswer": "I haven't gone to the movies for a few weeks because I've been really busy."
     },
     {
       "id": 10,
-      "prompt": "요즘 요리 유튜브 채널에 완전히 꽂혀서 매일 보고 있어.",
-      "hint": "I've been hooked on a cooking YouTube channel lately, watching it every day",
-      "modelAnswer": "I've been totally hooked on a cooking YouTube channel lately, so I watch it every day.",
-      "altAnswer": "Lately, I've been hooked on cooking videos on YouTube."
+      "prompt": "지금 생각해 보니까, 나 위스키에 관심 가진 지 벌써 3년 됐네.",
+      "hint": "Now that I think about it, been into whiskey for three years already",
+      "modelAnswer": "Now that I think about it, I've been into whiskey for three years already.",
+      "altAnswer": "Now that I think about it, it's already been three years since I got into whiskey."
     }
   ],
   "freeTalk": {

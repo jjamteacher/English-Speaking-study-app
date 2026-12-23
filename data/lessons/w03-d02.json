@@ -117,66 +117,66 @@
     },
     {
       "id": 2,
+      "prompt": "갑자기 안개가 짙게 껴서 기차가 한 시간이나 연착됐어.",
+      "hint": "train got delayed by an hour because of the thick fog",
+      "modelAnswer": "Our train got delayed by an hour because of the thick fog.",
+      "altAnswer": "Because the fog got so thick, the train got delayed for an hour."
+    },
+    {
+      "id": 3,
       "prompt": "주말에 가기로 한 골프 라운딩이 비 때문에 취소돼 버렸어.",
       "hint": "weekend golf round got canceled because of the rain",
       "modelAnswer": "Our weekend golf round got canceled because of the rain.",
       "altAnswer": "The golf outing we planned for the weekend got canceled due to rain."
     },
     {
-      "id": 3,
+      "id": 4,
+      "prompt": "우산을 안 챙겼는데 갑자기 소나기를 만나서 옷이 다 젖었어.",
+      "hint": "didn't bring an umbrella, got caught in a sudden shower and got soaked",
+      "modelAnswer": "I didn't bring an umbrella, so I got caught in a sudden shower and got soaked.",
+      "altAnswer": "Without an umbrella, we got caught in the rain and got completely soaked."
+    },
+    {
+      "id": 5,
       "prompt": "집에 돌아오는 길에 고속도로 교통체증에 두 시간이나 갇혀 있었어.",
       "hint": "were stuck in highway traffic for two hours on the way home",
       "modelAnswer": "We were stuck in highway traffic for two hours on the way home.",
       "altAnswer": "On our way back home, we got stuck in traffic for two hours."
     },
     {
-      "id": 4,
+      "id": 6,
+      "prompt": "핸드폰 배터리가 꺼져서 낯선 동네에서 잠깐 길을 잃었어.",
+      "hint": "phone battery died, got lost in an unfamiliar neighborhood for a bit",
+      "modelAnswer": "My phone battery died, so I got lost in an unfamiliar neighborhood for a bit.",
+      "altAnswer": "When my phone died, we got lost in a new part of town."
+    },
+    {
+      "id": 7,
       "prompt": "연휴라서 공항이 여행객들로 발 디딜 틈 없이 꽉 찼더라.",
       "hint": "airport was packed with travelers because of the holiday",
       "modelAnswer": "Because it was a holiday, the airport was packed with travelers.",
       "altAnswer": "The airport was totally packed with holiday travelers."
     },
     {
-      "id": 5,
-      "prompt": "문제는 말이야, 호텔 체크인 시간이 갑자기 한 시간 미뤄진 거야.",
-      "hint": "The thing is, hotel check-in time got pushed back by an hour",
-      "modelAnswer": "The thing is, our hotel check-in time suddenly got pushed back by an hour.",
-      "altAnswer": "The thing is, check-in at the hotel got pushed back an hour."
-    },
-    {
-      "id": 6,
-      "prompt": "강풍 때문에 제주도 가는 배편이 취소된 적 있어?",
-      "hint": "Has your ferry to Jeju ever gotten canceled because of strong winds",
-      "modelAnswer": "Has your ferry to Jeju ever gotten canceled because of strong winds?",
-      "altAnswer": "Have you ever had a ferry to Jeju get canceled due to strong wind?"
-    },
-    {
-      "id": 7,
-      "prompt": "그 야시장은 금요일 밤마다 관광객들로 엄청 북적여.",
-      "hint": "night market is packed with tourists every Friday night",
-      "modelAnswer": "That night market is packed with tourists every Friday night.",
-      "altAnswer": "Every Friday night, that night market gets packed with visitors."
-    },
-    {
       "id": 8,
-      "prompt": "교통체증에 갇혀서 영화 시작 부분을 놓쳐버렸어.",
-      "hint": "got stuck in traffic, missed the beginning of the movie",
-      "modelAnswer": "We got stuck in traffic, so we missed the beginning of the movie.",
-      "altAnswer": "Because we were stuck in traffic, we missed out on the start of the movie."
+      "prompt": "운 좋게 비행기 좌석이 창가 자리로 업그레이드됐어.",
+      "hint": "luckily, seat on the flight got upgraded to a window seat",
+      "modelAnswer": "Luckily, my seat on the flight got upgraded to a window seat.",
+      "altAnswer": "I got lucky and my seat got upgraded to a nicer spot by the window."
     },
     {
       "id": 9,
-      "prompt": "문제는, 원래 예약한 투어가 취소돼서 계획을 다 바꿔야 했던 거야.",
-      "hint": "The thing is, tour we booked got canceled, had to change all our plans",
-      "modelAnswer": "The thing is, the tour we booked got canceled, so we had to change all our plans.",
-      "altAnswer": "The thing is, our tour got canceled and we ended up changing our whole schedule."
+      "prompt": "문제는 말이야, 환승하는 과정에서 내 캐리어가 분실돼 버린 거야.",
+      "hint": "The thing is, my suitcase got lost during the layover",
+      "modelAnswer": "The thing is, my suitcase got lost during the layover.",
+      "altAnswer": "The thing is, my luggage got lost while we were transferring flights."
     },
     {
       "id": 10,
-      "prompt": "다행히 저녁 약속이 30분 미뤄져서 제시간에 도착할 수 있었어.",
-      "hint": "dinner plan got pushed back by 30 minutes, arrived on time",
-      "modelAnswer": "Luckily, our dinner plan got pushed back by 30 minutes, so I made it on time.",
-      "altAnswer": "Thankfully, dinner got pushed back half an hour, so I wasn't late."
+      "prompt": "도로 공사 때문에 버스가 다른 길로 우회해서 생각보다 오래 걸렸어.",
+      "hint": "bus got rerouted because of road construction, took longer than expected",
+      "modelAnswer": "The bus got rerouted because of road construction, so it took longer than expected.",
+      "altAnswer": "Due to road work, our bus got diverted and the ride took much longer."
     }
   ],
   "freeTalk": {

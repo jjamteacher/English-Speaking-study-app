@@ -110,73 +110,73 @@
   "drills": [
     {
       "id": 1,
-      "prompt": "사실, 나 집에서 파스타 소스를 처음부터 직접 만들어 본 적 있어.",
-      "hint": "Actually, I've made pasta sauce from scratch at home before",
-      "modelAnswer": "Actually, I've made pasta sauce from scratch at home before.",
-      "altAnswer": "Actually, I've tried making pasta sauce from scratch at home."
+      "prompt": "너 집에서 손님들한테 직접 요리해 준 적 있어?",
+      "hint": "Have you ever cooked a meal for guests at home",
+      "modelAnswer": "Have you ever cooked a meal for guests at home?",
+      "altAnswer": "Have you ever made dinner for your friends at home?"
     },
     {
       "id": 2,
+      "prompt": "나 집에서 파스타 소스를 처음부터 직접 만들어 본 적 몇 번 있어.",
+      "hint": "I've made pasta sauce from scratch at home a few times",
+      "modelAnswer": "I've made pasta sauce from scratch at home a few times.",
+      "altAnswer": "I've tried making pasta sauce from scratch a couple of times."
+    },
+    {
+      "id": 3,
+      "prompt": "나 전에 스테이크를 너무 오래 구워서 태워 먹은 적 두어 번 있어.",
+      "hint": "I've burned steak a couple of times before",
+      "modelAnswer": "I've burned steak a couple of times before because I cooked it too long.",
+      "altAnswer": "I've overcooked a steak a few times before."
+    },
+    {
+      "id": 4,
       "prompt": "너 유튜브 레시피 보고 요리하다가 완전히 망쳐본 적 있어?",
-      "hint": "Have you ever messed up a dish while following a YouTube recipe",
+      "hint": "Have you ever completely messed up a dish while following a YouTube recipe",
       "modelAnswer": "Have you ever completely messed up a dish while following a YouTube recipe?",
       "altAnswer": "Have you ever totally messed up cooking with a YouTube recipe?"
     },
     {
-      "id": 3,
-      "prompt": "나 전에 스테이크 구웠다가 몇 번 망쳐봤어.",
-      "hint": "I've messed up cooking steak a few times before",
-      "modelAnswer": "I've messed up cooking steak a few times before.",
-      "altAnswer": "I've ruined a steak a couple of times before."
+      "id": 5,
+      "prompt": "나 볶음밥에 소금을 너무 많이 넣어서 엄청 짜게 만든 적 있어.",
+      "hint": "I've made fried rice way too salty by putting too much salt in it",
+      "modelAnswer": "I've made fried rice way too salty by putting too much salt in it.",
+      "altAnswer": "I've added way too much salt to fried rice before."
     },
     {
-      "id": 4,
+      "id": 6,
+      "prompt": "나 에어프라이어로 삼겹살 구워본 적 있는데, 의외로 엄청 맛있게 나왔어.",
+      "hint": "I've cooked pork belly in an air fryer before, turned out amazing",
+      "modelAnswer": "I've cooked pork belly in an air fryer before, and it turned out amazing.",
+      "altAnswer": "I've tried making pork belly in an air fryer, and it turned out surprisingly well."
+    },
+    {
+      "id": 7,
+      "prompt": "너 밀키트 없이 김치찌개 끓여본 적 있어?",
+      "hint": "Have you ever made kimchi stew without using a meal kit",
+      "modelAnswer": "Have you ever made kimchi stew without using a meal kit?",
+      "altAnswer": "Have you ever cooked kimchi stew on your own without a meal kit?"
+    },
+    {
+      "id": 8,
       "prompt": "빵을 직접 구워본 적은 한 번도 없는데, 이번 주말에 한번 도전해 보고 싶어.",
-      "hint": "I've never baked bread, give it a shot this weekend",
+      "hint": "I've never baked bread, want to give it a shot this weekend",
       "modelAnswer": "I've never baked bread myself, but I want to give it a shot this weekend.",
       "altAnswer": "I've never tried baking bread before, so I want to give it a shot this weekend."
     },
     {
-      "id": 5,
-      "prompt": "사실 난 요리를 잘 못하는데, 지난번에 만든 카레는 의외로 진짜 잘 나왔어.",
-      "hint": "Actually, not great at cooking, curry, turned out really well",
-      "modelAnswer": "Actually, I'm not great at cooking, but the curry I made last time turned out really well.",
-      "altAnswer": "Actually, I'm not a good cook, yet my curry turned out surprisingly well last time."
-    },
-    {
-      "id": 6,
-      "prompt": "너 집에서 손님들한테 직접 요리해 준 적 있어?",
-      "hint": "Have you ever cooked a meal for guests at home",
-      "modelAnswer": "Have you ever cooked a meal for guests at home?",
-      "altAnswer": "Have you ever made dinner from scratch for your friends at home?"
-    },
-    {
-      "id": 7,
-      "prompt": "나 볶음밥에 소금을 너무 많이 넣어서 망쳐본 적 있어.",
-      "hint": "I've messed up fried rice by putting too much salt in it",
-      "modelAnswer": "I've messed up fried rice by putting too much salt in it.",
-      "altAnswer": "I've ruined fried rice before because I added way too much salt."
-    },
-    {
-      "id": 8,
-      "prompt": "밀키트 없이 김치찌개를 처음부터 직접 끓여본 적 있어?",
-      "hint": "Have you ever made kimchi stew from scratch without a meal kit",
-      "modelAnswer": "Have you ever made kimchi stew from scratch without a meal kit?",
-      "altAnswer": "Have you ever cooked kimchi stew completely from scratch?"
-    },
-    {
       "id": 9,
-      "prompt": "사실 나 에어프라이어로 삼겹살 구워본 적 두어 번 있는데, 엄청 맛있게 나왔어.",
-      "hint": "Actually, I've cooked pork belly in an air fryer a couple of times, turned out amazing",
-      "modelAnswer": "Actually, I've cooked pork belly in an air fryer a couple of times, and it turned out amazing.",
-      "altAnswer": "Actually, I've tried making pork belly in an air fryer, and it turned out so good."
+      "prompt": "나 집에서 쿠키 구워본 적은 한 번도 없는데, 언젠가 꼭 해보고 싶어.",
+      "hint": "I've never tried baking cookies at home, want to try it someday",
+      "modelAnswer": "I've never tried baking cookies at home, but I really want to try it someday.",
+      "altAnswer": "I've never baked cookies myself, yet I'd love to try making them one day."
     },
     {
       "id": 10,
-      "prompt": "실패할까 봐 걱정은 되지만, 홈베이킹은 꼭 한번 도전해 보고 싶어.",
-      "hint": "worried I might mess it up, really want to give home baking a shot",
-      "modelAnswer": "I'm a bit worried I might mess it up, but I really want to give home baking a shot.",
-      "altAnswer": "Even though I'm afraid of messing it up, I'd love to give home baking a shot."
+      "prompt": "사실, 나 집에서 리조또 만들어 본 적 한 번 있는데 생각보다 쉬웠어.",
+      "hint": "Actually, I've tried making risotto at home once, easier than I thought",
+      "modelAnswer": "Actually, I've tried making risotto at home once, and it was easier than I thought.",
+      "altAnswer": "Actually, I've cooked risotto at home before, and it wasn't as hard as I expected."
     }
   ],
   "freeTalk": {

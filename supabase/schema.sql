@@ -68,7 +68,22 @@ create policy "Users can view own daily API usage"
   on public.api_usage_daily for select
   using (auth.uid() = user_id);
 
--- 4. Atomic allowlist + daily quota check & increment RPC (called by Edge Functions via service_role)
+-- 4. Invite / signup approval requests (managed via access-control Edge Function; zero direct client access)
+create table if not exists public.access_requests (
+  id uuid primary key default gen_random_uuid(),
+  email text not null unique,
+  display_name text not null default '',
+  note text not null default '',
+  status text not null default 'pending' check (status in ('pending', 'approved', 'rejected')),
+  created_at timestamptz not null default now(),
+  reviewed_at timestamptz
+);
+
+alter table public.access_requests enable row level security;
+revoke all on public.access_requests from public, anon, authenticated;
+grant all on public.access_requests to service_role;
+
+-- 5. Atomic allowlist + daily quota check & increment RPC (called by Edge Functions via service_role)
 create or replace function public.check_and_increment_usage(
   p_user_id uuid,
   p_email text,

@@ -268,3 +268,69 @@ export async function invokeGeminiProxy(body) {
 export async function requestLiveEphemeralToken() {
   return callEdgeFunction('gemini-live-token', {});
 }
+
+/* ========================================================================
+ * Invite-Only Access Control & In-App Admin Approval
+ * ======================================================================== */
+const ADMIN_EMAILS = new Set(['agasu4514@gmail.com']);
+
+export function isCurrentUserAdmin() {
+  const email = (currentSession?.user?.email || '').trim().toLowerCase();
+  return Boolean(email && ADMIN_EMAILS.has(email));
+}
+
+async function callPublicEdgeFunction(fnName, body = {}) {
+  if (!isSupabaseConfigured()) throw new Error('Supabase가 설정되지 않았습니다.');
+  const url = `${SUPABASE_URL.trim().replace(/\/$/, '')}/functions/v1/${fnName}`;
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      apikey: SUPABASE_ANON_KEY.trim()
+    },
+    body: JSON.stringify(body)
+  });
+  let parsed = null;
+  try {
+    parsed = await res.json();
+  } catch {
+    parsed = null;
+  }
+  if (!res.ok) {
+    throw new Error(parsed?.error?.message || `요청 처리 실패 (${res.status})`);
+  }
+  return parsed;
+}
+
+export async function checkSignupAllowed(email) {
+  return callPublicEdgeFunction('access-control', { action: 'check_signup', email });
+}
+
+export async function submitAccessRequest({ email, displayName = '', note = '' }) {
+  return callPublicEdgeFunction('access-control', {
+    action: 'submit_request',
+    email,
+    displayName,
+    note
+  });
+}
+
+export async function fetchAdminAccessSummary() {
+  return callEdgeFunction('access-control', { action: 'admin_summary' });
+}
+
+export async function adminApproveMember({ email, displayName = '' }) {
+  return callEdgeFunction('access-control', {
+    action: 'admin_approve',
+    email,
+    displayName
+  });
+}
+
+export async function adminRejectRequest(email) {
+  return callEdgeFunction('access-control', { action: 'admin_reject', email });
+}
+
+export async function adminToggleMember(email, enabled) {
+  return callEdgeFunction('access-control', { action: 'admin_toggle_member', email, enabled });
+}

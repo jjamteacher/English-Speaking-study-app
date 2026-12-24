@@ -12,9 +12,16 @@ import {
   initSupabaseAuth,
   getCurrentUser,
   getSharedAccessInfo,
+  isCurrentUserAdmin,
   signInWithEmail,
   signUpWithEmail,
-  signOutSupabase
+  signOutSupabase,
+  checkSignupAllowed,
+  submitAccessRequest,
+  fetchAdminAccessSummary,
+  adminApproveMember,
+  adminRejectRequest,
+  adminToggleMember
 } from './supabase-client.js';
 import { icon } from './icons.js';
 
@@ -952,6 +959,26 @@ export function mountAuthModal({ onAuthChange = () => {} } = {}) {
             로그인하기
           </button>
         </form>
+
+        <!-- Invite-only signup request panel (shown when unregistered email attempts signup) -->
+        <div id="auth-request-box" class="hidden rounded-2xl bg-amber-50/80 border border-amber-200 p-4 space-y-3">
+          <div class="space-y-1">
+            <h3 class="text-xs font-extrabold text-amber-900">📩 초대 승인 전용 서비스입니다</h3>
+            <p id="auth-request-desc" class="text-[11px] text-amber-800 leading-relaxed">
+              등록된 멤버만 가입할 수 있습니다. 아래에 이름과 간단한 메모를 남겨주시면 관리자가 앱에서 바로 승인해 드립니다.
+            </p>
+          </div>
+          <div id="auth-request-fields" class="space-y-2">
+            <input id="auth-req-name" type="text" maxlength="40" placeholder="이름 또는 닉네임 (예: 홍길동)"
+              class="w-full rounded-xl border border-amber-300 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-amber-400/40" />
+            <input id="auth-req-note" type="text" maxlength="160" placeholder="간단 메모 (선택 · 예: 지인입니다!)"
+              class="w-full rounded-xl border border-amber-300 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-amber-400/40" />
+            <button id="auth-req-submit-btn" type="button"
+              class="w-full py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-bold transition">
+              관리자에게 가입 승인 요청 보내기
+            </button>
+          </div>
+        </div>
       </div>
 
       <div id="auth-logged-in-view" class="hidden p-6 space-y-4">
@@ -984,10 +1011,18 @@ export function mountAuthModal({ onAuthChange = () => {} } = {}) {
   const submitBtn = modal.querySelector('#auth-submit-btn');
   const errBox = modal.querySelector('#auth-error-msg');
   const pwInput = modal.querySelector('#auth-password');
+  const reqBox = modal.querySelector('#auth-request-box');
+  const reqDesc = modal.querySelector('#auth-request-desc');
+  const reqFields = modal.querySelector('#auth-request-fields');
+  const reqNameInput = modal.querySelector('#auth-req-name');
+  const reqNoteInput = modal.querySelector('#auth-req-note');
+  const reqSubmitBtn = modal.querySelector('#auth-req-submit-btn');
+  let pendingReqEmail = '';
 
   const setMode = (next) => {
     mode = next;
     errBox.classList.add('hidden');
+    reqBox.classList.add('hidden');
     tabIn.className =
       mode === 'signin'
         ? 'py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm transition'
@@ -1003,9 +1038,38 @@ export function mountAuthModal({ onAuthChange = () => {} } = {}) {
   tabIn.addEventListener('click', () => setMode('signin'));
   tabUp.addEventListener('click', () => setMode('signup'));
 
+  reqSubmitBtn.addEventListener('click', async () => {
+    const email = pendingReqEmail || modal.querySelector('#auth-email').value.trim();
+    if (!email) return;
+    reqSubmitBtn.disabled = true;
+    reqSubmitBtn.textContent = '요청 전송 중...';
+    try {
+      const res = await submitAccessRequest({
+        email,
+        displayName: reqNameInput.value.trim(),
+        note: reqNoteInput.value.trim()
+      });
+      if (res.alreadyAllowed) {
+        reqBox.classList.add('hidden');
+        showToast('✓ 이미 승인된 이메일입니다! 위 [계정 만들기] 버튼을 다시 눌러주세요.');
+      } else {
+        reqFields.classList.add('hidden');
+        reqDesc.textContent = `✓ ${email} 승인 요청이 관리자에게 전달되었습니다! 관리자가 앱에서 승인하면 바로 가입하실 수 있습니다.`;
+        showToast('📩 관리자에게 가입 승인 요청을 보냈습니다!');
+      }
+    } catch (err) {
+      errBox.textContent = err.message || '요청 전송 중 오류가 발생했습니다.';
+      errBox.classList.remove('hidden');
+    } finally {
+      reqSubmitBtn.disabled = false;
+      reqSubmitBtn.textContent = '관리자에게 가입 승인 요청 보내기';
+    }
+  });
+
   modal.querySelector('#auth-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     errBox.classList.add('hidden');
+    reqBox.classList.add('hidden');
     const email = modal.querySelector('#auth-email').value.trim();
     const password = pwInput.value;
     submitBtn.disabled = true;
@@ -1017,6 +1081,21 @@ export function mountAuthModal({ onAuthChange = () => {} } = {}) {
         showToast('✓ 로그인되었습니다! 클라우드 학습 데이터를 동기화합니다.');
         closeModal();
       } else {
+        // Invite-only gate: check allowlist before creating auth user
+        const check = await checkSignupAllowed(email);
+        if (!check.allowed) {
+          pendingReqEmail = email;
+          reqBox.classList.remove('hidden');
+          if (check.requestStatus === 'pending') {
+            reqFields.classList.add('hidden');
+            reqDesc.textContent = `⏳ ${email} 계정은 이미 가입 승인 대기 중입니다. 관리자가 앱에서 승인한 뒤 다시 시도해 주세요!`;
+          } else {
+            reqFields.classList.remove('hidden');
+            reqDesc.textContent = `${email}은(는) 아직 초대 명단에 없습니다. 이름과 간단한 메모를 남기면 관리자가 앱에서 바로 승인해 드립니다.`;
+          }
+          return;
+        }
+
         const res = await signUpWithEmail(email, password);
         if (res.needsEmailConfirm) {
           showToast('가입 완료! 이메일 받은편지함에서 인증 링크를 클릭한 뒤 로그인해 주세요.');
@@ -1091,9 +1170,45 @@ export function openAuthModal() {
 
 export function bindAuthHeader({ buttonEl = null, onAuthChange = () => {} } = {}) {
   mountAuthModal({ onAuthChange });
+  mountAdminModal();
+
+  const adminBtn = document.getElementById('admin-panel-btn');
   if (!isSupabaseConfigured()) {
     buttonEl?.classList.add('hidden');
+    adminBtn?.classList.add('hidden');
     return;
+  }
+
+  const refreshAdminBadge = async () => {
+    if (!adminBtn) return;
+    if (!isCurrentUserAdmin()) {
+      adminBtn.classList.add('hidden');
+      return;
+    }
+    adminBtn.classList.remove('hidden');
+    try {
+      const data = await fetchAdminAccessSummary();
+      const pendingCount = (data?.pendingRequests || []).length;
+      if (pendingCount > 0) {
+        adminBtn.className =
+          'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 transition';
+        adminBtn.textContent = `🔔 승인 대기 ${pendingCount}`;
+      } else {
+        adminBtn.className =
+          'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 transition';
+        adminBtn.textContent = '👥 멤버';
+      }
+      adminBtn.title = '관리자 가입 승인 & 공유 AI 멤버 관리';
+    } catch {
+      adminBtn.className =
+        'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 transition';
+      adminBtn.textContent = '👥 멤버';
+    }
+  };
+
+  if (adminBtn && !adminBtn.dataset.bound) {
+    adminBtn.dataset.bound = '1';
+    adminBtn.addEventListener('click', () => openAdminModal(refreshAdminBadge));
   }
 
   const renderBtn = (user, info) => {
@@ -1116,6 +1231,210 @@ export function bindAuthHeader({ buttonEl = null, onAuthChange = () => {} } = {}
   buttonEl?.addEventListener('click', openAuthModal);
   initSupabaseAuth((user, info) => {
     renderBtn(user, info);
+    refreshAdminBadge();
     onAuthChange(user, info);
   });
+}
+
+/* ========================================================================
+ * In-App Admin Approval & Member Management Modal (agasu4514@gmail.com only)
+ * ======================================================================== */
+let adminRefreshCallback = null;
+
+function mountAdminModal() {
+  if (document.getElementById('admin-modal')) return;
+  const modal = document.createElement('div');
+  modal.id = 'admin-modal';
+  modal.className =
+    'hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4';
+  modal.innerHTML = `
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">👥 가입 승인 &amp; 공유 AI 멤버 관리</h2>
+          <p class="text-xs text-slate-500 mt-0.5">승인된 이메일만 회원가입과 공유 AI 기능을 사용할 수 있습니다.</p>
+        </div>
+        <button id="close-admin-btn" type="button" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 flex items-center justify-center text-lg">✕</button>
+      </div>
+
+      <div class="p-6 space-y-5 max-h-[74vh] overflow-y-auto">
+        <!-- Pending Requests -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">🔔 승인 대기 요청</h3>
+            <button id="admin-reload-btn" type="button" class="text-xs font-semibold text-indigo-600 hover:underline">새로고침</button>
+          </div>
+          <div id="admin-pending-list" class="space-y-2 text-xs text-slate-500">불러오는 중...</div>
+        </div>
+
+        <!-- Quick Add Member -->
+        <form id="admin-add-form" class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-2">
+          <span class="text-xs font-bold text-slate-700 block">➕ 새 멤버 직접 사전 등록</span>
+          <div class="grid sm:grid-cols-5 gap-2">
+            <input id="admin-add-email" type="email" required placeholder="friend@gmail.com"
+              class="sm:col-span-3 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+            <input id="admin-add-name" type="text" maxlength="40" placeholder="이름(선택)"
+              class="sm:col-span-1 rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+            <button type="submit"
+              class="sm:col-span-1 rounded-lg bg-slate-900 hover:bg-indigo-600 text-white text-xs font-bold py-2 transition">
+              추가
+            </button>
+          </div>
+        </form>
+
+        <!-- Approved Members -->
+        <div class="space-y-2.5">
+          <h3 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">✅ 등록된 공유 AI 멤버</h3>
+          <div id="admin-members-list" class="space-y-2 text-xs text-slate-500">불러오는 중...</div>
+        </div>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(modal);
+
+  const close = () => modal.classList.add('hidden');
+  modal.querySelector('#close-admin-btn').addEventListener('click', close);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) close();
+  });
+  modal.querySelector('#admin-reload-btn').addEventListener('click', () => loadAdminModalData());
+
+  modal.querySelector('#admin-add-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const emailEl = modal.querySelector('#admin-add-email');
+    const nameEl = modal.querySelector('#admin-add-name');
+    const email = emailEl.value.trim();
+    if (!email) return;
+    try {
+      await adminApproveMember({ email, displayName: nameEl.value.trim() });
+      emailEl.value = '';
+      nameEl.value = '';
+      showToast(`✓ ${email} 멤버가 사전 승인되었습니다! 이제 바로 가입할 수 있어요.`);
+      await loadAdminModalData();
+    } catch (err) {
+      showToast(err.message, true);
+    }
+  });
+}
+
+async function loadAdminModalData() {
+  const pendingEl = document.getElementById('admin-pending-list');
+  const membersEl = document.getElementById('admin-members-list');
+  if (!pendingEl || !membersEl) return;
+
+  pendingEl.innerHTML = `<p class="text-xs text-slate-400 py-2">불러오는 중...</p>`;
+  membersEl.innerHTML = `<p class="text-xs text-slate-400 py-2">불러오는 중...</p>`;
+
+  try {
+    const data = await fetchAdminAccessSummary();
+    const pending = data?.pendingRequests || [];
+    const members = data?.members || [];
+
+    if (!pending.length) {
+      pendingEl.innerHTML = `<p class="rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-3 text-xs text-slate-500">현재 대기 중인 가입 승인 요청이 없습니다.</p>`;
+    } else {
+      pendingEl.innerHTML = pending
+        .map(
+          (r) => `
+          <div class="rounded-xl bg-amber-50/70 border border-amber-200 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(r.email)} <span class="font-semibold text-amber-800">(${escapeHtml(r.display_name || '-')})</span></p>
+              ${r.note ? `<p class="text-[11px] text-slate-600 mt-0.5">"${escapeHtml(r.note)}"</p>` : ''}
+              <p class="text-[10px] text-slate-400 mt-0.5">${new Date(r.created_at).toLocaleString('ko-KR')}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-approve-email="${escapeHtml(r.email)}" data-approve-name="${escapeHtml(r.display_name || '')}"
+                class="admin-approve-btn px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+                ✅ 승인
+              </button>
+              <button type="button" data-reject-email="${escapeHtml(r.email)}"
+                class="admin-reject-btn px-2.5 py-1.5 rounded-lg bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold transition">
+                거절
+              </button>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+
+      pendingEl.querySelectorAll('.admin-approve-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          btn.disabled = true;
+          try {
+            await adminApproveMember({
+              email: btn.dataset.approveEmail,
+              displayName: btn.dataset.approveName
+            });
+            showToast(`✅ ${btn.dataset.approveEmail} 승인 완료!`);
+            await loadAdminModalData();
+          } catch (err) {
+            showToast(err.message, true);
+            btn.disabled = false;
+          }
+        });
+      });
+
+      pendingEl.querySelectorAll('.admin-reject-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          btn.disabled = true;
+          try {
+            await adminRejectRequest(btn.dataset.rejectEmail);
+            showToast('요청을 거절 처리했습니다.');
+            await loadAdminModalData();
+          } catch (err) {
+            showToast(err.message, true);
+            btn.disabled = false;
+          }
+        });
+      });
+    }
+
+    membersEl.innerHTML = members
+      .map(
+        (m) => `
+        <div class="rounded-xl bg-white border border-slate-200 px-3.5 py-2.5 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(m.email)} <span class="font-normal text-slate-500">· ${escapeHtml(m.display_name || '')}</span></p>
+            <p class="text-[10px] text-slate-400">일일 한도: 텍스트 ${m.daily_text_limit} · STT ${m.daily_stt_limit} · TTS ${m.daily_tts_limit} · Live ${m.daily_live_limit}</p>
+          </div>
+          <button type="button" data-toggle-email="${escapeHtml(m.email)}" data-next-enabled="${m.enabled ? '0' : '1'}"
+            class="admin-toggle-btn shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${
+              m.enabled
+                ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200'
+                : 'bg-slate-100 text-slate-500 border-slate-200 hover:bg-emerald-50 hover:text-emerald-700'
+            }">
+            ${m.enabled ? '활성' : '정지됨'}
+          </button>
+        </div>
+      `
+      )
+      .join('');
+
+    membersEl.querySelectorAll('.admin-toggle-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const nextEnabled = btn.dataset.nextEnabled === '1';
+        btn.disabled = true;
+        try {
+          await adminToggleMember(btn.dataset.toggleEmail, nextEnabled);
+          showToast(nextEnabled ? '멤버를 다시 활성화했습니다.' : '멤버의 공유 AI 권한을 일시 정지했습니다.');
+          await loadAdminModalData();
+        } catch (err) {
+          showToast(err.message, true);
+          btn.disabled = false;
+        }
+      });
+    });
+
+    if (typeof adminRefreshCallback === 'function') adminRefreshCallback();
+  } catch (err) {
+    pendingEl.innerHTML = `<p class="text-xs font-semibold text-rose-700">✕ ${escapeHtml(err.message)}</p>`;
+  }
+}
+
+export function openAdminModal(onUpdated = null) {
+  adminRefreshCallback = onUpdated;
+  const modal = document.getElementById('admin-modal');
+  if (!modal) return;
+  modal.classList.remove('hidden');
+  loadAdminModalData();
 }

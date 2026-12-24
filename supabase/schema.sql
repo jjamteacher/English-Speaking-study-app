@@ -164,6 +164,14 @@ revoke all on function public.check_and_increment_usage(uuid, text, text) from a
 revoke all on function public.check_and_increment_usage(uuid, text, text) from authenticated;
 grant execute on function public.check_and_increment_usage(uuid, text, text) to service_role;
 
+-- Explicit least-privilege Data API grants (required on hardened Supabase projects)
+revoke all on public.user_study_data, public.allowed_users, public.api_usage_daily from anon;
+grant usage on schema public to authenticated;
+grant select, insert, update on public.user_study_data to authenticated;
+grant select on public.allowed_users to authenticated;
+grant select on public.api_usage_daily to authenticated;
+grant all on public.user_study_data, public.allowed_users, public.api_usage_daily to service_role;
+
 -- ============================================================================
 -- Example: Register yourself and friends (edit emails and run!)
 -- ============================================================================

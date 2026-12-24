@@ -335,6 +335,20 @@ export async function adminToggleMember(email, enabled) {
   return callEdgeFunction('access-control', { action: 'admin_toggle_member', email, enabled });
 }
 
+export async function updateMyDisplayName(displayName) {
+  const res = await callEdgeFunction('access-control', { action: 'update_my_profile', displayName });
+  await refreshSharedAccessStatus();
+  notifyAuthListeners();
+  return res;
+}
+
+export async function adminRenameMember(email, displayName) {
+  const res = await callEdgeFunction('access-control', { action: 'admin_rename_member', email, displayName });
+  await refreshSharedAccessStatus();
+  notifyAuthListeners();
+  return res;
+}
+
 /* ========================================================================
  * Study Club Attendance, Ranking & Daily Peer Cheers
  * ======================================================================== */

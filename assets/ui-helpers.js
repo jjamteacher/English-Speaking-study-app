@@ -21,7 +21,9 @@ import {
   fetchAdminAccessSummary,
   adminApproveMember,
   adminRejectRequest,
-  adminToggleMember
+  adminToggleMember,
+  updateMyDisplayName,
+  adminRenameMember
 } from './supabase-client.js';
 import { icon } from './icons.js';
 
@@ -990,6 +992,18 @@ export function mountAuthModal({ onAuthChange = () => {} } = {}) {
           <p id="auth-quota-desc" class="text-xs text-slate-600 leading-relaxed"></p>
         </div>
 
+        <form id="auth-nickname-form" class="space-y-1.5">
+          <label class="block text-xs font-bold text-slate-700" for="auth-nickname-input">스터디 표시 닉네임 (출석판·랭킹 표시)</label>
+          <div class="flex gap-2">
+            <input id="auth-nickname-input" type="text" maxlength="24" required placeholder="표시할 닉네임 (예: 잼쌤)"
+              class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+            <button id="auth-nickname-save-btn" type="submit"
+              class="shrink-0 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-bold transition">
+              이름 변경
+            </button>
+          </div>
+        </form>
+
         <button id="auth-signout-btn" type="button"
           class="w-full py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-700 text-xs font-bold transition">
           로그아웃
@@ -1115,6 +1129,26 @@ export function mountAuthModal({ onAuthChange = () => {} } = {}) {
     }
   });
 
+  modal.querySelector('#auth-nickname-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const inputEl = modal.querySelector('#auth-nickname-input');
+    const saveBtn = modal.querySelector('#auth-nickname-save-btn');
+    const nextName = inputEl.value.trim();
+    if (!nextName) return;
+    saveBtn.disabled = true;
+    saveBtn.textContent = '저장 중...';
+    try {
+      await updateMyDisplayName(nextName);
+      showToast(`✓ 닉네임이 "${nextName}"(으)로 변경되었습니다!`);
+      onAuthChange(getCurrentUser(), getSharedAccessInfo());
+    } catch (err) {
+      showToast(err.message || '닉네임 변경에 실패했습니다.', true);
+    } finally {
+      saveBtn.disabled = false;
+      saveBtn.textContent = '이름 변경';
+    }
+  });
+
   modal.querySelector('#auth-signout-btn').addEventListener('click', async () => {
     const btn = modal.querySelector('#auth-signout-btn');
     btn.disabled = true;
@@ -1149,16 +1183,21 @@ export function openAuthModal() {
     modal.querySelector('#auth-user-email').textContent = user.email || '';
     const badge = modal.querySelector('#auth-shared-badge');
     const desc = modal.querySelector('#auth-quota-desc');
+    const nickForm = modal.querySelector('#auth-nickname-form');
+    const nickInput = modal.querySelector('#auth-nickname-input');
     if (info?.allowed) {
       badge.textContent = '공유 AI 멤버';
       badge.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800';
       const u = info.usage || { text: 0, stt: 0, tts: 0, live: 0 };
       const l = info.limits || { text: 80, stt: 40, tts: 30, live: 5 };
       desc.textContent = `API 키 입력 없이 공유 AI가 자동 작동합니다. 오늘 사용량 — 교정/채팅 ${u.text}/${l.text} · AI STT ${u.stt}/${l.stt} · AI TTS ${u.tts}/${l.tts} · Live ${u.live}/${l.live}회`;
+      nickForm?.classList.remove('hidden');
+      if (nickInput) nickInput.value = info.displayName || '';
     } else {
       badge.textContent = '동기화 전용';
       badge.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800';
       desc.textContent = 'PC·모바일 학습 동기화가 활성화되었습니다. 공유 AI 사용을 원하시면 관리자에게 이 이메일을 알려주시거나 ⚙️ 설정에서 본인 API 키를 입력하세요.';
+      nickForm?.classList.add('hidden');
     }
   } else {
     inView.classList.add('hidden');
@@ -1397,18 +1436,47 @@ async function loadAdminModalData() {
             <p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(m.email)} <span class="font-normal text-slate-500">· ${escapeHtml(m.display_name || '')}</span></p>
             <p class="text-[10px] text-slate-400">일일 한도: 텍스트 ${m.daily_text_limit} · STT ${m.daily_stt_limit} · TTS ${m.daily_tts_limit} · Live ${m.daily_live_limit}</p>
           </div>
-          <button type="button" data-toggle-email="${escapeHtml(m.email)}" data-next-enabled="${m.enabled ? '0' : '1'}"
-            class="admin-toggle-btn shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${
-              m.enabled
-                ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200'
-                : 'bg-slate-100 text-slate-500 border-slate-200 hover:bg-emerald-50 hover:text-emerald-700'
-            }">
-            ${m.enabled ? '활성' : '정지됨'}
-          </button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-rename-email="${escapeHtml(m.email)}" data-current-name="${escapeHtml(m.display_name || '')}"
+              class="admin-rename-btn px-2 py-1 rounded-lg text-[11px] font-semibold bg-white hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200 transition">
+              ✏️ 이름
+            </button>
+            <button type="button" data-toggle-email="${escapeHtml(m.email)}" data-next-enabled="${m.enabled ? '0' : '1'}"
+              class="admin-toggle-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${
+                m.enabled
+                  ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200'
+                  : 'bg-slate-100 text-slate-500 border-slate-200 hover:bg-emerald-50 hover:text-emerald-700'
+              }">
+              ${m.enabled ? '활성' : '정지됨'}
+            </button>
+          </div>
         </div>
       `
       )
       .join('');
+
+    membersEl.querySelectorAll('.admin-rename-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const email = btn.dataset.renameEmail;
+        const cur = btn.dataset.currentName || '';
+        const nextName = window.prompt(`${email} 멤버의 표시 닉네임을 입력하세요 (최대 24자):`, cur);
+        if (nextName === null) return;
+        const trimmed = nextName.trim();
+        if (!trimmed) {
+          showToast('닉네임을 1자 이상 입력해 주세요.', true);
+          return;
+        }
+        btn.disabled = true;
+        try {
+          await adminRenameMember(email, trimmed);
+          showToast(`✓ 닉네임이 "${trimmed}"(으)로 변경되었습니다!`);
+          await loadAdminModalData();
+        } catch (err) {
+          showToast(err.message, true);
+          btn.disabled = false;
+        }
+      });
+    });
 
     membersEl.querySelectorAll('.admin-toggle-btn').forEach((btn) => {
       btn.addEventListener('click', async () => {

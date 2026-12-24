@@ -141,8 +141,48 @@ Deno.serve(async (req) => {
     }
 
     const callerEmail = normalizeEmail(userData.user.email);
+
+    // 3A. Self-service: any allowed member can update their own display_name
+    if (action === 'update_my_profile') {
+      const displayName = String(body?.displayName || '').trim().slice(0, 24);
+      if (displayName.length < 1) {
+        return jsonResponse({ error: { message: '닉네임을 1자 이상 입력해 주세요.' } }, 400);
+      }
+      const { data: updated, error: updErr } = await adminClient
+        .from('allowed_users')
+        .update({ display_name: displayName })
+        .eq('email', callerEmail)
+        .select('email, display_name')
+        .maybeSingle();
+
+      if (updErr) {
+        return jsonResponse({ error: { message: `닉네임 변경 실패: ${updErr.message}` } }, 500);
+      }
+      if (!updated) {
+        return jsonResponse({ error: { message: '등록된 멤버만 닉네임을 변경할 수 있습니다.' } }, 403);
+      }
+      return jsonResponse({ ok: true, displayName: updated.display_name });
+    }
+
+    // 3B. Admin-only actions
     if (!ADMIN_EMAILS.has(callerEmail)) {
       return jsonResponse({ error: { message: '관리자 권한이 없습니다.' } }, 403);
+    }
+
+    if (action === 'admin_rename_member') {
+      const email = normalizeEmail(body?.email);
+      const displayName = String(body?.displayName || '').trim().slice(0, 24);
+      if (!isValidEmail(email) || displayName.length < 1) {
+        return jsonResponse({ error: { message: '올바른 이메일과 닉네임을 입력해 주세요.' } }, 400);
+      }
+      const { error: updErr } = await adminClient
+        .from('allowed_users')
+        .update({ display_name: displayName })
+        .eq('email', email);
+      if (updErr) {
+        return jsonResponse({ error: { message: `이름 변경 실패: ${updErr.message}` } }, 500);
+      }
+      return jsonResponse({ ok: true, email, displayName });
     }
 
     if (action === 'admin_summary') {

@@ -334,3 +334,14 @@ export async function adminRejectRequest(email) {
 export async function adminToggleMember(email, enabled) {
   return callEdgeFunction('access-control', { action: 'admin_toggle_member', email, enabled });
 }
+
+/* ========================================================================
+ * Study Club Attendance, Ranking & Daily Peer Cheers
+ * ======================================================================== */
+export async function fetchStudyClubBoard() {
+  return callEdgeFunction('study-board', { action: 'get_board' });
+}
+
+export async function toggleStudyCheer(targetUserId) {
+  return callEdgeFunction('study-board', { action: 'toggle_cheer', targetUserId });
+}

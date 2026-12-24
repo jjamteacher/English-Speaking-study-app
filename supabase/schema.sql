@@ -187,6 +187,21 @@ grant select on public.allowed_users to authenticated;
 grant select on public.api_usage_daily to authenticated;
 grant all on public.user_study_data, public.allowed_users, public.api_usage_daily to service_role;
 
+-- 6. Study Club peer cheers (1 cheer per pair per KST day; accessed via study-board Edge Function)
+create table if not exists public.study_cheers (
+  id uuid primary key default gen_random_uuid(),
+  from_user_id uuid not null references auth.users(id) on delete cascade,
+  to_user_id uuid not null references auth.users(id) on delete cascade,
+  cheer_date date not null default ((now() at time zone 'Asia/Seoul')::date),
+  created_at timestamptz not null default now(),
+  constraint study_cheers_no_self check (from_user_id <> to_user_id),
+  unique (from_user_id, to_user_id, cheer_date)
+);
+
+alter table public.study_cheers enable row level security;
+revoke all on public.study_cheers from public, anon, authenticated;
+grant all on public.study_cheers to service_role;
+
 -- ============================================================================
 -- Example: Register yourself and friends (edit emails and run!)
 -- ============================================================================

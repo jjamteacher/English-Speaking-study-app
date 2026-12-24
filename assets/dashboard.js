@@ -27,6 +27,7 @@ import {
 } from './ui-helpers.js';
 import { getAiAccessModeLabel } from './gemini.js';
 import { initAutoCloudSync } from './cloud-sync.js';
+import { getSharedAccessInfo, fetchStudyClubBoard, toggleStudyCheer } from './supabase-client.js';
 
 let curriculum = null;
 let lessonIndex = [];
@@ -65,9 +66,16 @@ async function init() {
     onAuthChange: (user) => {
       updateAiStatusPill(getSettings());
       syncController?.refreshButton();
-      if (user) syncController?.triggerAutoPull();
+      if (user) {
+        syncController?.triggerAutoPull();
+        loadStudyClubBoard();
+      } else {
+        document.getElementById('study-club-section')?.classList.add('hidden');
+      }
     }
   });
+
+  document.getElementById('club-refresh-btn')?.addEventListener('click', () => loadStudyClubBoard(true));
 
   try {
     const [currRes, idxRes] = await Promise.all([
@@ -200,12 +208,172 @@ function renderStatsAndContinue() {
   const heroDesc = document.getElementById('hero-lesson-desc');
   const heroPhase = document.getElementById('hero-phase-badge');
   if (nextLesson) {
+    const np = allProgress[nextLesson.id];
+    const hasStarted =
+      Boolean(np) &&
+      !np.completed &&
+      ((Number(np.lastStep) || 1) > 1 ||
+        (np.completedDrills || []).length > 0 ||
+        Object.values(np.drillAnswers || {}).some((v) => String(v || '').trim()));
+    const resumeStep = Math.max(1, Math.min(5, Number(np?.lastStep) || 1));
+
     cta.href = `lesson.html?id=${encodeURIComponent(nextLesson.id)}`;
-    cta.querySelector('span').textContent = `${nextLesson.week}주차 ${nextLesson.day}일차 시작`;
+    cta.querySelector('span').textContent = hasStarted
+      ? `${nextLesson.week}주차 ${nextLesson.day}일차 이어하기${resumeStep > 1 ? ` (Step ${resumeStep})` : ''}`
+      : `${nextLesson.week}주차 ${nextLesson.day}일차 시작`;
     if (heroTitle) heroTitle.textContent = `${nextLesson.week}주차 ${nextLesson.day}일차 · ${nextLesson.title}`;
-    if (heroDesc) heroDesc.textContent = `오늘의 일상 주제: ${nextLesson.topic} — 표현 5개 쉐도잉부터 60초 모놀로그·실시간 프리토킹까지 바로 이어가세요.`;
+    if (heroDesc) {
+      heroDesc.textContent = hasStarted
+        ? `진행 중 (${nextLesson.topic}) — 멈췄던 지점부터 바로 이어서 학습할 수 있습니다. 출퇴근길에는 상단 🎧 출퇴근 모드를 켜보세요!`
+        : `오늘의 일상 주제: ${nextLesson.topic} — 표현 5개 쉐도잉부터 60초 모놀로그·실시간 프리토킹까지 바로 이어가세요.`;
+    }
     if (heroPhase) heroPhase.textContent = `Phase ${Math.ceil(nextLesson.week / 4)} · ${nextLesson.week <= 4 ? '밸런스형 교정' : '점진적 강화'}`;
   }
+}
+
+/* ========================================================================
+ * Study Club: Today's Attendance, Weekly Ranking & Daily Peer Cheers
+ * ======================================================================== */
+async function loadStudyClubBoard(manual = false) {
+  const section = document.getElementById('study-club-section');
+  const attList = document.getElementById('club-attendance-list');
+  const rankList = document.getElementById('club-ranking-list');
+  const summaryPill = document.getElementById('club-today-summary');
+  if (!section || !attList || !rankList) return;
+
+  const info = getSharedAccessInfo();
+  if (!info?.allowed) {
+    section.classList.add('hidden');
+    return;
+  }
+
+  section.classList.remove('hidden');
+  if (manual) {
+    summaryPill.textContent = '갱신 중...';
+  }
+
+  try {
+    const board = await fetchStudyClubBoard();
+    renderStudyClubBoard(board);
+    if (manual) showToast('🔥 스터디 출석판 & 랭킹을 최신 상태로 불러왔습니다!');
+  } catch (err) {
+    console.warn('Study club board load skipped:', err.message);
+    attList.innerHTML = `<p class="text-xs text-slate-400 py-2">보드를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.</p>`;
+  }
+}
+
+function renderStudyClubBoard(board) {
+  const attList = document.getElementById('club-attendance-list');
+  const rankList = document.getElementById('club-ranking-list');
+  const summaryPill = document.getElementById('club-today-summary');
+  const members = Array.isArray(board?.members) ? board.members : [];
+  if (!members.length) return;
+
+  const activeTodayCount = members.filter((m) => Boolean(m.todayMode) || Boolean(m.inProgressToday)).length;
+  if (summaryPill) {
+    summaryPill.textContent = `오늘 ${activeTodayCount} / ${members.length}명 출석`;
+  }
+
+  // Sort attendance: finished today -> in progress today -> waiting -> not joined yet
+  const attScore = (m) => (m.todayMode === 'full' ? 4 : m.todayMode ? 3 : m.inProgressToday ? 2 : m.isJoined ? 1 : 0);
+  const attSorted = [...members].sort((a, b) => attScore(b) - attScore(a) || b.cheersToday - a.cheersToday);
+
+  attList.innerHTML = attSorted
+    .map((m) => {
+      let statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-500">💤 대기 중</span>`;
+      if (m.todayMode === 'full') {
+        statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">✅ 풀 완료</span>`;
+      } else if (m.todayMode === 'short' || m.todayMode === 'review') {
+        statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-sky-800">🎧 숏/복습</span>`;
+      } else if (m.inProgressToday) {
+        statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 text-indigo-800">✍️ 진행 중</span>`;
+      } else if (!m.isJoined) {
+        statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-400">가입 대기</span>`;
+      }
+
+      const initial = escapeHtml((m.displayName || '?').slice(0, 1));
+      const cheerBtnHtml = m.isSelf
+        ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-50 text-slate-500 border border-slate-200" title="오늘 받은 응원">👏 ${m.cheersToday || 0}</span>`
+        : !m.isJoined
+          ? `<span class="text-[11px] text-slate-400">-</span>`
+          : `<button type="button" data-cheer-uid="${escapeHtml(m.userId)}" data-cheer-name="${escapeHtml(m.displayName)}"
+               class="club-cheer-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${
+                 m.cheeredByMe
+                   ? 'bg-amber-100 text-amber-900 border-amber-300 shadow-sm'
+                   : 'bg-white hover:bg-amber-50 text-slate-700 hover:text-amber-900 border-slate-200 hover:border-amber-300'
+               }">
+               <span>👏</span>
+               <span>${m.cheeredByMe ? '응원함' : '응원'}</span>
+               <span class="font-en tabular-nums">${m.cheersToday || 0}</span>
+             </button>`;
+
+      return `
+        <div class="rounded-xl border ${m.isSelf ? 'border-indigo-200 bg-indigo-50/30' : 'border-slate-200 bg-white'} px-3 py-2.5 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded-full ${m.todayMode || m.inProgressToday ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-600'} flex items-center justify-center text-xs font-extrabold shrink-0">
+              ${initial}
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-bold text-slate-900 truncate">${escapeHtml(m.displayName)}</span>
+                ${m.isSelf ? `<span class="px-1.5 py-0.2 rounded text-[10px] font-bold bg-indigo-100 text-indigo-700">나</span>` : ''}
+              </div>
+              <div class="mt-0.5">${statusBadge}</div>
+            </div>
+          </div>
+          <div class="shrink-0">${cheerBtnHtml}</div>
+        </div>
+      `;
+    })
+    .join('');
+
+  // Sort ranking: weekly active days -> completed lessons -> streak -> total cheers
+  const ranked = [...members].sort(
+    (a, b) =>
+      (b.weekDays || 0) - (a.weekDays || 0) ||
+      (b.completedLessons || 0) - (a.completedLessons || 0) ||
+      (b.streak || 0) - (a.streak || 0) ||
+      (b.cheersTotal || 0) - (a.cheersTotal || 0)
+  );
+
+  const medals = ['🥇', '🥈', '🥉'];
+  rankList.innerHTML = ranked
+    .map((m, idx) => {
+      const rankMark = medals[idx] || `<span class="font-en text-xs font-bold text-slate-400">${idx + 1}</span>`;
+      return `
+        <div class="rounded-xl border ${idx === 0 && (m.weekDays > 0 || m.completedLessons > 0) ? 'border-amber-200 bg-amber-50/40' : 'border-slate-200 bg-white'} px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-6 text-center text-sm shrink-0">${rankMark}</span>
+            <span class="text-xs sm:text-sm font-bold text-slate-900 truncate">${escapeHtml(m.displayName)}</span>
+            ${m.isSelf ? `<span class="px-1.5 py-0.2 rounded text-[10px] font-bold bg-indigo-100 text-indigo-700">나</span>` : ''}
+          </div>
+          <div class="flex items-center gap-2 sm:gap-3 text-[11px] font-semibold text-slate-600 tabular-nums">
+            <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-800">주간 <strong>${m.weekDays || 0}/7</strong>일</span>
+            <span>누적 <strong>${m.completedLessons || 0}</strong>일</span>
+            <span class="text-amber-700">🔥 ${m.streak || 0}일</span>
+            <span class="text-indigo-700" title="누적 받은 응원">👏 ${m.cheersTotal || 0}</span>
+          </div>
+        </div>
+      `;
+    })
+    .join('');
+
+  // Bind cheer buttons
+  attList.querySelectorAll('.club-cheer-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const uid = btn.dataset.cheerUid;
+      const name = btn.dataset.cheerName || '동료';
+      btn.disabled = true;
+      try {
+        const res = await toggleStudyCheer(uid);
+        if (res?.board) renderStudyClubBoard(res.board);
+        showToast(res?.cheered ? `👏 ${name}님께 오늘의 응원을 보냈습니다!` : `${name}님 응원을 취소했습니다.`);
+      } catch (err) {
+        showToast(err.message || '응원 처리에 실패했습니다.', true);
+        btn.disabled = false;
+      }
+    });
+  });
 }
 
 function renderWeeklyRhythm() {

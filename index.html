@@ -127,6 +127,42 @@
       </div>
     </section>
 
+    <!-- Study Club: Live Attendance, Weekly Ranking & Peer Cheers (shown for logged-in members) -->
+    <section id="study-club-section" class="hidden ed-card rounded-2xl p-5 sm:p-6 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-en text-[11px] font-bold uppercase tracking-widest text-indigo-600">Study Club</span>
+            <span id="club-today-summary" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">오늘 출석 불러오는 중</span>
+          </div>
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">오늘 공부한 멤버 &amp; 스터디 랭킹</h2>
+        </div>
+        <button id="club-refresh-btn" type="button" class="ed-icon-btn text-xs">
+          ↻ 새로고침
+        </button>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-5">
+        <!-- Today's Attendance + Cheer -->
+        <div class="lg:col-span-5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-700">🔥 오늘의 출석 &amp; 응원</span>
+            <span class="text-[11px] text-slate-400">하루 1회 👏 응원 가능</span>
+          </div>
+          <div id="club-attendance-list" class="space-y-2"></div>
+        </div>
+
+        <!-- Weekly & Cumulative Ranking -->
+        <div class="lg:col-span-7 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-700">🏆 이번 주 스터디 랭킹</span>
+            <span class="text-[11px] text-slate-400">주간 출석 · 누적 완료 · 연속 스트릭 순</span>
+          </div>
+          <div id="club-ranking-list" class="space-y-2"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- Minimal Underline Tab Navigation -->
     <div class="border-b border-slate-200">
       <nav class="flex items-center gap-6 overflow-x-auto -mb-px" aria-label="대시보드 메뉴">

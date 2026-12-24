@@ -23,6 +23,7 @@ const SYNCABLE_PREF_KEYS = [
   'geminiTtsVoice',
   'ttsSpeed',
   'studyMode',
+  'commuteMode',
   'drillLevel'
 ];
 
@@ -38,6 +39,7 @@ export const DEFAULT_SETTINGS = {
   geminiTtsVoice: 'Aoede',
   ttsSpeed: 1.0,
   studyMode: 'full', // 'full' (60m) | 'short' (30m: Step 1 & 3)
+  commuteMode: false, // true = No-Speak commute mode (listening + typing only)
   drillLevel: 1, // 1: Korean Guide | 2: Situation Cues | 3: Audio Q&A
   githubToken: '',
   syncGistId: '',
@@ -483,6 +485,7 @@ export function buildSyncPayloadObject() {
       geminiTtsVoice: s.geminiTtsVoice,
       ttsSpeed: s.ttsSpeed,
       studyMode: s.studyMode,
+      commuteMode: Boolean(s.commuteMode),
       drillLevel: s.drillLevel
     },
     progress: getAllProgress(),

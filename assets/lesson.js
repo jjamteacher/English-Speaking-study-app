@@ -51,6 +51,7 @@ let grammarExpanded = true;
 let drillLevel = 1; // 1: Korean Guide | 2: Situation Cues | 3: Audio Q&A
 let liveRoleMode = 'friend'; // 'friend' | 'opic' | 'complication'
 let liveTurnMode = 'manual'; // 'manual' (no interruptions) | 'relaxed' (2.5s auto pause)
+let commuteMode = false; // true = No-Speak commute mode (earphone listening + typing)
 let activeStepIdx = 1; // 1..5 in Focus View
 let isAllStepsView = false;
 
@@ -141,6 +142,12 @@ async function init() {
     lesson = await lessonRes.json();
     progress = getLessonProgress(lesson.id);
 
+    // Auto-resume from the last step the user was studying (if in-progress)
+    const savedStep = Number(progress.lastStep || 0);
+    if (!progress.completed && savedStep >= 2 && savedStep <= 5) {
+      activeStepIdx = savedStep;
+    }
+
     renderHeader();
     applySpeedUI(currentSpeed);
     applyAccentUI(settings.ttsAccent || 'en-US');
@@ -155,7 +162,11 @@ async function init() {
     renderPager();
     bindGlobalControls();
     bindPopoverAndStepper();
+    applyCommuteMode(Boolean(settings.commuteMode), false);
     applyStepView();
+    if (!progress.completed && savedStep >= 2 && savedStep <= 5) {
+      showToast(`이전 학습 위치(Step ${savedStep})부터 이어서 시작합니다!`);
+    }
   } catch (err) {
     console.error(err);
     showNotice(
@@ -319,6 +330,59 @@ function applyStepView(scrollTop = false) {
   }
 }
 
+function selectStep4Tab(target) {
+  document.querySelectorAll('.ft-tab').forEach((b) => {
+    b.classList.toggle('is-active', b.dataset.ftTab === target);
+  });
+  ['live', 'monologue', 'chat', 'copy'].forEach((id) => {
+    document.getElementById(`ft-panel-${id}`)?.classList.toggle('hidden', id !== target);
+  });
+}
+
+function applyCommuteMode(enabled, persist = true) {
+  commuteMode = Boolean(enabled);
+  if (persist) saveSettings({ commuteMode });
+
+  const btn = document.getElementById('commute-mode-btn');
+  if (btn) {
+    btn.textContent = commuteMode ? '🎧 출퇴근 ON' : '🎧 출퇴근';
+    btn.className = commuteMode
+      ? 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-600 text-white shadow-sm transition'
+      : 'px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 transition';
+  }
+
+  document.getElementById('commute-mode-banner')?.classList.toggle('hidden', !commuteMode);
+  document.getElementById('step3-stt-toggle-wrap')?.classList.toggle('hidden', commuteMode);
+  document.getElementById('live-commute-notice')?.classList.toggle('hidden', !commuteMode);
+  document.getElementById('mono-commute-notice')?.classList.toggle('hidden', !commuteMode);
+  document.getElementById('chat-mic-btn')?.classList.toggle('hidden', commuteMode);
+
+  document.querySelectorAll('.drill-mic-btn').forEach((m) => {
+    m.classList.toggle('hidden', commuteMode);
+  });
+  document.querySelectorAll('.drill-textarea').forEach((ta) => {
+    ta.placeholder = commuteMode
+      ? '🎧 출퇴근 모드: 영어로 타이핑한 뒤 [AI 즉시 교정]을 눌러 이어폰으로 교정문을 들어보세요...'
+      : drillLevel === 2
+        ? '한국어로 번역하지 말고, 위 영어 키워드들로 내 실제 경험 문장을 바로 말해 보세요...'
+        : '마이크 버튼을 눌러 영어로 말하거나, 여기에 직접 적어보세요...';
+  });
+
+  if (commuteMode) {
+    // Stop any active mic or Live session when entering commute no-speak mode
+    if (sttStopCurrent) sttStopCurrent();
+    selectStep4Tab('chat');
+  }
+}
+
+function persistActiveStep() {
+  if (!lesson) return;
+  progress = saveLessonProgress(lesson.id, (cur) => ({
+    ...cur,
+    lastStep: activeStepIdx
+  }));
+}
+
 function bindPopoverAndStepper() {
   const popBtn = document.getElementById('controls-popover-btn');
   const popEl = document.getElementById('controls-popover');
@@ -334,9 +398,30 @@ function bindPopoverAndStepper() {
     });
   }
 
+  document.getElementById('commute-mode-btn')?.addEventListener('click', () => {
+    applyCommuteMode(!commuteMode, true);
+    showToast(
+      commuteMode
+        ? '🎧 출퇴근 모드 ON! 말하기 없이 듣기와 타이핑으로 편하게 진도를 나가세요.'
+        : '🎤 일반 말하기 모드로 돌아왔습니다! 이제 Step 4 말하기도 바로 진행할 수 있어요.'
+    );
+  });
+
+  document.getElementById('commute-mode-off-btn')?.addEventListener('click', () => {
+    applyCommuteMode(false, true);
+    showToast('🎤 출퇴근 모드가 해제되었습니다.');
+  });
+
+  document.querySelectorAll('.jump-ft-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectStep4Tab(btn.dataset.jumpFt || 'chat');
+    });
+  });
+
   document.querySelectorAll('.step-nav-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       activeStepIdx = Number(btn.dataset.stepIdx);
+      persistActiveStep();
       if (isAllStepsView) {
         const targetId = activeStepIdx === 5 ? 'step-wrapup' : `step-${activeStepIdx}`;
         document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -353,11 +438,13 @@ function bindPopoverAndStepper() {
 
   document.getElementById('step-prev-btn')?.addEventListener('click', (e) => {
     activeStepIdx = Number(e.currentTarget.dataset.targetStep) || Math.max(1, activeStepIdx - 1);
+    persistActiveStep();
     applyStepView(true);
   });
 
   document.getElementById('step-next-btn')?.addEventListener('click', (e) => {
     activeStepIdx = Number(e.currentTarget.dataset.targetStep) || Math.min(5, activeStepIdx + 1);
+    persistActiveStep();
     applyStepView(true);
   });
 }
@@ -1108,6 +1195,12 @@ function renderDrills() {
   });
 
   updateDrillProgressBar();
+  if (commuteMode) {
+    container.querySelectorAll('.drill-mic-btn').forEach((m) => m.classList.add('hidden'));
+    container.querySelectorAll('.drill-textarea').forEach((ta) => {
+      ta.placeholder = '🎧 출퇴근 모드: 영어로 타이핑한 뒤 [AI 즉시 교정]을 눌러 이어폰으로 교정문을 들어보세요...';
+    });
+  }
 }
 
 function extractEnglishSentenceFromLine(line) {
@@ -1666,13 +1759,7 @@ function renderFreeTalk() {
   const ftTabs = document.querySelectorAll('.ft-tab');
   ftTabs.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const target = btn.dataset.ftTab;
-      ftTabs.forEach((b) => {
-        b.classList.toggle('is-active', b.dataset.ftTab === target);
-      });
-      ['live', 'monologue', 'chat', 'copy'].forEach((id) => {
-        document.getElementById(`ft-panel-${id}`).classList.toggle('hidden', id !== target);
-      });
+      selectStep4Tab(btn.dataset.ftTab);
     });
   });
 
@@ -2559,7 +2646,7 @@ function bindWrapupControls() {
     }));
     updateCompleteBtnUI();
     if (progress.completed) {
-      recordStudyActivity(getSettings().studyMode === 'short' ? 'short' : 'full');
+      recordStudyActivity(getSettings().studyMode === 'short' || commuteMode ? 'short' : 'full');
       tryAutoCloudSync();
     }
     showToast(progress.completed ? '🎉 오늘 세션 학습 완료! 대시보드 진도·주간 리듬에 반영되었습니다.' : '완료 표시가 해제되었습니다.');

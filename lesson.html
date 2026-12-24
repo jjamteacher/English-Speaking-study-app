@@ -119,10 +119,14 @@
           </button>
         </nav>
 
-        <div class="flex items-center gap-2 shrink-0">
+        <div class="flex items-center gap-1.5 shrink-0">
           <div class="hidden sm:block w-16 h-1.5 bg-slate-200 rounded-full overflow-hidden" title="드릴 진행률">
             <div id="progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
           </div>
+          <button id="commute-mode-btn" type="button" title="말하기 없이 듣기·타이핑으로 진도 나가기"
+            class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 transition">
+            🎧 출퇴근
+          </button>
           <button id="view-mode-toggle-btn" type="button"
             class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 transition">
             전체 보기
@@ -153,6 +157,14 @@
     <!-- Short Mode Banner -->
     <div id="short-mode-banner" class="hidden rounded-xl bg-indigo-50 border border-indigo-200 px-4 py-3 text-xs sm:text-sm text-indigo-900">
       <strong>30분 숏버전 활성화</strong> — Step 1(표현)과 Step 3(드릴)에 집중합니다. Step 2·4도 필요하면 언제든 열어볼 수 있습니다.
+    </div>
+
+    <!-- Commute (No-Speak) Mode Banner -->
+    <div id="commute-mode-banner" class="hidden rounded-xl bg-sky-50 border border-sky-200 px-4 py-3 text-xs sm:text-sm text-sky-900 flex flex-wrap items-center justify-between gap-2">
+      <span><strong>🎧 출퇴근 모드 (말하기 생략)</strong> — 지금은 이어폰 듣기 &amp; 타이핑으로 진도를 나가고, 퇴근 후 이 모드를 끄면 Step 4 말하기만 바로 이어할 수 있습니다.</span>
+      <button id="commute-mode-off-btn" type="button" class="shrink-0 px-2.5 py-1 rounded-lg bg-white border border-sky-300 text-sky-800 text-xs font-bold hover:bg-sky-100 transition">
+        출퇴근 모드 끄기
+      </button>
     </div>
 
     <!-- ==================== SRS 2-MIN WARMUP ==================== -->
@@ -227,7 +239,7 @@
 
         <!-- 3-Level Anti-Translation Ladder + Inline STT Engine Toggle -->
         <div class="flex flex-wrap items-center gap-2 self-start md:self-auto shrink-0">
-          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200" role="group" title="음성인식 엔진 선택">
+          <div id="step3-stt-toggle-wrap" class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200" role="group" title="음성인식 엔진 선택">
             <button type="button" data-stt-engine="browser" class="stt-engine-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm transition">브라우저 STT (무료)</button>
             <button type="button" data-stt-engine="gemini" class="stt-engine-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">AI 고정밀 STT</button>
           </div>
@@ -298,6 +310,12 @@
 
         <!-- Mode A: Gemini 4 Live -->
         <div id="ft-panel-live" class="p-6 space-y-4">
+          <div id="live-commute-notice" class="hidden rounded-xl bg-sky-50 border border-sky-200 p-3.5 text-xs text-sky-900 flex flex-wrap items-center justify-between gap-2">
+            <span><strong>🎧 출퇴근 모드 중:</strong> 지금은 말하기 대신 <strong>[AI 턴제 대화]</strong>로 타이핑 연습을 진행하고, 퇴근 후 Live로 마무리해 보세요!</span>
+            <button type="button" data-jump-ft="chat" class="jump-ft-btn shrink-0 px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-bold transition">
+              AI 턴제 대화로 이동 →
+            </button>
+          </div>
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div class="flex flex-wrap items-center gap-2">
               <span class="text-xs font-semibold text-slate-500">대화 역할</span>
@@ -404,6 +422,12 @@
 
         <!-- Mode A2: 60-Second OPIc Monologue -->
         <div id="ft-panel-monologue" class="hidden p-6 space-y-4">
+          <div id="mono-commute-notice" class="hidden rounded-xl bg-sky-50 border border-sky-200 p-3.5 text-xs text-sky-900 flex flex-wrap items-center justify-between gap-2">
+            <span><strong>🎧 출퇴근 모드 중:</strong> 말하기가 어렵다면 아래 입력창에 <strong>60초 답변 초안을 타이핑</strong>해서 OPIc AI 채점을 먼저 받아볼 수도 있습니다!</span>
+            <button type="button" data-jump-ft="chat" class="jump-ft-btn shrink-0 px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-bold transition">
+              AI 턴제 대화로 이동 →
+            </button>
+          </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-3">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <span class="font-en text-[11px] font-bold uppercase tracking-wider text-indigo-600">OPIc 60-Second One-Take</span>

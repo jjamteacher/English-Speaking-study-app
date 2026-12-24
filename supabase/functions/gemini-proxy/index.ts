@@ -237,8 +237,8 @@ Deno.serve(async (req) => {
             content: [{ type: 'text', text, annotations: [{ type: 'speech_metadata', style: styleDesc }] }]
           }
         ],
-        response_format: { type: 'audio', mime_type: 'audio/wav', sample_rate: 24000 },
-        generation_config: { speech_config: [{ voice, language: accent }] }
+        response_format: { type: 'audio' },
+        generation_config: { speech_config: [{ voice }] }
       };
       const res = await callUpstream(INTERACTIONS_BETA_URL, geminiApiKey, payload);
       lastTts = res;

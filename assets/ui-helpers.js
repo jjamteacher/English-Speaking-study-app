@@ -188,11 +188,25 @@ export async function copyToClipboard(text, successMsg = '복사 완료!') {
 let availableVoices = [];
 let activePlayButton = null;
 let activeAudioEl = null;
+let activeBufferSource = null;
+let ttsAudioCtx = null;
 let activeUtterance = null;
 let speakSeqToken = 0;
 let mixToggleIndex = 0;
-const geminiAudioCache = new Map(); // key -> objectURL
+const geminiAudioCache = new Map(); // key -> Blob (decodable via unlocked AudioContext on iOS/Desktop)
 const TTS_DISK_CACHE_NAME = 'esp-tts-cache-v1';
+
+function ensureUnlockedAudioContext() {
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return null;
+  if (!ttsAudioCtx || ttsAudioCtx.state === 'closed') {
+    ttsAudioCtx = new AudioCtx();
+  }
+  if (ttsAudioCtx.state === 'suspended') {
+    ttsAudioCtx.resume().catch(() => {});
+  }
+  return ttsAudioCtx;
+}
 
 function buildTtsCacheUrl(cacheKey) {
   return `https://esp-tts.local/${encodeURIComponent(cacheKey)}`;
@@ -281,6 +295,14 @@ if ('speechSynthesis' in window) {
 
 export function stopSpeaking() {
   speakSeqToken++;
+  if (activeBufferSource) {
+    try {
+      activeBufferSource.onended = null;
+      activeBufferSource.stop();
+      activeBufferSource.disconnect();
+    } catch {}
+    activeBufferSource = null;
+  }
   if (activeAudioEl) {
     try {
       activeAudioEl.pause();
@@ -337,9 +359,67 @@ function speakWithBrowser(text, { speed, accent, preferredVoiceName, btnEl, onEn
   utterance.onend = done;
   utterance.onerror = done;
   window.speechSynthesis.speak(utterance);
+  try {
+    if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+  } catch {}
 }
 
-export async function speakText(text, { speed = 1.0, btnEl = null, onEnd = null, overrideSettings = null } = {}) {
+async function playWavBlob(wavBlob, { speed, btnEl, onEnd, myToken }) {
+  const cleanup = () => {
+    if (btnEl) btnEl.classList.remove('is-playing', 'opacity-70');
+    if (activePlayButton === btnEl) activePlayButton = null;
+    if (myToken === speakSeqToken && typeof onEnd === 'function') onEnd();
+  };
+
+  // Prefer unlocked Web Audio API (bypasses iOS Safari / KakaoTalk post-await autoplay block!)
+  const ctx = ensureUnlockedAudioContext();
+  if (ctx) {
+    try {
+      if (ctx.state === 'suspended') await ctx.resume();
+      const arrBuf = await wavBlob.arrayBuffer();
+      if (myToken !== speakSeqToken) return;
+      const decoded = await ctx.decodeAudioData(arrBuf.slice(0));
+      if (myToken !== speakSeqToken) return;
+      const src = ctx.createBufferSource();
+      src.buffer = decoded;
+      src.playbackRate.value = speed;
+      src.connect(ctx.destination);
+      activeBufferSource = src;
+      src.onended = () => {
+        if (activeBufferSource === src) activeBufferSource = null;
+        cleanup();
+      };
+      src.start(0);
+      return;
+    } catch (decodeErr) {
+      console.warn('AudioContext decode failed, falling back to HTMLAudioElement:', decodeErr);
+    }
+  }
+
+  // Fallback to HTMLAudioElement
+  const audioUrl = URL.createObjectURL(wavBlob);
+  const audio = new Audio(audioUrl);
+  audio.playsInline = true;
+  audio.playbackRate = speed;
+  activeAudioEl = audio;
+
+  const audioCleanup = () => {
+    URL.revokeObjectURL(audioUrl);
+    if (activeAudioEl === audio) activeAudioEl = null;
+    cleanup();
+  };
+  audio.onended = audioCleanup;
+  audio.onerror = () => {
+    URL.revokeObjectURL(audioUrl);
+    if (activeAudioEl === audio) activeAudioEl = null;
+    throw new Error('오디오 재생 실패');
+  };
+  await audio.play();
+}
+
+export async function speakText(text, { speed = 1.0, btnEl = null, onEnd = null, onStatus = null, overrideSettings = null } = {}) {
+  const wasBrowserSpeaking =
+    'speechSynthesis' in window && (window.speechSynthesis.speaking || window.speechSynthesis.pending);
   stopSpeaking();
   const myToken = speakSeqToken;
   const settings = overrideSettings ? { ...getSettings(), ...overrideSettings } : getSettings();
@@ -353,39 +433,56 @@ export async function speakText(text, { speed = 1.0, btnEl = null, onEnd = null,
     (sharedProxy && settings.ttsEngine === 'gemini');
 
   if (!shouldUseGemini) {
-    speakWithBrowser(text, {
-      speed,
-      accent: effectiveAccent,
-      preferredVoiceName: settings.ttsAccent === 'mix' ? '' : settings.ttsVoiceName,
-      btnEl,
-      onEnd,
-      token: myToken
-    });
+    const startBrowser = () => {
+      if (myToken !== speakSeqToken) return;
+      const chosenVoice = pickBrowserVoice(effectiveAccent, settings.ttsAccent === 'mix' ? '' : settings.ttsVoiceName);
+      if (typeof onStatus === 'function') {
+        onStatus(`🔊 브라우저 음성 재생 중 (${chosenVoice?.name || effectiveAccent})`);
+      }
+      speakWithBrowser(text, {
+        speed,
+        accent: effectiveAccent,
+        preferredVoiceName: settings.ttsAccent === 'mix' ? '' : settings.ttsVoiceName,
+        btnEl,
+        onEnd,
+        token: myToken
+      });
+    };
+    if (wasBrowserSpeaking) {
+      setTimeout(startBrowser, 45);
+    } else {
+      startBrowser();
+    }
     return;
   }
 
-  // Gemini AI TTS with persistent CacheStorage + in-memory WAV cache + 429 cooldown guard
+  // Synchronously unlock Web AudioContext inside user click gesture (critical for iOS Safari / KakaoTalk!)
+  ensureUnlockedAudioContext();
+
+  // Gemini AI TTS with persistent CacheStorage + in-memory Blob cache + 429 cooldown guard
   const voice = settings.geminiTtsVoice || settings.liveVoice || 'Aoede';
   const cacheKey = `${text}::${voice}::${effectiveAccent}`;
 
-  // If TTS is in 429 cooldown and clip isn't cached in memory, check disk cache first; if miss, use browser TTS immediately
   if (btnEl) {
     activePlayButton = btnEl;
     btnEl.classList.add('is-playing');
   }
 
   try {
-    let audioUrl = geminiAudioCache.get(cacheKey);
-    if (audioUrl) {
+    let wavBlob = geminiAudioCache.get(cacheKey);
+    if (wavBlob) {
       recordTtsCacheHit();
+      if (typeof onStatus === 'function') onStatus(`🔊 Gemini AI 음성 재생 중 · 캐시 (${voice} · ${effectiveAccent === 'en-GB' ? 'UK' : 'US'})`);
     } else {
       const diskBlob = await readTtsDiskCache(cacheKey);
       if (myToken !== speakSeqToken) return;
       if (diskBlob) {
-        audioUrl = URL.createObjectURL(diskBlob);
-        geminiAudioCache.set(cacheKey, audioUrl);
+        wavBlob = diskBlob;
+        geminiAudioCache.set(cacheKey, wavBlob);
         recordTtsCacheHit();
+        if (typeof onStatus === 'function') onStatus(`🔊 Gemini AI 음성 재생 중 · 캐시 (${voice} · ${effectiveAccent === 'en-GB' ? 'UK' : 'US'})`);
       } else if (isTtsCooldownActive()) {
+        if (typeof onStatus === 'function') onStatus('⚡ 한도 보호 중 · 브라우저 무료 음성으로 재생합니다.');
         speakWithBrowser(text, {
           speed,
           accent: effectiveAccent,
@@ -397,52 +494,32 @@ export async function speakText(text, { speed = 1.0, btnEl = null, onEnd = null,
         return;
       } else {
         if (btnEl) btnEl.classList.add('opacity-70');
-        const wavBlob = await synthesizeGeminiSpeech({
+        if (typeof onStatus === 'function') onStatus(`⏳ Gemini AI 음성 생성 중... (${voice} · ${effectiveAccent === 'en-GB' ? 'UK' : 'US'})`);
+        wavBlob = await synthesizeGeminiSpeech({
           apiKey: settings.apiKey,
           text,
           voice,
           accent: effectiveAccent
         });
-        if (myToken !== speakSeqToken) return; // User cancelled or clicked another button
-        audioUrl = URL.createObjectURL(wavBlob);
-        geminiAudioCache.set(cacheKey, audioUrl);
+        if (myToken !== speakSeqToken) return;
+        geminiAudioCache.set(cacheKey, wavBlob);
         writeTtsDiskCache(cacheKey, wavBlob);
         if (btnEl) btnEl.classList.remove('opacity-70');
+        if (typeof onStatus === 'function') onStatus(`🔊 Gemini AI 음성 재생 중 (${voice} · ${effectiveAccent === 'en-GB' ? 'UK' : 'US'})`);
       }
     }
 
-    const audio = new Audio(audioUrl);
-    audio.playbackRate = speed;
-    activeAudioEl = audio;
-
-    const cleanup = () => {
-      if (activeAudioEl === audio) activeAudioEl = null;
-      if (btnEl) btnEl.classList.remove('is-playing', 'opacity-70');
-      if (activePlayButton === btnEl) activePlayButton = null;
-      if (myToken === speakSeqToken && typeof onEnd === 'function') onEnd();
-    };
-
-    audio.onended = cleanup;
-    audio.onerror = () => {
-      if (myToken !== speakSeqToken) return;
-      speakWithBrowser(text, {
-        speed,
-        accent: effectiveAccent,
-        preferredVoiceName: settings.ttsAccent === 'mix' ? '' : settings.ttsVoiceName,
-        btnEl,
-        onEnd,
-        token: myToken
-      });
-    };
-
-    await audio.play();
+    await playWavBlob(wavBlob, { speed, btnEl, onEnd, myToken });
   } catch (err) {
     if (myToken !== speakSeqToken) return;
     console.warn('Gemini TTS failed, falling back to browser TTS:', err);
     if (err?.code === 'TTS_COOLDOWN') {
       showToast('⚡ API 호출 한도 보호: 60초간 브라우저 무료 음성으로 자동 전환합니다.');
+      if (typeof onStatus === 'function') onStatus('⚡ 한도 보호(60초) · 브라우저 무료 음성으로 재생 중');
     } else {
+      const reason = err?.message ? ` (${err.message})` : '';
       showToast('Gemini 음성 일시 지연으로 브라우저 음성으로 재생합니다.');
+      if (typeof onStatus === 'function') onStatus(`⚠️ Gemini 음성 대체 → 브라우저 음성 재생 중${reason}`);
     }
     speakWithBrowser(text, {
       speed,
@@ -581,9 +658,9 @@ export function mountSettingsModal(onSaved = () => {}) {
               <label class="block text-[11px] font-bold text-slate-600 mb-1" for="setting-tts-engine">음성 엔진</label>
               <select id="setting-tts-engine"
                 class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold bg-white">
-                <option value="auto">자동 (API 있으면 Gemini AI · 없으면 브라우저)</option>
-                <option value="gemini">항상 Gemini AI 원어민 음성 (고품질)</option>
-                <option value="browser">항상 브라우저 기본 음성 (무료 · 즉시)</option>
+                <option value="auto">자동 절약 (공유 AI는 무료 브라우저 · 개인 키는 Gemini)</option>
+                <option value="gemini">항상 Gemini AI 원어민 음성 (고품질 · 영구 캐시)</option>
+                <option value="browser">항상 브라우저 기본 음성 (무료 · API 0회)</option>
               </select>
             </div>
 
@@ -619,6 +696,8 @@ export function mountSettingsModal(onSaved = () => {}) {
               </select>
             </div>
           </div>
+
+          <p id="tts-preview-status" class="hidden text-[11px] font-semibold text-indigo-700 bg-white border border-indigo-100 rounded-lg px-2.5 py-1.5"></p>
         </div>
 
         <!-- Supabase Cloud Sync Status (shown when Supabase is configured) -->
@@ -776,10 +855,34 @@ export function mountSettingsModal(onSaved = () => {}) {
     showToast('⚡ 절약 추천(flash-lite + 브라우저 무료 TTS)을 적용했습니다. [저장하기]를 눌러주세요!');
   });
 
+  const ttsPreviewStatus = modal.querySelector('#tts-preview-status');
+
+  // Auto-select matching engine when user picks a specific voice dropdown so preview immediately reflects their choice
+  geminiTtsVoiceSelect.addEventListener('change', () => {
+    if (keyInput.value.trim() || getCurrentUser()) {
+      ttsEngineSelect.value = 'gemini';
+    }
+  });
+  browserVoiceSelect.addEventListener('change', () => {
+    if (browserVoiceSelect.value) {
+      ttsEngineSelect.value = 'browser';
+    }
+  });
+
   modal.querySelector('#preview-tts-btn').addEventListener('click', (e) => {
+    if (ttsPreviewStatus) {
+      ttsPreviewStatus.classList.remove('hidden');
+      ttsPreviewStatus.textContent = '⏳ 미리듣기 준비 중...';
+    }
     speakText("To be honest, I've never tried out that cafe, but it sounds totally worth it!", {
       speed: getSettings().ttsSpeed || 1.0,
       btnEl: e.currentTarget,
+      onStatus: (msg) => {
+        if (ttsPreviewStatus) {
+          ttsPreviewStatus.classList.remove('hidden');
+          ttsPreviewStatus.textContent = msg;
+        }
+      },
       overrideSettings: {
         apiKey: keyInput.value.trim(),
         ttsEngine: ttsEngineSelect.value,

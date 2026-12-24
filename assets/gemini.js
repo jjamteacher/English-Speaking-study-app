@@ -352,15 +352,12 @@ export async function synthesizeGeminiSpeech({
       }
     ],
     response_format: {
-      type: 'audio',
-      mime_type: 'audio/wav',
-      sample_rate: 24000
+      type: 'audio'
     },
     generation_config: {
       speech_config: [
         {
-          voice: voice || 'Aoede',
-          language: accent === 'en-GB' ? 'en-GB' : 'en-US'
+          voice: voice || 'Aoede'
         }
       ]
     }

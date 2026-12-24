@@ -4,7 +4,15 @@
  * - Fallback: Private GitHub Gist BYOK (for solo/unconfigured mode)
  * - Auto-Pull on page load & login + Debounced Auto-Push on `esp:data-changed`
  */
-import { getSettings, saveSettings, exportAllDataAsJSON, mergeSyncPayload } from './storage.js';
+import {
+  getSettings,
+  saveSettings,
+  exportAllDataAsJSON,
+  mergeSyncPayload,
+  getActiveLocalOwner,
+  setActiveLocalOwner,
+  resetLocalUserCache
+} from './storage.js';
 import {
   getCurrentUser,
   pullSupabaseStudyData,
@@ -66,9 +74,11 @@ function isAnyCloudSyncAvailable() {
 
 export async function pushCloudSync({ token = '', gistId = '' } = {}) {
   if (isSupabaseSyncActive() && !token) {
+    const user = getCurrentUser();
     const snapshot = JSON.parse(exportAllDataAsJSON());
     const res = await pushSupabaseStudyData(snapshot);
-    saveSettings({ lastSyncedAt: res.syncedAt });
+    if (user?.id) setActiveLocalOwner(user.id);
+    saveSettings({ lastSyncedAt: res.syncedAt }, { silentSync: true });
     return { provider: 'supabase', syncedAt: res.syncedAt };
   }
 
@@ -119,13 +129,20 @@ export async function pushCloudSync({ token = '', gistId = '' } = {}) {
 
 export async function pullCloudSync({ token = '', gistId = '' } = {}) {
   if (isSupabaseSyncActive() && !token) {
+    const user = getCurrentUser();
+    const prevOwner = getActiveLocalOwner();
+    // If another account previously used this browser, wipe their local cache before loading this user's data!
+    if (prevOwner && user?.id && prevOwner !== user.id) {
+      resetLocalUserCache();
+    }
     const remote = await pullSupabaseStudyData();
+    if (user?.id) setActiveLocalOwner(user.id);
     if (!remote) {
       throw new Error('클라우드에 저장된 학습 데이터가 아직 없습니다.');
     }
     mergeSyncPayload(remote.payload);
     const now = remote.updatedAt || new Date().toISOString();
-    saveSettings({ lastSyncedAt: now });
+    saveSettings({ lastSyncedAt: now }, { silentSync: true });
     return { provider: 'supabase', syncedAt: now };
   }
 

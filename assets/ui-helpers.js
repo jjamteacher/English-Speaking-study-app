@@ -1,4 +1,4 @@
-import { getSettings, saveSettings, getApiUsageStats, recordTtsCacheHit } from './storage.js';
+import { getSettings, saveSettings, getApiUsageStats, recordTtsCacheHit, resetLocalUserCache } from './storage.js';
 import {
   testGeminiConnection,
   synthesizeGeminiSpeech,
@@ -6,7 +6,7 @@ import {
   isUsingSharedProxy,
   getAiAccessModeLabel
 } from './gemini.js';
-import { pushCloudSync, pullCloudSync } from './cloud-sync.js';
+import { pushCloudSync, pullCloudSync, syncTwoWay } from './cloud-sync.js';
 import {
   isSupabaseConfigured,
   initSupabaseAuth,
@@ -487,8 +487,8 @@ export function mountSettingsModal(onSaved = () => {}) {
           <strong>안전한 개인용(BYOK) / 공유 AI 연동:</strong> 팀 계정에 로그인하면 <strong>API 키 입력 없이</strong> 공유 AI를 바로 쓸 수 있고, 본인 Google AI Studio 키를 입력해 개별 사용할 수도 있습니다.
         </div>
 
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1.5" for="setting-api-key">Gemini API Key</label>
+        <div id="settings-personal-key-box">
+          <label class="block text-xs font-bold text-slate-700 mb-1.5" for="setting-api-key">Gemini API Key <span id="settings-key-optional-tag" class="hidden font-normal text-slate-400">(팀 공유 AI 사용 중이면 비워두세요)</span></label>
           <div class="flex gap-2">
             <input id="setting-api-key" type="password" autocomplete="off"
               placeholder="AIzaSy..."
@@ -612,8 +612,22 @@ export function mountSettingsModal(onSaved = () => {}) {
           </div>
         </div>
 
-        <!-- PC <-> Mobile Cloud Sync (GitHub Secret Gist) -->
-        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+        <!-- Supabase Cloud Sync Status (shown when Supabase is configured) -->
+        <div id="supabase-sync-box" class="hidden rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xs font-extrabold text-emerald-900">☁️ 계정 자동 클라우드 동기화 (Supabase)</h3>
+              <p id="supabase-sync-desc" class="text-[11px] text-emerald-800 mt-0.5"></p>
+            </div>
+            <button id="supabase-sync-now-btn" type="button"
+              class="shrink-0 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+              지금 동기화
+            </button>
+          </div>
+        </div>
+
+        <!-- Legacy GitHub Secret Gist Sync (hidden when logged into Supabase) -->
+        <div id="github-gist-sync-box" class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div>
               <h3 class="text-xs font-extrabold text-slate-800">☁️ PC ↔ 모바일 클라우드 동기화 (GitHub 비공개 Gist)</h3>
@@ -691,6 +705,22 @@ export function mountSettingsModal(onSaved = () => {}) {
   const testRes = modal.querySelector('#settings-test-result');
 
   populateBrowserVoiceDropdown();
+
+  modal.querySelector('#supabase-sync-now-btn')?.addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    btn.disabled = true;
+    btn.textContent = '동기화 중...';
+    try {
+      await syncTwoWay();
+      showToast('☁️ 내 계정 학습 기록과 개인 설정이 클라우드에 동기화되었습니다!');
+      onSaved(getSettings());
+    } catch (err) {
+      showToast(err.message || '동기화에 실패했습니다.', true);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '지금 동기화';
+    }
+  });
 
   modal.querySelector('#cloud-push-btn').addEventListener('click', async (e) => {
     const btn = e.currentTarget;
@@ -847,6 +877,25 @@ export function openSettingsModal() {
   if (usageEl) {
     usageEl.textContent = `오늘 API 호출: 총 ${totalCalls}회 (교정/채팅 ${usage.textCalls} · TTS ${usage.ttsCalls} · AI STT ${usage.sttCalls}) | 디스크 캐시로 절약한 TTS: ${usage.ttsCacheHits}회`;
   }
+  const sbBox = modal.querySelector('#supabase-sync-box');
+  const sbDesc = modal.querySelector('#supabase-sync-desc');
+  const gistBox = modal.querySelector('#github-gist-sync-box');
+  const keyOptTag = modal.querySelector('#settings-key-optional-tag');
+  const curUser = getCurrentUser();
+  if (isSupabaseConfigured() && curUser) {
+    sbBox?.classList.remove('hidden');
+    gistBox?.classList.add('hidden');
+    keyOptTag?.classList.remove('hidden');
+    if (sbDesc) {
+      const syncedStr = s.lastSyncedAt ? ` · 마지막 동기화 ${new Date(s.lastSyncedAt).toLocaleString('ko-KR')}` : '';
+      sbDesc.textContent = `${curUser.email} 계정으로 진도·SRS·문장 뱅크·개인 취향 설정(목소리/억양/속도/STT)이 자동 동기화됩니다.${syncedStr}`;
+    }
+  } else {
+    sbBox?.classList.add('hidden');
+    gistBox?.classList.remove('hidden');
+    keyOptTag?.classList.add('hidden');
+  }
+
   modal.querySelector('#setting-tts-accent').value = s.ttsAccent || 'en-US';
   modal.querySelector('#setting-gemini-tts-voice').value = s.geminiTtsVoice || 'Aoede';
   modal.querySelector('#setting-browser-voice').value = s.ttsVoiceName || '';
@@ -988,10 +1037,22 @@ export function mountAuthModal({ onAuthChange = () => {} } = {}) {
   });
 
   modal.querySelector('#auth-signout-btn').addEventListener('click', async () => {
-    await signOutSupabase();
-    showToast('로그아웃되었습니다.');
-    closeModal();
-    onAuthChange(null, null);
+    const btn = modal.querySelector('#auth-signout-btn');
+    btn.disabled = true;
+    btn.textContent = '안전하게 저장 후 로그아웃 중...';
+    try {
+      // Flush latest progress to Supabase before wiping local cache
+      try { await pushCloudSync(); } catch {}
+      await signOutSupabase();
+      resetLocalUserCache();
+      showToast('로그아웃되었습니다. 다음 로그인 시 해당 계정의 기록만 깔끔하게 불러옵니다.');
+      closeModal();
+      onAuthChange(null, null);
+      setTimeout(() => window.location.reload(), 450);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '로그아웃';
+    }
   });
 }
 

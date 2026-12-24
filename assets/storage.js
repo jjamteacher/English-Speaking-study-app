@@ -9,8 +9,22 @@ const STORAGE_KEYS = {
   BANK: 'esp_bank_v1',
   ACTIVITY: 'esp_activity_v1',
   MONO_HISTORY: 'esp_mono_history_v1',
-  API_STATS: 'esp_api_stats_v1'
+  API_STATS: 'esp_api_stats_v1',
+  ACTIVE_OWNER: 'esp_active_owner_v1'
 };
+
+const SYNCABLE_PREF_KEYS = [
+  'model',
+  'liveVoice',
+  'liveTurnMode',
+  'sttEngine',
+  'ttsEngine',
+  'ttsAccent',
+  'geminiTtsVoice',
+  'ttsSpeed',
+  'studyMode',
+  'drillLevel'
+];
 
 export const DEFAULT_SETTINGS = {
   apiKey: '',
@@ -53,10 +67,48 @@ export function getSettings() {
   }
 }
 
-export function saveSettings(partial) {
-  const next = { ...getSettings(), ...partial };
+export function saveSettings(partial, { silentSync = false } = {}) {
+  const prev = getSettings();
+  const next = { ...prev, ...partial };
   localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(next));
+  if (!silentSync && partial && SYNCABLE_PREF_KEYS.some((k) => k in partial && partial[k] !== prev[k])) {
+    notifyDataChanged();
+  }
   return next;
+}
+
+export function getActiveLocalOwner() {
+  try {
+    return localStorage.getItem(STORAGE_KEYS.ACTIVE_OWNER) || '';
+  } catch {
+    return '';
+  }
+}
+
+export function setActiveLocalOwner(userId) {
+  try {
+    if (userId) localStorage.setItem(STORAGE_KEYS.ACTIVE_OWNER, String(userId));
+    else localStorage.removeItem(STORAGE_KEYS.ACTIVE_OWNER);
+  } catch {}
+}
+
+/**
+ * Clear local cached study data & user preferences (preserves nothing from previous user)
+ * Used when logging out or switching between accounts on the same browser so accounts never mix!
+ */
+export function resetLocalUserCache() {
+  try {
+    localStorage.removeItem(STORAGE_KEYS.PROGRESS);
+    localStorage.removeItem(STORAGE_KEYS.SRS);
+    localStorage.removeItem(STORAGE_KEYS.BANK);
+    localStorage.removeItem(STORAGE_KEYS.ACTIVITY);
+    localStorage.removeItem(STORAGE_KEYS.MONO_HISTORY);
+    localStorage.removeItem(STORAGE_KEYS.ACTIVE_OWNER);
+    // Reset syncable personal preferences to defaults while keeping device-local keys untouched if needed
+    const cur = getSettings();
+    const cleaned = { ...DEFAULT_SETTINGS, githubToken: cur.githubToken, syncGistId: cur.syncGistId };
+    localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(cleaned));
+  } catch {}
 }
 
 /* ========================================================================
@@ -419,15 +471,19 @@ export function buildSyncPayloadObject() {
   return {
     exportedAt: new Date().toISOString(),
     app: 'English-Speaking-study-app',
-    version: 3,
-    // Intentionally excludes apiKey and githubToken for security
+    version: 4,
+    // Intentionally excludes apiKey and githubToken for security; syncs all personal study preferences per user
     preferences: {
       model: s.model,
       liveVoice: s.liveVoice,
+      liveTurnMode: s.liveTurnMode,
+      sttEngine: s.sttEngine,
       ttsEngine: s.ttsEngine,
       ttsAccent: s.ttsAccent,
       geminiTtsVoice: s.geminiTtsVoice,
-      ttsSpeed: s.ttsSpeed
+      ttsSpeed: s.ttsSpeed,
+      studyMode: s.studyMode,
+      drillLevel: s.drillLevel
     },
     progress: getAllProgress(),
     srs: getAllSrsItems(),
@@ -444,6 +500,19 @@ export function exportAllDataAsJSON() {
 export function mergeSyncPayload(parsed) {
   if (!parsed || typeof parsed !== 'object' || !parsed.progress || typeof parsed.progress !== 'object') {
     throw new Error('올바른 학습 백업 JSON 형식이 아닙니다.');
+  }
+
+  // Restore synced personal preferences (excluding secrets)
+  if (parsed.preferences && typeof parsed.preferences === 'object') {
+    const prefPatch = {};
+    for (const key of SYNCABLE_PREF_KEYS) {
+      if (parsed.preferences[key] !== undefined && parsed.preferences[key] !== null) {
+        prefPatch[key] = parsed.preferences[key];
+      }
+    }
+    if (Object.keys(prefPatch).length) {
+      saveSettings(prefPatch, { silentSync: true });
+    }
   }
 
   // Merge progress by keeping whichever lesson record was updated more recently

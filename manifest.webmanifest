@@ -1,0 +1,33 @@
+{
+  "id": "./",
+  "name": "English Speaking Studio — 12주 IM1 → IH",
+  "short_name": "Speaking Studio",
+  "description": "12주 IM1 → IH 탈출 영어 스피킹 스튜디오 (표현 쉐도잉 · 패턴 드릴 · Gemini Live · OPIc 모놀로그)",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#faf9f6",
+  "theme_color": "#4f46e5",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

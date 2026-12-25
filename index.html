@@ -4,6 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>English Speaking Studio | 12주 IM1 → IH 마스터 플랜</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Speaking Studio" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png" />
   <script>
     (function () {
       try {
@@ -41,6 +49,9 @@
       </a>
 
       <div class="flex items-center gap-2 shrink-0">
+        <button id="pwa-install-btn" type="button" class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition" title="바탕화면·홈 화면에 앱으로 설치">
+          📲 앱 설치
+        </button>
         <button id="admin-panel-btn" type="button" class="hidden"></button>
         <button id="auth-account-btn" type="button" class="hidden"></button>
         <button id="header-sync-btn" type="button" class="hidden"></button>

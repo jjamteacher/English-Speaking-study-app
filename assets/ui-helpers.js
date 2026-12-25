@@ -54,7 +54,60 @@ export function applyTheme(theme) {
   }
 }
 
+let pwaInitDone = false;
+let deferredInstallPrompt = null;
+
+function initPwaSupport() {
+  if (pwaInitDone || typeof window === 'undefined') return;
+  pwaInitDone = true;
+
+  // Register lightweight Network-First Service Worker on HTTPS / localhost
+  const isSecureHost =
+    window.location.protocol === 'https:' ||
+    window.location.hostname === 'localhost' ||
+    window.location.hostname === '127.0.0.1';
+  if ('serviceWorker' in navigator && isSecureHost) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js', { scope: './' }).catch((err) => {
+        console.warn('SW registration skipped:', err);
+      });
+    });
+  }
+
+  // Capture Chrome/Edge/Android install prompt and surface 1-click install pill in header
+  const installBtn = document.getElementById('pwa-install-btn');
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    if (installBtn) {
+      installBtn.classList.remove('hidden');
+    }
+  });
+
+  if (installBtn && !installBtn.dataset.bound) {
+    installBtn.dataset.bound = '1';
+    installBtn.addEventListener('click', async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      try {
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice?.outcome === 'accepted') {
+          installBtn.classList.add('hidden');
+          showToast('📲 앱으로 설치되었습니다! 바탕화면/홈 화면에서 바로 실행해 보세요.');
+        }
+      } catch {}
+      deferredInstallPrompt = null;
+    });
+  }
+
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    installBtn?.classList.add('hidden');
+  });
+}
+
 export function bindThemeToggle() {
+  initPwaSupport();
   applyTheme(getSavedTheme());
   const btn = document.getElementById('theme-toggle-btn');
   if (btn && !btn.dataset.bound) {
